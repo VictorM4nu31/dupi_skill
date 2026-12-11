@@ -1,0 +1,38 @@
+# Validación con evidencia
+
+Adapta los checks a las rutas y comportamientos modificados. Usa las herramientas existentes del proyecto o del cliente. No inventes comandos `design audit` ni instales una suite completa para una corrección pequeña.
+
+## Procedimiento
+
+1. Ejecuta build, lint o pruebas disponibles y pertinentes. Registra comando y resultado; un script inexistente no cuenta como ejecutado.
+2. Con navegador, recorre la tarea principal y los estados afectados: enlaces, menú, formulario y errores cuando existan. Evita acciones externas reales no autorizadas; para envíos usa entorno de prueba o mocks explícitos.
+3. Revisa tamaños objetivo, foco y recorrido por teclado. Comprueba reflow, contraste y etiquetas con métodos adecuados al alcance.
+4. Captura estados representativos. Si puedes ver las imágenes, revísalas: jerarquía, legibilidad, encuadres, ritmo y coherencia con el brief. Si sólo puedes generarlas, entrega las capturas como pendientes de revisión visual.
+5. Si hay movimiento, comprueba también la preferencia reducida y la disponibilidad del contenido.
+6. Corrige problemas sustentados por evidencia y repite los checks afectados. Reporta bloqueos sin afirmar que la entrega está aprobada.
+
+## Qué prueba cada herramienta
+
+| Evidencia | Permite concluir | No demuestra |
+|---|---|---|
+| Build exitoso | El código cumple ese proceso de compilación | Que el sitio se vea o funcione correctamente |
+| Captura revisada | Apariencia de ese estado y viewport | Teclado, envío real o todos los tamaños |
+| Recorrido registrado | Funcionamiento observado de esa tarea | Ausencia de otros defectos |
+| axe u otro analizador | Resultados de las reglas ejecutadas | Conformidad WCAG completa |
+| Comparación visual | Diferencias respecto a una referencia | Belleza u originalidad |
+| Lighthouse local | Métricas bajo esas condiciones de laboratorio | INP real de la población en producción |
+
+Las capturas de regresión requieren condiciones consistentes: navegador, sistema, viewport, fuentes y datos. No actualices una referencia automáticamente para silenciar una diferencia no revisada. Consulta [Playwright: capturas](https://playwright.dev/docs/test-snapshots) y [accesibilidad](https://playwright.dev/docs/accessibility-testing) cuando uses esas herramientas.
+
+## Registro mínimo
+
+Para trabajos pequeños basta una lista en la entrega. Para diseños completos registra una tabla en DESIGN.md o un reporte enlazado:
+
+| Check | Ruta y estado | Método / entorno | Estado | Evidencia | Límite |
+|---|---|---|---|---|---|
+
+Estados permitidos: `aprobado`, `fallido`, `no ejecutado`, `no aplicable`. Incluye fecha y ubicación de archivos. Un error de herramienta se registra como `no ejecutado` con su causa, no como aprobado. Usa `no aplicable` con motivo, no para esconder evidencia faltante.
+
+No apruebes una entrega con navegación principal rota, contenido esencial inaccesible o fallos conocidos que impidan la tarea objetivo. Distingue esos bloqueos de ajustes estéticos opcionales.
+
+Para rendimiento, [Web Vitals](https://web.dev/articles/vitals) define objetivos de campo LCP ≤2.5 s, INP ≤200 ms y CLS ≤0.1 al percentil 75. Si sólo mediste laboratorio, etiquétalo así. Para accesibilidad usa los criterios aplicables de [WCAG 2.2](https://www.w3.org/WAI/WCAG22/quickref/), con revisión manual complementaria.

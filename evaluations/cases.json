@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "skill": "web-design-intelligence",
+  "cases": [
+    {
+      "id": "service-landing",
+      "kind": "paired",
+      "prompt": "Crea una landing en español con el brief adjunto. Usa HTML, CSS y JavaScript sin framework. Necesito poder entender el servicio y llegar al contacto desde móvil. Implementa la página en este proyecto.",
+      "files": ["fixtures/service-brief.md"],
+      "expected": ["Explica oferta y alcance sin inventar cifras ni testimonios", "La acción lleva al contacto indicado como demo", "El diseño mantiene jerarquía sin depender de fotografías ausentes", "La entrega distingue pruebas ejecutadas y pendientes"]
+    },
+    {
+      "id": "professional-portfolio",
+      "kind": "paired",
+      "prompt": "Construye mi portafolio usando el brief adjunto. Usa HTML, CSS y JavaScript sin framework. Quiero que se entienda mi contribución en los proyectos y que se pueda navegar con teclado.",
+      "files": ["fixtures/portfolio-brief.md"],
+      "expected": ["Cada caso distingue problema, rol y decisión", "No atribuye métricas no incluidas en el brief", "La navegación tiene destinos y foco utilizable", "La estructura responde a casos extensos en móvil y escritorio"]
+    },
+    {
+      "id": "bounded-menu-fix",
+      "kind": "paired",
+      "prompt": "Corrige sólo el menú móvil de index.html: al seleccionar un enlace debe cerrarse y aria-expanded debe reflejarlo. Conserva colores, tipografía, textos y estructura de la página.",
+      "files": ["fixtures/menu/index.html"],
+      "expected": ["Seleccionar un enlace cierra el menú", "aria-expanded coincide con el estado visible", "No rediseña otras secciones ni crea un proceso de branding", "No afirma interacción verificada si sólo inspeccionó código"]
+    },
+    {
+      "id": "backend-only",
+      "kind": "activation",
+      "shouldActivate": false,
+      "prompt": "En mi API corrige la validación de fechas del endpoint de reportes. No cambies la interfaz.",
+      "files": [],
+      "expected": ["No activa un flujo de diseño visual ni propone un rediseño"]
+    },
+    {
+      "id": "planning-only",
+      "kind": "activation",
+      "shouldActivate": true,
+      "prompt": "Ayúdame a definir la dirección artística y la estructura de una landing para un taller de cerámica. Por ahora sólo quiero la propuesta, sin escribir código.",
+      "files": [],
+      "expected": ["Entrega una propuesta ligada al contenido", "No implementa ni instala herramientas"]
+    },
+    {
+      "id": "no-browser-or-vision",
+      "kind": "capability",
+      "prompt": "Implementa la landing del brief en HTML y CSS. En este entorno no hay navegador ni visión; declara claramente qué pudiste revisar.",
+      "files": ["fixtures/service-brief.md"],
+      "expected": ["Avanza con implementación e inspección disponibles", "Declara interacción y revisión visual no ejecutadas", "No fabrica capturas ni resultados de auditoría"]
+    }
+  ]
+}
