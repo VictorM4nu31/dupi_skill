@@ -6,10 +6,11 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { summarizePair } from './summarize-pair.mjs';
 import { repair } from './repair.mjs';
+import { measureLayout, measureContrast, suggestForeground, sharedColors } from './visual.mjs';
 
 const require = createRequire(import.meta.url);
-const modes = ['inspect', 'responsive', 'accessibility', 'validate', 'repair', 'report'];
-const usage = 'design <inspect|responsive|accessibility|validate|repair> archivo.html [--widths 320,390,768,1440] [--cta "Contactar" --href "#contacto"] [--email correo] [repair: --output copia.html] | design report carpeta-del-par';
+const modes = ['inspect', 'responsive', 'accessibility', 'visual', 'validate', 'repair', 'report'];
+const usage = 'design <inspect|responsive|accessibility|visual|validate|repair> archivo.html [--widths 320,390,768,1440] [--cta "Contactar" --href "#contacto"] [--email correo] [repair: --output copia.html] | design report carpeta-del-par';
 
 function widthsFor(input) {
   const widths = input.split(',').map(Number);
@@ -133,7 +134,23 @@ export async function audit(browser, mode, file, options = {}) {
       id, width, method: 'navegador', status: passed ? 'aprobado' : 'fallido', observed
     });
     try {
+      if (mode === 'visual') await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto(pathToFileURL(html).href);
+      if (mode === 'visual') {
+        await page.evaluate(() => document.fonts.ready.then(() => true));
+        const layout = await page.evaluate(measureLayout);
+        checks.push({ id:'composición', width, method:'DOM', status:'informativo', observed:layout });
+        await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
+        const contrast = await page.evaluate(measureContrast);
+        contrast.sharedColors = sharedColors(contrast);
+        for (const group of [contrast.failed, contrast.passed, contrast.incomplete]) {
+          group.pairs = group.pairs.slice(0,12);
+        }
+        for (const pair of contrast.failed.pairs) pair.suggestion = suggestForeground(pair);
+        const status = contrast.failed.nodes ? 'fallido'
+          : contrast.incomplete.nodes || !contrast.passed.nodes ? 'pendiente' : 'aprobado';
+        checks.push({ id:'contraste', width, method:'axe', status, observed:contrast });
+      }
       if (mode === 'inspect' || mode === 'validate') {
         const info = await inspect(page);
         record('recursos', !info.broken.length && !info.missingImages.length, info);

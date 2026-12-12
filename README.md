@@ -1,6 +1,6 @@
 # Web Design Intelligence
 
-Versión 0.3.0 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
+Versión 0.4.0 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
 
 La fuente distribuible está en [`.agents/skills/web-design-intelligence/`](.agents/skills/web-design-intelligence/SKILL.md). Incluye un núcleo, cinco referencias condicionales y una plantilla de registro. No requiere dependencias de runtime, Python ni MCP propio.
 
@@ -33,7 +33,7 @@ node --test scripts/*.test.mjs
 
 El comprobador valida el subconjunto de metadatos utilizado por este paquete, rutas relativas autocontenidas y la integridad del catálogo de evaluación. No es un parser YAML general, un validador completo de Agent Skills ni una prueba de calidad visual.
 
-La versión 0.3.0 pasó la validación de referencia con `agentskills validate .agents/skills/web-design-intelligence`. El [historial](evaluations/VALIDATION.md) identifica versiones y métodos.
+La versión 0.4.0 pasó la validación de referencia con `agentskills validate .agents/skills/web-design-intelligence`. El [historial](evaluations/VALIDATION.md) identifica versiones y métodos.
 
 ## Evaluador opcional para HTML local
 
@@ -59,6 +59,21 @@ Usa páginas locales de confianza. Cada ancho abre un contexto sin red y ejecuta
 
 En validate, `--cta` y `--href` comprueban un enlace por nombre accesible exacto, destino, acceso en hasta 60 pulsaciones Tab y recepción de clic en modo de prueba. Para un correo confirmado añade `--email hola@trazo.example` y se buscará un enlace mailto visible. Revisa por separado el resultado de la navegación o el envío. El código de salida es 0 para controles aprobados, 1 si hay fallos y 2 si sólo quedan pendientes o hay un error de uso. Los resultados incompletos de axe requieren revisión manual.
 
+## Medir composición, tipografía y color
+
+```powershell
+node scripts/design.mjs visual evaluations/fixtures/existing-page/index.html --widths 320,1440
+```
+
+El modo visual espera las fuentes disponibles y solicita movimiento reducido. Emite dos registros por ancho.
+
+- **Composición** es informativo. Agrupa bordes izquierdos y distancias verticales entre hijos directos consecutivos de main o body que coinciden horizontalmente. Mide en píxeles CSS los tamaños de texto por etiqueta, la relación entre las medianas de h1 y p, las familias, pesos y colores computados de elementos de texto. Una escala plana o un posible recorte puede ser deliberado. Valora cada señal en el diseño renderizado.
+- **Contraste** usa la regla color-contrast de axe e identifica pares de texto y fondo, razón, umbral, frecuencia y un selector de ejemplo. Los fallos dan salida 1. Sin fallos, un resultado incompleto o sin nodos aprobados da salida 2. El código 0 indica que pasó el contraste medido. El comando analiza el estado cargado, sin desplegar menús ni recorrer estados interactivos.
+
+Para colores hexadecimales opacos el evaluador prueba mezclas sRGB con blanco o negro en pasos de 1 %. Selecciona el primer paso que supera o iguala el umbral usando luminancia linealizada. `suggestion` considera el texto de un par. `sharedColors` busca una propuesta para un valor presente en varios pares fallidos, conservando también los umbrales de los pares aprobados que lo usan en ese ancho. Omite propuestas conjuntas cuando hay más de 200 grupos aprobados o fallidos. El informe muestra hasta 12 ejemplos por grupo. Los casos incompletos quedan fuera del cálculo.
+
+Las propuestas son independientes. Confirma qué variable CSS controla cada uso, prueba un cambio a la vez y vuelve a medir. El comando visual sólo lee la página.
+
 ## Autocorrección de desbordamientos
 
 Para evaluar una copia de un HTML local de confianza, usa un nombre nuevo en la misma carpeta. Así la copia conserva las rutas relativas a estilos, scripts e imágenes. El documento debe estar en UTF-8 y tener cierre explícito de head.
@@ -75,7 +90,7 @@ Revisa la copia en los tamaños objetivo antes de integrar sus reglas en los est
 
 ## Evaluar su utilidad
 
-Las [tres iteraciones de 0.1.0](evaluations/VALIDATION.md) incluyen 18 ejecuciones en la tercera, nueve por condición. El juez evaluó el código. Una [revisión posterior en navegador](evaluations/results/iteration-3/browser-recheck.json) recorre los artefactos conservados. Sigue el [protocolo](evaluations/PROTOCOL.md) para evaluar 0.3.0 con el [catálogo actual](evaluations/cases.json).
+Las [tres iteraciones de 0.1.0](evaluations/VALIDATION.md) incluyen 18 ejecuciones en la tercera, nueve por condición. El juez evaluó el código. Una [revisión posterior en navegador](evaluations/results/iteration-3/browser-recheck.json) recorre los artefactos conservados. Sigue el [protocolo](evaluations/PROTOCOL.md) para evaluar la versión actual con el [catálogo](evaluations/cases.json).
 
 El modo `report` resume las dos condiciones de un caso preparado. La revisión de decisiones artísticas y del contenido sigue a cargo del evaluador.
 
