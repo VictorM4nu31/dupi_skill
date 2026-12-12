@@ -1,6 +1,7 @@
 ---
 name: web-design-intelligence
 description: Diseña e implementa sitios de marca, landing pages y portafolios con dirección artística ligada al contenido, composición responsive y validación con evidencia. Úsala para crear o rediseñar estas interfaces y para ajustes visuales acotados; no para tareas exclusivamente de backend ni como especialidad de ERP o 3D.
+license: MIT
 metadata:
   version: "0.1.0"
   language: "es"

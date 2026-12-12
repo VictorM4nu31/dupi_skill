@@ -45,4 +45,4 @@ Esta versión no implementa la CLI `design`, auditoría automática completa, un
 
 La [investigación](INVESTIGACION_WEB_DESIGN_INTELLIGENCE.md) registra las fuentes y el razonamiento de alcance. La implementación incluye únicamente los módulos que sirven al MVP. La próxima iteración debe partir de fallos observados en los casos, no de ampliar instrucciones por anticipación.
 
-No se ha elegido una licencia de distribución pública para este repositorio.
+Licencia MIT (véase `LICENSE` en la raíz y dentro de la carpeta de la skill, para que las copias distribuidas sean autocontenidas).
