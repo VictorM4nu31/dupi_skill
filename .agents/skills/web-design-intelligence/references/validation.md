@@ -2,7 +2,7 @@
 
 Adapta los checks a las rutas y comportamientos modificados. Usa las herramientas existentes del proyecto o del cliente. No inventes comandos `design audit` ni instales una suite completa para una corrección pequeña.
 
-## Evaluador opcional WDI 0.4
+## Evaluador opcional WDI 0.5
 
 En un proyecto que ya incluya el evaluador WDI, comprueba su disponibilidad con `node scripts/design.mjs --help` desde la raíz de ese proyecto. La carpeta distribuible de la skill también funciona sola. Si falta el evaluador o el proyecto se sirve por HTTP, usa las herramientas de prueba del proyecto.
 

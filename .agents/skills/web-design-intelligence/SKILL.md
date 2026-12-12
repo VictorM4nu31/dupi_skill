@@ -3,7 +3,7 @@ name: web-design-intelligence
 description: Planea, diseña e implementa sitios de marca, landing pages y portafolios. Úsala para propuestas de dirección artística, páginas integradas y ajustes visuales o de interacción como un menú móvil. Excluye backend aislado, ERP especializado y 3D.
 license: MIT
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
   language: "es"
 ---
 
@@ -37,7 +37,7 @@ Las rutas siguientes son relativas a esta carpeta, no al proyecto del usuario.
 
 | Necesidad actual | Referencia |
 |---|---|
-| Elegir o revisar identidad y concepto | [Dirección artística](references/art-direction.md) |
+| Elegir identidad, revisar conceptos o comparar propuestas | [Dirección artística](references/art-direction.md) |
 | Contenido incompleto, imágenes, fuentes o referencias externas | [Contenido y recursos](references/content-and-assets.md) |
 | Componer una página, retícula, jerarquía o variantes móviles | [Composición responsive](references/composition-responsive.md) |
 | Añadir o corregir animación | [Movimiento](references/motion.md) |

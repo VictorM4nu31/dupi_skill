@@ -7,9 +7,10 @@ import { parseArgs } from 'node:util';
 import { summarizePair } from './summarize-pair.mjs';
 import { repair } from './repair.mjs';
 import { measureLayout, measureContrast, suggestForeground, sharedColors } from './visual.mjs';
+import { measurePatterns, compareReports } from './patterns.mjs';
 
 const require = createRequire(import.meta.url);
-const modes = ['inspect', 'responsive', 'accessibility', 'visual', 'validate', 'repair', 'report'];
+const modes = ['inspect', 'responsive', 'accessibility', 'visual', 'validate', 'repair', 'report', 'compare'];
 const usage = 'design <inspect|responsive|accessibility|visual|validate|repair> archivo.html [--widths 320,390,768,1440] [--cta "Contactar" --href "#contacto"] [--email correo] [repair: --output copia.html] | design report carpeta-del-par';
 
 function widthsFor(input) {
@@ -134,11 +135,19 @@ export async function audit(browser, mode, file, options = {}) {
       id, width, method: 'navegador', status: passed ? 'aprobado' : 'fallido', observed
     });
     try {
-      if (mode === 'visual') await page.emulateMedia({ reducedMotion: 'reduce' });
+      const visual = mode === 'visual' || mode === 'compare';
+      if (visual) await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto(pathToFileURL(html).href);
-      if (mode === 'visual') {
+      if (visual) {
         await page.evaluate(() => document.fonts.ready.then(() => true));
         const layout = await page.evaluate(measureLayout);
+        if (mode === 'compare') {
+          const observed = await page.evaluate(measurePatterns);
+          observed.colors = layout.colors.top.map(entry => entry.value);
+          observed.scale = layout.typography.h1ToParagraph;
+          checks.push({id:'patrones', width, method:'DOM', status:'informativo', observed});
+          continue;
+        }
         checks.push({ id:'composición', width, method:'DOM', status:'informativo', observed:layout });
         await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
         const contrast = await page.evaluate(measureContrast);
@@ -191,11 +200,19 @@ export async function audit(browser, mode, file, options = {}) {
 async function main() {
   const { positionals, values } = parseArgs({ allowPositionals: true, options: {
     widths: { type: 'string' }, cta: { type: 'string' }, href: { type: 'string' },
-    email: { type: 'string' }, output: { type: 'string' }, help: { type: 'boolean' }
+    email: { type: 'string' }, output: { type: 'string' }, help: { type: 'boolean' },
+    scope: { type: 'string' }
   } });
-  if (values.help) return console.log(usage);
+  const compareUsage = 'design compare a.html b.html [...] --scope same-site|cross-project [--widths 390,1440]';
+  if (values.help) return console.log(usage + '\n' + compareUsage);
   const [mode, file] = positionals;
-  if (!modes.includes(mode) || positionals.length !== 2 ||
+  const files = positionals.slice(1);
+  if (mode === 'compare') {
+    if (files.length < 2 || files.length > 16 || !['same-site','cross-project'].includes(values.scope) ||
+        new Set(files.map(path => realpathSync(path))).size !== files.length) throw new Error(compareUsage);
+    values.widths ??= '390,1440';
+  } else if (values.scope !== undefined || files.length !== 1) throw new Error(usage);
+  if (!modes.includes(mode) ||
       (mode === 'report' && values.widths !== undefined) ||
       (mode === 'repair') !== Boolean(values.output) ||
       (!['validate', 'repair'].includes(mode) && [values.cta, values.href, values.email].some(v => v !== undefined)) ||
@@ -205,6 +222,14 @@ async function main() {
   const { chromium } = require(process.env.WDI_PLAYWRIGHT || 'playwright');
   const browser = await chromium.launch({ executablePath: process.env.WDI_BROWSER || undefined });
   try {
+    if (mode === 'compare') {
+      const reports = [];
+      for (const path of files) reports.push(await audit(browser, mode, path, values));
+      const comparison = compareReports(reports, values.scope);
+      console.log(JSON.stringify(comparison, null, 2));
+      if (comparison.status === 'pendiente') process.exitCode = 2;
+      return;
+    }
     const result = mode === 'repair'
       ? await repair(file, values.output, path => audit(browser, 'validate', path, values))
       : await audit(browser, mode, file, values);

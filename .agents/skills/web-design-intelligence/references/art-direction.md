@@ -32,6 +32,21 @@ No uses radios, degradados o tipografías populares como detectores de mala cali
 
 Cuando uses una referencia externa, registra URL, fecha, principio observado y adaptación. No afirmes haber visto el sitio si sólo leíste una descripción. La referencia visual no demuestra usabilidad.
 
+## Diferenciación entre propuestas
+
+Compara diseños sólo cuando el encargo requiera distinguir propuestas o mantener una identidad. Si está instalado el evaluador WDI 0.5 y tienes dos HTML locales de confianza, ejecuta `node scripts/design.mjs compare a.html b.html --scope cross-project --widths 390,1440`. Para rutas de una misma marca usa `--scope same-site`. Si las relaciones son distintas, separa las comparaciones.
+
+Lee la secuencia de bloques, la posición del título, la escala y los colores. Una coincidencia sostenida invita a revisar la razón de la estructura. Examina los renders y vincula cada cambio con una diferencia del contenido. Si faltan datos, compara manualmente las acciones y la evidencia que necesita el visitante.
+
+| Encargo | Señal que conviene investigar | Decisión y forma de comprobarla |
+|---|---|---|
+| Servicio sin fotografías | Tres tarjetas intercambiables para cualquier negocio | Si el valor está en el proceso, muestra cómo una entrada se convierte en un entregable real. Comprueba si se entiende qué recibe el cliente antes de contactar. |
+| Portafolio | Todos los casos muestran la misma ficha aunque el rol sea diferente | Destaca una decisión verificable por caso, como anotaciones de jerarquía o una comparación de estados. Comprueba si el lector puede distinguir autoría y resultado. |
+| Página de una marca existente | El título, los enlaces y el ritmo coinciden con otras rutas | Conserva navegación, tokens y patrones de lectura. Cambia el orden sólo cuando la tarea de esa ruta lo justifique. |
+| Alternativas para un mismo brief | La paleta cambia y la estructura se repite | Contrasta dos hipótesis de lectura, por ejemplo evidencia primero frente a explicación del proceso. Evalúa cuál permite decidir con menos ambigüedad. |
+
+Evita cambiar estilos sólo para reducir la semejanza medida. Una secuencia distinta tampoco garantiza originalidad. Registra qué se conserva y qué cambia por una razón del brief.
+
 ## Fundamento
 
 La separación entre atractivo y éxito de tareas se apoya en [NN/g: efecto estético y usabilidad](https://www.nngroup.com/articles/aesthetic-usability-effect/). Las fichas y el método de este archivo son heurísticas propias que deben validarse en los proyectos; no son leyes universales.

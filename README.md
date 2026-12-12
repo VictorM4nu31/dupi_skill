@@ -1,6 +1,6 @@
 # Web Design Intelligence
 
-Versión 0.4.0 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
+Versión 0.5.0 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
 
 La fuente distribuible está en [`.agents/skills/web-design-intelligence/`](.agents/skills/web-design-intelligence/SKILL.md). Incluye un núcleo, cinco referencias condicionales y una plantilla de registro. No requiere dependencias de runtime, Python ni MCP propio.
 
@@ -33,7 +33,7 @@ node --test scripts/*.test.mjs
 
 El comprobador valida el subconjunto de metadatos utilizado por este paquete, rutas relativas autocontenidas y la integridad del catálogo de evaluación. No es un parser YAML general, un validador completo de Agent Skills ni una prueba de calidad visual.
 
-La versión 0.4.0 pasó la validación de referencia con `agentskills validate .agents/skills/web-design-intelligence`. El [historial](evaluations/VALIDATION.md) identifica versiones y métodos.
+La versión 0.5.0 pasó la validación de referencia con `agentskills validate .agents/skills/web-design-intelligence`. El [historial](evaluations/VALIDATION.md) identifica versiones y métodos.
 
 ## Evaluador opcional para HTML local
 
@@ -73,6 +73,21 @@ El modo visual espera las fuentes disponibles y solicita movimiento reducido. Em
 Para colores hexadecimales opacos el evaluador prueba mezclas sRGB con blanco o negro en pasos de 1 %. Selecciona el primer paso que supera o iguala el umbral usando luminancia linealizada. `suggestion` considera el texto de un par. `sharedColors` busca una propuesta para un valor presente en varios pares fallidos, conservando también los umbrales de los pares aprobados que lo usan en ese ancho. Omite propuestas conjuntas cuando hay más de 200 grupos aprobados o fallidos. El informe muestra hasta 12 ejemplos por grupo. Los casos incompletos quedan fuera del cálculo.
 
 Las propuestas son independientes. Confirma qué variable CSS controla cada uso, prueba un cambio a la vez y vuelve a medir. El comando visual sólo lee la página.
+
+## Comparar diseños con el mismo navegador
+
+```powershell
+$casos = 'evaluations/results/iteration-3/professional-portfolio'
+node scripts/design.mjs compare "$casos/with-skill-rep3/index.html" "$casos/without-skill-rep3/index.html" --scope cross-project
+```
+
+Indica de 2 a 16 archivos HTML locales distintos. Usa `--scope cross-project` para propuestas independientes y `--scope same-site` para rutas de un sitio. La herramienta usa 390 y 1440 px salvo que indiques otros anchos con `--widths`. Mide cada página una vez por ancho con movimiento reducido y compara todos los pares. Los índices left y right apuntan a reports desde cero.
+
+Cada bloque se describe por los tipos de contenido presentes y el tamaño del mayor grupo de artículos o elementos de lista a partir de tres hermanos. Se consideran los hijos visibles de main o body, descendiendo por envoltorios únicos. El detector busca la subsecuencia común más larga y compara el primer h1. Para señalar una coincidencia sostenida exige en cada ancho al menos un 80 % de la secuencia más larga, igual alineación del título y una diferencia máxima de una décima en la posición y anchura normalizadas y redondeadas a décimas.
+
+Las coincidencias se etiquetan como revisión de repetición o continuidad según el alcance declarado. El solapamiento de los doce colores de texto más frecuentes y la similitud de escala h1/p (tolerancia del 10 %) aportan contexto. Los umbrales son heurísticos. Contrasta la estructura con los renders, el brief y las [fichas de dirección artística](.agents/skills/web-design-intelligence/references/art-direction.md).
+
+La salida 0 indica comparación informativa, incluso cuando hay patrones comunes. La salida 2 indica una medición pendiente o un error. Las secuencias de menos de tres bloques, de un solo tipo, truncadas a partir del bloque 65 o sin título medible requieren revisión manual.
 
 ## Autocorrección de desbordamientos
 
