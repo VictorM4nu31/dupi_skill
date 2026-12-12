@@ -1,0 +1,21 @@
+PASS lang es
+PASS viewport
+PASS demo ficticia visible
+PASS oferta: diagnostico/mapa/estructura
+PASS para quien
+PASS entregables
+PASS proceso 4 pasos reales
+PASS no desarrollo ni promesas
+PASS contacto demo mailto
+PASS contacto rotulado demo
+PASS sin formulario
+PASS sin precios/testimonios falsos (solo negacion)
+PASS sin recursos externos http
+PASS anclas: servicio/proceso/contacto
+PASS seccion contacto id
+PASS barra movil contacto
+PASS 320px: media + sin anchos fijos grandes
+PASS JS sin red/envios
+PASS accesibilidad basica: skip/nav aria/alt roles
+
+ALL PASS

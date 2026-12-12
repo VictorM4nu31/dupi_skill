@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mara Vidal — Portafolio de demostración</title>
+<meta name="description" content="Portafolio de demostración de Mara Vidal, diseñadora editorial. Persona y proyectos ficticios.">
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+<header class="site-header">
+  <p class="brand"><a href="#inicio">Mara Vidal</a> <span>Portafolio de demostración</span></p>
+  <nav aria-label="Navegación principal">
+    <ul>
+      <li><a href="#proyectos" data-nav>Proyectos</a></li>
+      <li><a href="#metodo" data-nav>Método</a></li>
+      <li><a href="#contacto" data-nav>Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="contenido">
+  <section id="inicio" class="hero" aria-labelledby="titulo-principal">
+    <p class="eyebrow">Demo · Persona y proyectos ficticios · Sin premios ni métricas comerciales</p>
+    <h1 id="titulo-principal">Diseño editorial para publicaciones que necesitan orden y lectura continua.</h1>
+    <p class="lead">Soy Mara Vidal, diseñadora editorial. Trabajo con editoriales pequeñas y organizaciones culturales que tienen material extenso —entrevistas, archivos, catálogos— y necesitan convertirlo en páginas claras sin perder su voz.</p>
+    <p>Mi manera de trabajar es precisa, curiosa y sobria. Antes de contactarme deberías poder ver, en cada proyecto, <strong>qué hice yo, qué decidí y qué no hice</strong>.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#proyectos">Elegir un proyecto</a>
+      <a class="btn" href="#contacto">Ir al contacto</a>
+    </div>
+    <p class="keyboard-note">Navegación por teclado: usa <kbd>Tab</kbd> para moverte, <kbd>Enter</kbd> para abrir un enlace y el primer enlace «Saltar al contenido» para ir directo a los proyectos.</p>
+  </section>
+
+  <section id="proyectos" aria-labelledby="titulo-proyectos">
+    <div class="section-head">
+      <p class="kicker">1 · Elegir un proyecto</p>
+      <h2 id="titulo-proyectos">Dos casos, dos problemas de orden</h2>
+      <p>Elige el que más se parezca a tu material. En cada caso encontrarás el rol de Mara separado del trabajo de otras personas.</p>
+    </div>
+
+    <div class="project-chooser">
+      <a class="chooser-card chooser-a" href="#cuaderno">
+        <span class="chooser-num">Caso 01</span>
+        <strong>Cuaderno de barrio</strong>
+        <span>Entrevistas largas para una publicación cultural. Arquitectura editorial y maquetación.</span>
+        <span class="chooser-go">Ver mi contribución →</span>
+      </a>
+      <a class="chooser-card chooser-b" href="#semillas">
+        <span class="chooser-num">Caso 02</span>
+        <strong>Archivo de semillas</strong>
+        <span>Catálogo educativo con fichas de longitudes muy distintas. Jerarquía tipográfica.</span>
+        <span class="chooser-go">Ver mi contribución →</span>
+      </a>
+    </div>
+  </section>
+
+  <article id="cuaderno" class="case case-a" aria-labelledby="titulo-cuaderno">
+    <p class="kicker">Caso 01 · Publicación cultural</p>
+    <h2 id="titulo-cuaderno">Cuaderno de barrio</h2>
+    <p class="case-lead">Organizar entrevistas largas para permitir lectura continua y, a la vez, consulta rápida.</p>
+
+    <div class="role-grid" aria-label="Rol de Mara en Cuaderno de barrio">
+      <div class="role-box role-did">
+        <h3>Qué hizo Mara</h3>
+        <ul>
+          <li><strong>Arquitectura editorial</strong> del material.</li>
+          <li><strong>Maquetación</strong> y sistema de páginas.</li>
+        </ul>
+      </div>
+      <div class="role-box role-not">
+        <h3>Qué no hizo</h3>
+        <ul>
+          <li>No realizó las entrevistas.</li>
+          <li>No tomó las fotografías.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>La decisión</h3>
+    <p>Separar en la página tres clases de texto que antes se mezclaban, para que cada una se lea de una manera distinta:</p>
+    <ol class="decision-list">
+      <li><strong>Narración:</strong> el hilo principal, en columna continua.</li>
+      <li><strong>Citas:</strong> marcadas tipográficamente, sin interrumpir el hilo.</li>
+      <li><strong>Notas de contexto:</strong> en un espacio propio y estable, consultable sin perder la página.</li>
+    </ol>
+
+    <figure class="diagram" aria-labelledby="fig-cuaderno">
+      <figcaption id="fig-cuaderno"><strong>Representación del proceso.</strong> Diagrama tipográfico propio del sistema de páginas — no es una fotografía de una entrega real.</figcaption>
+      <div class="page-system" aria-hidden="true">
+        <div class="mini-page">
+          <span class="zone zone-narration">Narración</span>
+          <span class="zone zone-quote">«Cita»</span>
+          <span class="zone zone-note">Nota de contexto</span>
+        </div>
+        <div class="mini-page">
+          <span class="zone zone-quote">«Cita»</span>
+          <span class="zone zone-narration tall">Narración</span>
+          <span class="zone zone-note">Nota de contexto</span>
+        </div>
+        <div class="mini-page">
+          <span class="zone zone-narration">Narración</span>
+          <span class="zone zone-narration">Narración</span>
+          <span class="zone zone-note">Nota de contexto</span>
+        </div>
+      </div>
+      <p class="diagram-note">La posición de cada zona se repite página a página: el lector aprende dónde mirar sin que se lo expliquen.</p>
+    </figure>
+
+    <div class="result-box">
+      <h3>Resultado documentado en esta demo</h3>
+      <p>Sistema de páginas y maqueta de 32 páginas. Es un resultado de trabajo editorial; no se afirma ningún dato de ventas ni de recepción.</p>
+    </div>
+    <p><a href="#contacto">¿Tienes un material parecido? Ir al contacto →</a></p>
+  </article>
+
+  <article id="semillas" class="case case-b" aria-labelledby="titulo-semillas">
+    <p class="kicker">Caso 02 · Catálogo educativo</p>
+    <h2 id="titulo-semillas">Archivo de semillas</h2>
+    <p class="case-lead">Catalogar una colección educativa cuyas fichas tenían nombres y descripciones de longitudes muy distintas.</p>
+
+    <div class="role-grid" aria-label="Rol de Mara en Archivo de semillas">
+      <div class="role-box role-did">
+        <h3>Qué hizo Mara</h3>
+        <ul>
+          <li><strong>Jerarquía tipográfica</strong> de las fichas.</li>
+          <li>Diseño del <strong>sistema de fichas</strong> del catálogo.</li>
+        </ul>
+      </div>
+      <div class="role-box role-not">
+        <h3>Límites del caso</h3>
+        <ul>
+          <li>Sin afirmaciones de mejora porcentual.</li>
+          <li>El contenido de la colección no es de Mara: es el material que ordena.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>El problema y la decisión</h3>
+    <p>Si cada ficha crecía con su texto, nada quedaba alineado. La decisión fue doble:</p>
+    <ol class="decision-list">
+      <li><strong>Posiciones estables</strong> para identificar cada ejemplar: siempre en el mismo lugar.</li>
+      <li><strong>Espacio flexible</strong> para las notas: crece o se acorta según el texto, sin mover la identificación.</li>
+    </ol>
+
+    <figure class="diagram" aria-labelledby="fig-semillas">
+      <figcaption id="fig-semillas"><strong>Representación del proceso.</strong> Composición tipográfica propia de los seis tipos de ficha — no es una fotografía de fichas reales.</figcaption>
+      <div class="ficha-system" aria-hidden="true">
+        <div class="ficha"><span class="ficha-id">ID · Nombre breve</span><span class="ficha-note short"></span></div>
+        <div class="ficha"><span class="ficha-id">ID · Nombre muy largo de una variedad</span><span class="ficha-note"></span></div>
+        <div class="ficha"><span class="ficha-id">ID · Nombre</span><span class="ficha-note long"></span></div>
+        <div class="ficha"><span class="ficha-id">ID · Nombre intermedio</span><span class="ficha-note"></span></div>
+        <div class="ficha"><span class="ficha-id">ID · Nombre breve</span><span class="ficha-note long"></span></div>
+        <div class="ficha"><span class="ficha-id">ID · Nombre de longitud media</span><span class="ficha-note short"></span></div>
+      </div>
+      <p class="diagram-note">La identificación no se mueve; lo flexible es el espacio de notas. Así, fichas desiguales siguen siendo comparables.</p>
+    </figure>
+
+    <div class="result-box">
+      <h3>Resultado documentado en esta demo</h3>
+      <p>Seis tipos de ficha definidos a partir de esa regla. No se afirma ninguna mejora porcentual: el resultado es un sistema reutilizable para el catálogo.</p>
+    </div>
+    <p><a href="#contacto">¿Tu archivo tiene fichas desiguales? Ir al contacto →</a></p>
+  </article>
+
+  <section id="metodo" aria-labelledby="titulo-metodo">
+    <div class="section-head">
+      <p class="kicker">2 · Método de trabajo</p>
+      <h2 id="titulo-metodo">Cómo trabajo</h2>
+    </div>
+    <ol class="method-list">
+      <li><strong>Recibir y leer el material.</strong> Entiendo qué es texto principal, qué es cita, qué es contexto y qué es dato.</li>
+      <li><strong>Ordenar antes de maquetar.</strong> Defino la arquitectura editorial: qué va junto, qué se separa y qué se repite.</li>
+      <li><strong>Probar en página.</strong> Los casos extremos —la entrevista más larga, la ficha más breve— deciden el sistema, no el caso medio.</li>
+      <li><strong>Entregar un sistema.</strong> Unas reglas claras que otra persona pueda seguir en las páginas siguientes.</li>
+    </ol>
+  </section>
+
+  <section id="contacto" class="contact" aria-labelledby="titulo-contacto">
+    <p class="kicker">3 · Contacto</p>
+    <h2 id="titulo-contacto">Hablemos de tu publicación</h2>
+    <p>Si diriges una editorial pequeña o una organización cultural y tienes material que necesita orden, escríbeme. En esta demo el correo es ficticio y no se envía ningún mensaje:</p>
+    <p class="email-line">
+      <a href="mailto:mara@portfolio.example" class="email">mara@portfolio.example</a>
+      <span class="demo-tag">dirección de demostración</span>
+    </p>
+    <button type="button" id="copy-email" class="btn">Copiar la dirección</button>
+    <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+    <p class="small">Este sitio es un portafolio de demostración: persona, proyectos y correo son ficticios. No publicar ni enviar mensajes desde esta página.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Mara Vidal — Portafolio de demostración. Persona y proyectos ficticios, sin imágenes finales: los diagramas representan el proceso.</p>
+  <p><a href="#inicio">Volver arriba</a></p>
+</footer>
+</body>
+</html>

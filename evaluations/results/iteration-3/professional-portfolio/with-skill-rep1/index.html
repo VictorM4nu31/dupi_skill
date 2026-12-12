@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portafolio de demostración de Mara Vidal, diseñadora editorial. Arquitectura editorial, maquetación y jerarquía tipográfica para editoriales pequeñas y organizaciones culturales.">
+<title>Mara Vidal — Diseño editorial · Portafolio de demostración</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <p class="brand"><span class="brand-name">Mara Vidal</span> <span class="brand-sub">Diseño editorial</span></p>
+    <nav aria-label="Navegación principal">
+      <ul class="nav-list">
+        <li><a href="#proyectos" data-nav="proyectos">Proyectos</a></li>
+        <li><a href="#metodo" data-nav="metodo">Método</a></li>
+        <li><a href="#contacto" data-nav="contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<p class="demo-bar" role="note">
+  <span class="wrap demo-bar-inner"><strong>Portafolio de demostración.</strong>
+  Mara Vidal y los proyectos descritos son ficticios. No hay premios ni métricas comerciales que mostrar.</span>
+</p>
+
+<main id="contenido" tabindex="-1">
+
+  <!-- Presentación -->
+  <section class="hero wrap" aria-labelledby="titulo-principal">
+    <p class="folio">Folio 01 · Presentación</p>
+    <h1 id="titulo-principal">Ordeno textos largos para que se puedan leer <em>y</em> consultar.</h1>
+    <p class="hero-lead">Soy diseñadora editorial. Trabajo con editoriales pequeñas y
+    organizaciones culturales que tienen mucho material —entrevistas, archivos,
+    catálogos— y necesitan darle una forma legible sin volverlo plano.</p>
+
+    <div class="hero-grid">
+      <div class="contribution-box">
+        <h2>Mi contribución, en una frase</h2>
+        <p>Hago <strong>arquitectura editorial y maquetación</strong> y
+        <strong>jerarquía tipográfica</strong>: decido qué se lee primero, qué se
+        consulta después y dónde queda cada pieza en la página.</p>
+        <p class="not-made">Lo que <strong>no</strong> hago en los casos de abajo:
+        las entrevistas, las fotografías ni la investigación de archivo. Esas
+        contribuciones son de otras personas; aquí muestro solo la mía.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#proyectos">Ver los proyectos</a>
+        <a class="btn btn-secondary" href="#contacto">Ir al contacto</a>
+        <p class="hero-note">Cada proyecto indica, antes que nada, cuál fue mi rol.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Índice de proyectos -->
+  <section class="wrap" id="proyectos" aria-labelledby="titulo-proyectos" tabindex="-1">
+    <p class="folio">Folio 02 · Proyectos</p>
+    <h2 id="titulo-proyectos" class="section-title">Dos casos. En cada uno: el problema, mi rol y qué quedó.</h2>
+    <ol class="index-list">
+      <li>
+        <a href="#cuaderno">
+          <span class="index-num" aria-hidden="true">01</span>
+          <span class="index-body"><strong>Cuaderno de barrio</strong>
+          <span>Entrevistas largas para una publicación cultural</span></span>
+          <span class="index-role">Mi rol: arquitectura editorial y maquetación</span>
+        </a>
+      </li>
+      <li>
+        <a href="#archivo">
+          <span class="index-num" aria-hidden="true">02</span>
+          <span class="index-body"><strong>Archivo de semillas</strong>
+          <span>Catálogo de una colección educativa</span></span>
+          <span class="index-role">Mi rol: jerarquía tipográfica y fichas</span>
+        </a>
+      </li>
+    </ol>
+  </section>
+
+  <!-- Caso 1 -->
+  <article class="case wrap" id="cuaderno" aria-labelledby="titulo-cuaderno" tabindex="-1">
+    <p class="folio case-folio">Caso 01 · Publicación cultural</p>
+    <h2 id="titulo-cuaderno" class="case-title">Cuaderno de barrio</h2>
+    <p class="case-intro">Una publicación cultural reunió entrevistas largas con
+    vecinos y vecinas. El material era rico, pero en página se leía como un bloque:
+    narración, citas y notas de contexto competían en el mismo nivel.</p>
+
+    <dl class="case-facts">
+      <div><dt>El problema</dt><dd>Entrevistas extensas sin una manera clara de
+      alternar lectura continua y consulta puntual de citas y notas.</dd></div>
+      <div class="fact-role"><dt>Mi rol</dt><dd><strong>Arquitectura editorial y
+      maquetación.</strong> Definí el sistema de páginas y la relación entre
+      los tres tipos de texto.</dd></div>
+      <div><dt>Lo que no hice</dt><dd>Las entrevistas ni las fotografías. Ese trabajo
+      fue del equipo de la publicación; no lo presento como mío.</dd></div>
+      <div><dt>La decisión</dt><dd>Separé <strong>narración, citas y notas de
+      contexto</strong> en zonas estables de la página, para permitir lectura
+      continua y consulta sin perder el hilo.</dd></div>
+      <div><dt>Resultado documentado (demo)</dt><dd>Sistema de páginas y maqueta
+      de 32 páginas. Sin datos de ventas ni de recepción: no los afirmo.</dd></div>
+    </dl>
+
+    <figure class="diagram" aria-labelledby="cap-cuaderno">
+      <p class="diagram-head">Representación del proceso — página tipo</p>
+      <div class="controls" role="group" aria-label="Mostrar u ocultar capas de la página tipo">
+        <button type="button" class="toggle-btn" data-layer="layer-narracion" aria-pressed="true">Narración</button>
+        <button type="button" class="toggle-btn" data-layer="layer-citas" aria-pressed="true">Citas</button>
+        <button type="button" class="toggle-btn" data-layer="layer-notas" aria-pressed="true">Notas de contexto</button>
+      </div>
+      <div class="page-spread" aria-hidden="true">
+        <div class="spread-page">
+          <p class="sp-folio">12</p>
+          <p class="sp-kicker" data-layer-target="layer-narracion">Narración</p>
+          <p class="sp-text" data-layer-target="layer-narracion">El relato avanza en una columna continua. Quien lee de corrido no tiene que saltar de bloque en bloque.</p>
+          <p class="sp-text" data-layer-target="layer-narracion">El texto es un marcador tipográfico: representa la zona, no reproduce contenido real.</p>
+        </div>
+        <div class="spread-page">
+          <blockquote class="sp-quote" data-layer-target="layer-citas">«La voz citada ocupa su propia zona, reconocible de un vistazo.»</blockquote>
+          <p class="sp-note" data-layer-target="layer-notas"><strong>Nota de contexto.</strong> Datos, fechas o aclaraciones que apoyan la lectura sin interrumpirla.</p>
+          <p class="sp-folio">13</p>
+        </div>
+      </div>
+      <figcaption id="cap-cuaderno">Composición tipográfica propia que representa el proceso.
+      No es una fotografía ni la página real de un entregable. Usa los botones para
+      mostrar u ocultar cada capa y ver cómo se sostiene la lectura.</figcaption>
+    </figure>
+
+    <ol class="steps">
+      <li><strong>Levanté el material</strong> junto al equipo y separé los tres tipos de texto antes de maquetar.</li>
+      <li><strong>Definí zonas estables:</strong> narración en columna continua, cita con marca propia, nota al margen de la lectura principal.</li>
+      <li><strong>Maqueté un sistema de 32 páginas</strong> reutilizable para siguientes entregas de la publicación.</li>
+    </ol>
+    <p class="case-next"><a href="#archivo">Siguiente caso: Archivo de semillas ↓</a></p>
+  </article>
+
+  <!-- Caso 2 -->
+  <article class="case wrap" id="archivo" aria-labelledby="titulo-archivo" tabindex="-1">
+    <p class="folio case-folio">Caso 02 · Catálogo educativo</p>
+    <h2 id="titulo-archivo" class="case-title">Archivo de semillas</h2>
+    <p class="case-intro">Un catálogo para una colección educativa reúne fichas muy
+    desiguales: nombres de una línea junto a descripciones larguísimas. Si cada ficha
+    se compone a su aire, el catálogo se desordena.</p>
+
+    <dl class="case-facts">
+      <div><dt>El problema</dt><dd>Nombres y descripciones de longitudes muy
+      distintas rompían la comparación entre fichas.</dd></div>
+      <div class="fact-role"><dt>Mi rol</dt><dd><strong>Jerarquía tipográfica y
+      diseño de fichas.</strong> Establecí qué se identifica siempre en el mismo
+      sitio y qué puede crecer.</dd></div>
+      <div><dt>Lo que no hice</dt><dd>La catalogación botánica ni los textos de las
+      fichas. Mi trabajo fue la estructura que los presenta.</dd></div>
+      <div><dt>La decisión</dt><dd><strong>Posiciones estables</strong> para la
+      identificación (nombre y código) y <strong>espacio flexible</strong> para las
+      notas, que absorbe textos cortos y largos sin mover el resto.</dd></div>
+      <div><dt>Resultado documentado (demo)</dt><dd>Seis tipos de ficha que cubren
+      las combinaciones de longitud del catálogo. No afirmo mejoras porcentuales.</dd></div>
+    </dl>
+
+    <figure class="diagram" aria-labelledby="cap-archivo">
+      <p class="diagram-head">Representación del proceso — tipos de ficha</p>
+      <p class="diagram-help" id="ayuda-fichas">Elige un tipo de ficha con las flechas del teclado (← →) o con Tab y Enter. Observa qué posiciones no se mueven.</p>
+      <div class="tablist" role="tablist" aria-label="Tipos de ficha" aria-describedby="ayuda-fichas">
+        <button type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" data-tab="1">Ficha A</button>
+        <button type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" data-tab="2">Ficha B</button>
+        <button type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" data-tab="3">Ficha C</button>
+        <button type="button" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1" data-tab="4">Ficha D</button>
+        <button type="button" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" tabindex="-1" data-tab="5">Ficha E</button>
+        <button type="button" role="tab" id="tab-6" aria-controls="panel-6" aria-selected="false" tabindex="-1" data-tab="6">Ficha F</button>
+      </div>
+
+      <div class="tab-panels">
+        <div class="ficha" role="tabpanel" id="panel-1" aria-labelledby="tab-1" data-panel="1" tabindex="0">
+          <p class="ficha-code">Código fijo · AS-001</p>
+          <h3 class="ficha-name">Nombre corto</h3>
+          <p class="ficha-desc">Descripción breve, de una línea.</p>
+          <p class="ficha-note"><strong>Nota.</strong> Sin nota adicional.</p>
+        </div>
+        <div class="ficha" role="tabpanel" id="panel-2" aria-labelledby="tab-2" data-panel="2" tabindex="0" hidden>
+          <p class="ficha-code">Código fijo · AS-014</p>
+          <h3 class="ficha-name">Nombre mucho más largo que ocupa dos líneas al componerse</h3>
+          <p class="ficha-desc">Descripción breve.</p>
+          <p class="ficha-note"><strong>Nota.</strong> El nombre crece; el código no se mueve.</p>
+        </div>
+        <div class="ficha" role="tabpanel" id="panel-3" aria-labelledby="tab-3" data-panel="3" tabindex="0" hidden>
+          <p class="ficha-code">Código fijo · AS-022</p>
+          <h3 class="ficha-name">Nombre corto</h3>
+          <p class="ficha-desc">Descripción muy extensa que ocupa varias líneas y pone a prueba el espacio flexible: crece la nota, no se desplaza la identificación.</p>
+          <p class="ficha-note"><strong>Nota.</strong> Espacio flexible en acción.</p>
+        </div>
+        <div class="ficha" role="tabpanel" id="panel-4" aria-labelledby="tab-4" data-panel="4" tabindex="0" hidden>
+          <p class="ficha-code">Código fijo · AS-031</p>
+          <h3 class="ficha-name">Nombre intermedio</h3>
+          <p class="ficha-desc">Descripción intermedia, con una segunda línea de apoyo.</p>
+          <p class="ficha-note"><strong>Nota.</strong> Nota de dos líneas para equilibrar la ficha.</p>
+        </div>
+        <div class="ficha" role="tabpanel" id="panel-5" aria-labelledby="tab-5" data-panel="5" tabindex="0" hidden>
+          <p class="ficha-code">Código fijo · AS-040</p>
+          <h3 class="ficha-name">Nombre corto</h3>
+          <p class="ficha-desc">Sin descripción.</p>
+          <p class="ficha-note"><strong>Nota.</strong> La ausencia también tiene su sitio previsto.</p>
+        </div>
+        <div class="ficha" role="tabpanel" id="panel-6" aria-labelledby="tab-6" data-panel="6" tabindex="0" hidden>
+          <p class="ficha-code">Código fijo · AS-057</p>
+          <h3 class="ficha-name">Nombre largo con descripción larga</h3>
+          <p class="ficha-desc">La combinación más extensa del catálogo: todo crece dentro de su zona y la ficha siguiente empieza donde debe empezar.</p>
+          <p class="ficha-note"><strong>Nota.</strong> Caso límite cubierto por el sistema.</p>
+        </div>
+      </div>
+      <figcaption id="cap-archivo">Composición tipográfica propia que representa el proceso.
+      No es una fotografía de fichas reales. Los seis tipos corresponden a las
+      combinaciones de longitud previstas en la demo.</figcaption>
+    </figure>
+
+    <ol class="steps">
+      <li><strong>Medí las longitudes reales</strong> del material y agrupé las fichas en seis tipos.</li>
+      <li><strong>Fijé las posiciones de identificación</strong> (código y nombre) para que nunca se movieran.</li>
+      <li><strong>Dejé el espacio de notas flexible</strong> y comprobé cada tipo con el texto más largo y el más corto.</li>
+    </ol>
+    <p class="case-next"><a href="#metodo">Cómo trabajo, paso a paso ↓</a></p>
+  </article>
+
+  <!-- Método -->
+  <section class="wrap section-band" id="metodo" aria-labelledby="titulo-metodo" tabindex="-1">
+    <p class="folio">Folio 03 · Método</p>
+    <h2 id="titulo-metodo" class="section-title">Método de trabajo</h2>
+    <ol class="method-list">
+      <li><span class="method-num" aria-hidden="true">1</span>
+        <div><h3>Escuchar y levantar el material</h3>
+        <p>Leo el contenido completo con quien lo produjo y separo qué tipo de texto es cada pieza. No atribuyo ese contenido como propio.</p></div></li>
+      <li><span class="method-num" aria-hidden="true">2</span>
+        <div><h3>Arquitectura editorial</h3>
+        <p>Decido el orden y las zonas: qué se lee de corrido, qué se consulta y qué acompaña sin interrumpir.</p></div></li>
+      <li><span class="method-num" aria-hidden="true">3</span>
+        <div><h3>Sistema tipográfico</h3>
+        <p>Jerarquía, posiciones estables y espacios flexibles. El sistema debe aguantar el texto más largo, no solo el ejemplo bonito.</p></div></li>
+      <li><span class="method-num" aria-hidden="true">4</span>
+        <div><h3>Maqueta y revisión</h3>
+        <p>Entrego una maqueta revisable, pongo a prueba los casos límite y ajusto antes de cerrar el sistema de páginas o fichas.</p></div></li>
+    </ol>
+  </section>
+
+  <!-- Contacto -->
+  <section class="wrap section-band contact" id="contacto" aria-labelledby="titulo-contacto" tabindex="-1">
+    <p class="folio">Folio 04 · Contacto</p>
+    <h2 id="titulo-contacto" class="section-title">Conversemos sobre tu publicación</h2>
+    <p>Busco proyectos con editoriales pequeñas y organizaciones culturales:
+    publicaciones con entrevistas extensas, catálogos desiguales o archivos que
+    necesitan orden. Si tienes un material así, cuéntame qué textos tienes y qué
+    necesitas que la página les permita hacer.</p>
+    <p class="contact-mail">
+      <a href="mailto:mara@portfolio.example">mara@portfolio.example</a>
+      <span>(correo de demostración: en este portafolio ficticio no se envían mensajes; el enlace solo muestra el destino previsto)</span>
+    </p>
+    <p><a href="#contenido">Volver arriba ↑</a></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>Mara Vidal — Diseño editorial.</strong> Portafolio de demostración: persona y proyectos ficticios.</p>
+    <p>Sin premios ni métricas comerciales. Los diagramas son composiciones tipográficas propias que representan el proceso.</p>
+  </div>
+</footer>
+
+<noscript><style>
+  [hidden] { display: block !important; }
+  .tablist { display: none; }
+</style></noscript>
+<script src="script.js"></script>
+</body>
+</html>

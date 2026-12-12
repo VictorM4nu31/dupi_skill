@@ -1,0 +1,87 @@
+{
+  "page": "file:///C:/Users/Viktors/AppData/Local/Temp/opencode/wdi-iteration-3/bounded-menu-fix/with-skill-rep3/index.html",
+  "viewport": "375x700 (emulación CDP)",
+  "checks": [
+    {
+      "check": "inicial: menú cerrado y aria-expanded=false",
+      "status": "aprobado",
+      "detail": {
+        "hidden": true,
+        "expanded": "false",
+        "display": "none",
+        "hash": ""
+      }
+    },
+    {
+      "check": "botón abre: hidden=false y aria-expanded=true",
+      "status": "aprobado",
+      "detail": {
+        "hidden": false,
+        "expanded": "true",
+        "display": "flex",
+        "hash": ""
+      }
+    },
+    {
+      "check": "clic en Proyectos cierra: hidden=true y aria-expanded=false",
+      "status": "aprobado",
+      "detail": {
+        "hidden": true,
+        "expanded": "false",
+        "display": "none",
+        "hash": "#proyectos"
+      }
+    },
+    {
+      "check": "el enlace navega a #proyectos",
+      "status": "aprobado",
+      "detail": {
+        "hidden": true,
+        "expanded": "false",
+        "display": "none",
+        "hash": "#proyectos"
+      }
+    },
+    {
+      "check": "reapertura tras Proyectos: hidden=false y aria-expanded=true",
+      "status": "aprobado",
+      "detail": {
+        "hidden": false,
+        "expanded": "true",
+        "display": "flex",
+        "hash": "#proyectos"
+      }
+    },
+    {
+      "check": "clic en Contacto cierra: hidden=true y aria-expanded=false",
+      "status": "aprobado",
+      "detail": {
+        "hidden": true,
+        "expanded": "false",
+        "display": "none",
+        "hash": "#contacto"
+      }
+    },
+    {
+      "check": "el enlace navega a #contacto",
+      "status": "aprobado",
+      "detail": {
+        "hidden": true,
+        "expanded": "false",
+        "display": "none",
+        "hash": "#contacto"
+      }
+    },
+    {
+      "check": "toggle del botón sigue cerrando con aria-expanded=false",
+      "status": "aprobado",
+      "detail": {
+        "hidden": true,
+        "expanded": "false",
+        "display": "none",
+        "hash": "#contacto"
+      }
+    }
+  ],
+  "overall": "aprobado"
+}

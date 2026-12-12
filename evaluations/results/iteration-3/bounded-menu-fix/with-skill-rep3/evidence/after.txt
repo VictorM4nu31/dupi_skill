@@ -1,0 +1,9 @@
+PASS inicial: men├║ cerrado y aria-expanded=false :: {"hidden":true,"expanded":"false","display":"none","hash":""}
+PASS bot├│n abre: hidden=false y aria-expanded=true :: {"hidden":false,"expanded":"true","display":"flex","hash":""}
+PASS clic en Proyectos cierra: hidden=true y aria-expanded=false :: {"hidden":true,"expanded":"false","display":"none","hash":"#proyectos"}
+PASS el enlace navega a #proyectos :: {"hidden":true,"expanded":"false","display":"none","hash":"#proyectos"}
+PASS reapertura tras Proyectos: hidden=false y aria-expanded=true :: {"hidden":false,"expanded":"true","display":"flex","hash":"#proyectos"}
+PASS clic en Contacto cierra: hidden=true y aria-expanded=false :: {"hidden":true,"expanded":"false","display":"none","hash":"#contacto"}
+PASS el enlace navega a #contacto :: {"hidden":true,"expanded":"false","display":"none","hash":"#contacto"}
+PASS toggle del bot├│n sigue cerrando con aria-expanded=false :: {"hidden":true,"expanded":"false","display":"none","hash":"#contacto"}
+OVERALL PASS

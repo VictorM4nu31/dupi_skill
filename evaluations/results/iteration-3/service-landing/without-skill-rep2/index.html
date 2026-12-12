@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Trazo (demostración): ordena la información de tu servicio antes de crear una web. Diagnóstico, mapa de contenido y propuesta de estructura.">
+  <title>Trazo — Ordena tu servicio antes de tu web | Demo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+  <p class="demo-banner" role="note">Sitio de demostración · Negocio y contacto ficticios · No se envían mensajes reales</p>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Trazo, ir al inicio">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" focusable="false"><path d="M5 24 C10 10, 15 26, 21 12 L27 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="27" cy="8" r="3" fill="currentColor"/></svg></span>
+        <span>Trazo</span><span class="brand-demo">demo</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menú">
+        <span aria-hidden="true">☰</span><span class="nav-toggle-text">Menú</span>
+      </button>
+      <nav id="nav-principal" class="main-nav" aria-label="Navegación principal" data-open="false">
+        <a href="#servicio">Servicio</a>
+        <a href="#para-quien">Para quién</a>
+        <a href="#entregables">Entregables</a>
+        <a href="#proceso">Proceso</a>
+        <a class="nav-cta" href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- Hero: entiende el servicio en 10 segundos -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Para profesionales independientes</p>
+          <h1>Ordena qué contar sobre tu servicio, <em>antes</em> de crear tu web.</h1>
+          <p class="lead">Trazo te ayuda a pasar del contenido disperso a un documento claro: qué preguntas responde tu servicio, en qué orden y qué debería ir en cada sección.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contacto">Ir al contacto&nbsp;<span aria-hidden="true">→</span></a>
+            <a class="btn btn-secondary" href="#proceso">Ver cómo funciona</a>
+          </div>
+          <ul class="hero-points">
+            <li>Sin desarrollo web</li>
+            <li>Sin promesas de conversión</li>
+            <li>Primera conversación para ver si encaja</li>
+          </ul>
+        </div>
+
+        <figure class="hero-figure" aria-labelledby="fig-title">
+          <div class="map-card" role="img" aria-label="Ejemplo de mapa: una pregunta principal se ordena en servicios, proceso, preguntas frecuentes y contacto.">
+            <p class="map-kicker" id="fig-title">Tu información, en un mapa</p>
+            <svg class="map-svg" viewBox="0 0 420 300" aria-hidden="true" focusable="false">
+              <rect x="118" y="14" width="184" height="52" rx="14" class="node node-main"/><text x="210" y="46" class="node-text-main">Pregunta principal</text>
+              <path d="M210 66 V100 M110 100 H310 M110 100 V134 M310 100 V134" class="line"/>
+              <rect x="18" y="134" width="184" height="56" rx="14" class="node"/><text x="110" y="158" class="node-text">Servicios</text><text x="110" y="178" class="node-sub">qué ofreces</text>
+              <rect x="218" y="134" width="184" height="56" rx="14" class="node"/><text x="310" y="158" class="node-text">Proceso</text><text x="310" y="178" class="node-sub">cómo trabajas</text>
+              <path d="M110 190 V224 M310 190 V224 M110 224 H310" class="line"/>
+              <rect x="18" y="224" width="184" height="56" rx="14" class="node node-end"/><text x="110" y="248" class="node-text">Preguntas</text><text x="110" y="268" class="node-sub">y contacto</text>
+              <rect x="218" y="224" width="184" height="56" rx="14" class="node"/><text x="310" y="248" class="node-text">Orden</text><text x="310" y="268" class="node-sub">de lectura</text>
+            </svg>
+            <p class="map-note">Ejemplo ilustrativo de la demo. Tu mapa real sale de tus materiales.</p>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Oferta -->
+    <section class="section" id="servicio" aria-labelledby="servicio-title">
+      <div class="container">
+        <p class="eyebrow">El servicio</p>
+        <h2 id="servicio-title">Una sesión para dejar tu contenido en orden</h2>
+        <p class="section-intro">No es una web terminada ni una auditoría de marketing. Es un punto de partida ordenado para que, cuando llegue el momento de crear tu sitio, sepas qué publicar y por qué.</p>
+        <div class="cards cards-3">
+          <article class="card">
+            <span class="card-num" aria-hidden="true">01</span>
+            <h3>Sesión de diagnóstico</h3>
+            <p>Conversamos sobre tu servicio, tu público y los materiales que ya tienes: textos, documentos, mensajes o enlaces.</p>
+          </article>
+          <article class="card">
+            <span class="card-num" aria-hidden="true">02</span>
+            <h3>Mapa de contenido</h3>
+            <p>Ordenamos esa información según las preguntas de tus clientes: qué va primero, qué puede esperar y qué sobra.</p>
+          </article>
+          <article class="card">
+            <span class="card-num" aria-hidden="true">03</span>
+            <h3>Propuesta de estructura</h3>
+            <p>Recibes una propuesta de secciones y prioridades, lista para usar como base de tu futura web.</p>
+          </article>
+        </div>
+        <aside class="notice" aria-label="Lo que no incluye este servicio">
+          <strong>Para ser claros:</strong> este servicio no incluye desarrollo web, precios cerrados ni promesas de conseguir clientes o conversiones. Tampoco hay testimonios ni cifras que lo avalen: es una demo.
+        </aside>
+      </div>
+    </section>
+
+    <!-- Para quién -->
+    <section class="section section-alt" id="para-quien" aria-labelledby="quien-title">
+      <div class="container two-col">
+        <div>
+          <p class="eyebrow">Para quién es</p>
+          <h2 id="quien-title">Si tienes mucho material y poco orden, esto es para ti</h2>
+          <p>Trazo está pensado para consultores y pequeños estudios que ya saben trabajar, pero no saben qué contar en su web.</p>
+          <a class="text-link" href="#contacto">Cuéntanoslo en la primera conversación →</a>
+        </div>
+        <ul class="check-list">
+          <li><strong>Tienes el contenido disperso.</strong> Textos sueltos, correos, notas y documentos que nunca llegan a la web.</li>
+          <li><strong>No sabes por dónde empezar.</strong> Cada vez que abres tu página, dudas sobre qué sección va primero.</li>
+          <li><strong>Tu servicio es claro al hablarlo.</strong> Al explicarlo a un cliente se entiende; al escribirlo, se complica.</li>
+          <li><strong>Quieres decidir antes de diseñar.</strong> Primero el mensaje y el orden; después, si quieres, la web.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Entregables -->
+    <section class="section" id="entregables" aria-labelledby="entregables-title">
+      <div class="container">
+        <p class="eyebrow">Qué recibes</p>
+        <h2 id="entregables-title">Entregables</h2>
+        <p class="section-intro">Un documento sencillo, con secciones y prioridades. Nada que requiera un software especial para leerlo.</p>
+        <div class="cards cards-3">
+          <article class="card card-plain">
+            <h3>Diagnóstico breve</h3>
+            <p>Un resumen de qué tienes, qué falta y cuál parece ser la pregunta principal de tus clientes.</p>
+          </article>
+          <article class="card card-plain">
+            <h3>Mapa de contenido</h3>
+            <p>Las preguntas frecuentes de tus clientes, agrupadas y ordenadas por prioridad.</p>
+          </article>
+          <article class="card card-plain">
+            <h3>Estructura propuesta</h3>
+            <p>Secciones sugeridas para tu futura web, con qué poner en cada una y qué dejar para después.</p>
+          </article>
+        </div>
+        <div class="example-box">
+          <h3>Ejemplo de cómo se vería el orden</h3>
+          <ol class="ordered-example">
+            <li><span>Inicio</span> — qué haces y para quién, en dos frases.</li>
+            <li><span>Servicios</span> — qué ofreces, sin mezclarlo todo.</li>
+            <li><span>Proceso</span> — cómo sería trabajar contigo.</li>
+            <li><span>Preguntas frecuentes</span> — las dudas reales, respondidas.</li>
+            <li><span>Contacto</span> — cómo dar el siguiente paso.</li>
+          </ol>
+          <p class="small">Es un ejemplo de la demo, no un contenido real de un cliente.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proceso -->
+    <section class="section section-dark" id="proceso" aria-labelledby="proceso-title">
+      <div class="container">
+        <p class="eyebrow eyebrow-light">Proceso</p>
+        <h2 id="proceso-title">Así trabajamos, paso a paso</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-num">1</span>
+            <div><h3>Revisamos tus materiales</h3><p>Nos compartes lo que ya tienes. No hace falta que esté pulido ni ordenado.</p></div>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <div><h3>Identificamos la pregunta principal</h3><p>Buscamos esa pregunta que tus clientes hacen una y otra vez, y construimos desde ahí.</p></div>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <div><h3>Entregamos el documento</h3><p>Secciones y prioridades por escrito, para que puedas revisarlas con calma.</p></div>
+          </li>
+          <li>
+            <span class="step-num">4</span>
+            <div><h3>Primera conversación</h3><p>Revisamos juntos si este servicio encaja con tu caso antes de seguir.</p></div>
+          </li>
+        </ol>
+        <p class="dark-note">Sin compromiso de continuar: la primera conversación también sirve para decir «esto no es lo que necesitas».</p>
+      </div>
+    </section>
+
+    <!-- FAQ breve con details nativos -->
+    <section class="section" id="preguntas" aria-labelledby="preguntas-title">
+      <div class="container narrow">
+        <p class="eyebrow">Preguntas frecuentes</p>
+        <h2 id="preguntas-title">Antes de escribirnos</h2>
+        <details>
+          <summary>¿Trazo crea mi página web?</summary>
+          <p>No. Trazo ordena la información y propone una estructura. El desarrollo de la web queda fuera de este servicio.</p>
+        </details>
+        <details>
+          <summary>¿Qué necesito preparar?</summary>
+          <p>Solo lo que ya tengas: textos, documentos o enlaces donde expliques tu servicio. Si está disperso, mejor: ese es justo el punto de partida.</p>
+        </details>
+        <details>
+          <summary>¿Hay precios o testimonios en esta página?</summary>
+          <p>No. Esta es una demostración sin precios, testimonios, logotipos de clientes ni estadísticas confirmados.</p>
+        </details>
+        <details>
+          <summary>¿Este formulario envía algo?</summary>
+          <p>No hay ningún formulario. La única acción de contacto es el correo de demostración de la sección siguiente.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="section section-contact" id="contacto" aria-labelledby="contacto-title">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow eyebrow-light">Contacto</p>
+          <h2 id="contacto-title">Hablemos de tu servicio</h2>
+          <p class="contact-lead">Escríbenos con una frase sobre lo que haces y qué materiales tienes. En la primera conversación vemos si encaja.</p>
+          <ul class="contact-bullets">
+            <li>No necesitas tener tu web lista.</li>
+            <li>No necesitas textos pulidos.</li>
+            <li>Sin compromiso de contratar nada más.</li>
+          </ul>
+        </div>
+        <div class="contact-card">
+          <p class="demo-tag">Dirección de demostración</p>
+          <p class="contact-instruction">Escribe a esta dirección ficticia:</p>
+          <!-- mailto a dominio .example: no entrega correo real; se rotula como demo -->
+          <a class="email-link" href="mailto:hola@trazo.example?subject=Quiero%20ordenar%20mi%20servicio%20(demo)">hola@trazo.example</a>
+          <p class="small small-light">Dominio <code>.example</code>: no es una dirección real y esta demo no envía mensajes.</p>
+          <p class="copy-status" id="copy-status" role="status"></p>
+          <button class="btn btn-copy" type="button" id="copy-email">Copiar dirección</button>
+          <a class="btn btn-primary btn-block" href="mailto:hola@trazo.example?subject=Quiero%20ordenar%20mi%20servicio%20(demo)">Escribir correo (demo)</a>
+          <p class="small small-light">Al pulsarlo se abre tu aplicación de correo. Como es <code>.example</code>, no llegará a nadie.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Trazo</strong> · Demostración · Negocio y contacto ficticios</p>
+      <p>Ordena tu servicio antes de crear tu web.</p>
+      <p><a href="#inicio">Volver arriba ↑</a> · <a href="#contacto">Contacto</a></p>
+      <p class="small">© <span id="year">2026</span> Trazo demo. Hecho solo con HTML, CSS y JavaScript, sin framework.</p>
+    </div>
+  </footer>
+
+  <!-- Barra fija de contacto solo en móvil -->
+  <div class="mobile-bar" aria-label="Acceso rápido al contacto">
+    <a href="#servicio">Servicio</a>
+    <a class="mobile-bar-main" href="#contacto">Contacto →</a>
+  </div>
+</body>
+</html>

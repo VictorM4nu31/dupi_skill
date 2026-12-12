@@ -1,0 +1,177 @@
+{
+  "url": "file:///C:/Users/Viktors/AppData/Local/Temp/opencode/wdi-iteration-3/professional-portfolio/with-skill-rep1/index.html",
+  "consoleMsgs": [],
+  "contrast": [
+    [
+      "texto/papel",
+      "14.35"
+    ],
+    [
+      "texto/papel elevado",
+      "15.74"
+    ],
+    [
+      "acento/papel",
+      "8.28"
+    ],
+    [
+      "teal/papel",
+      "6.84"
+    ],
+    [
+      "blanco/acento(btn)",
+      "6.93"
+    ],
+    [
+      "blanco/teal(btn)",
+      "7.64"
+    ]
+  ],
+  "results": [
+    {
+      "name": "Título identifica demo",
+      "ok": true,
+      "detail": "Mara Vidal — Diseño editorial · Portafolio de demostración"
+    },
+    {
+      "name": "Contenido presente: \"Cuaderno de barrio\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Contenido presente: \"Archivo de semillas\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Contenido presente: \"mara@portfolio.example\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Contenido presente: \"arquitectura editorial\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Contenido presente: \"jerarquía tipográfica\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Contenido presente: \"ficticios\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Contenido presente: \"32 páginas\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Contenido presente: \"tipos de ficha\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Contenido presente: \"Representación del proceso\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Sin afirmación de ventas/premios inventados",
+      "ok": true,
+      "detail": "revisado manualmente en texto"
+    },
+    {
+      "name": "Sin recursos remotos (fuentes/scripts)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Primer Tab = skip link visible/enfocado",
+      "ok": true,
+      "detail": "{\"text\":\"Saltar al contenido principal\",\"href\":\"#contenido\",\"top\":16,\"outline\":\"solid 3px rgb(255, 255, 255)\"}"
+    },
+    {
+      "name": "Skip link lleva al contenido",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Teclado recorre header/enlaces con foco visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Botón Citas oculta capa con Enter",
+      "ok": true,
+      "detail": "antes=false despues=true pressed=false"
+    },
+    {
+      "name": "ArrowRight activa Ficha B y mueve foco",
+      "ok": true,
+      "detail": "{\"active\":\"tab-2\",\"selected\":\"tab-2\",\"panelVisible\":\"panel-2\"}"
+    },
+    {
+      "name": "End llega a Ficha F",
+      "ok": true,
+      "detail": "{\"active\":\"tab-6\",\"panelVisible\":\"panel-6\"}"
+    },
+    {
+      "name": "Home vuelve a Ficha A",
+      "ok": true,
+      "detail": "{\"active\":\"tab-1\"}"
+    },
+    {
+      "name": "Contraste texto/papel >= 4.5",
+      "ok": true,
+      "detail": "ratio=14.35:1"
+    },
+    {
+      "name": "Contraste texto/papel elevado >= 4.5",
+      "ok": true,
+      "detail": "ratio=15.74:1"
+    },
+    {
+      "name": "Contraste acento/papel >= 4.5",
+      "ok": true,
+      "detail": "ratio=8.28:1"
+    },
+    {
+      "name": "Contraste teal/papel >= 4.5",
+      "ok": true,
+      "detail": "ratio=6.84:1"
+    },
+    {
+      "name": "Contraste blanco/acento(btn) >= 4.5",
+      "ok": true,
+      "detail": "ratio=6.93:1"
+    },
+    {
+      "name": "Contraste blanco/teal(btn) >= 4.5",
+      "ok": true,
+      "detail": "ratio=7.64:1"
+    },
+    {
+      "name": "Sin overflow horizontal a 320px",
+      "ok": true,
+      "detail": "{\"scrollW\":320,\"clientW\":320}"
+    },
+    {
+      "name": "Sin overflow horizontal a 390px",
+      "ok": true,
+      "detail": "{\"scrollW\":390,\"clientW\":390}"
+    },
+    {
+      "name": "Sin overflow horizontal a 768px",
+      "ok": true,
+      "detail": "{\"scrollW\":768,\"clientW\":768}"
+    },
+    {
+      "name": "Sin JS el contenido sigue disponible",
+      "ok": true,
+      "detail": "paneles visibles=6"
+    }
+  ]
+}

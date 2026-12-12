@@ -1,0 +1,77 @@
+{
+  "url": "file:///C:/Users/Viktors/AppData/Local/Temp/opencode/wdi-iteration-3/service-landing/with-skill-rep3/index.html",
+  "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "date": "2026-12-12T15:30:55.357Z",
+  "viewports": {
+    "320": {
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "horizontalOverflow": false,
+      "title": "Trazo — Ordena tu contenido antes de tu web | Demo",
+      "lang": "es",
+      "emailVisible": true,
+      "formPresent": false,
+      "h1": "Ordena lo que tienes que decir, antes de crear tu web."
+    },
+    "390": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "horizontalOverflow": false,
+      "title": "Trazo — Ordena tu contenido antes de tu web | Demo",
+      "lang": "es",
+      "emailVisible": true,
+      "formPresent": false,
+      "h1": "Ordena lo que tienes que decir, antes de crear tu web."
+    },
+    "768": {
+      "innerWidth": 768,
+      "scrollWidth": 753,
+      "horizontalOverflow": false,
+      "title": "Trazo — Ordena tu contenido antes de tu web | Demo",
+      "lang": "es",
+      "emailVisible": true,
+      "formPresent": false,
+      "h1": "Ordena lo que tienes que decir, antes de crear tu web."
+    },
+    "1440": {
+      "innerWidth": 1440,
+      "scrollWidth": 1425,
+      "horizontalOverflow": false,
+      "title": "Trazo — Ordena tu contenido antes de tu web | Demo",
+      "lang": "es",
+      "emailVisible": true,
+      "formPresent": false,
+      "h1": "Ordena lo que tienes que decir, antes de crear tu web."
+    }
+  },
+  "checks": {
+    "mobileMenuInitial": {
+      "expanded": "false",
+      "navClosed": true
+    },
+    "mobileMenuAfterClick": {
+      "expanded": "true",
+      "navClosed": false
+    },
+    "contactAnchor": {
+      "hash": "#contacto",
+      "top": 95,
+      "inViewport": true,
+      "email": "hola@trazo.example"
+    },
+    "copyButton": "No se pudo copiar automáticamente. Selecciona la dirección y cópiala manualmente.",
+    "copyButtonAfterPermission": "No se pudo copiar automáticamente. Selecciona la dirección y cópiala manualmente.",
+    "keyboardFirst": {
+      "focused": "skip-link",
+      "top": 0,
+      "computedTop": "0px",
+      "scrollY": 0,
+      "matchesFocus": true
+    },
+    "copyOverHttp": {
+      "status": "Dirección copiada: hola@trazo.example",
+      "clipboard": "hola@trazo.example",
+      "secure": true
+    }
+  }
+}

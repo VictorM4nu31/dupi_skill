@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-12T15:30:11.537Z",
+  "url": "file:///C:/Users/Viktors/AppData/Local/Temp/opencode/wdi-iteration-3/service-landing/with-skill-rep1/index.html",
+  "results": [
+    {
+      "name": "titulo",
+      "ok": true,
+      "detail": "Trazo — Ordena tu contenido antes de crear tu web (demo)"
+    },
+    {
+      "name": "sin overflow horizontal 320",
+      "ok": true,
+      "detail": "{\"sw\":320,\"iw\":320,\"hasH\":false}"
+    },
+    {
+      "name": "hero entiende oferta",
+      "ok": true,
+      "detail": "Ordena tu contenido antes de crear tu web."
+    },
+    {
+      "name": "demo rotulada",
+      "ok": true,
+      "detail": "contiene demo/ficticio"
+    },
+    {
+      "name": "email demo rotulado",
+      "ok": true,
+      "detail": "hola@trazo.example + demostración en #contacto"
+    },
+    {
+      "name": "sin formulario falso",
+      "ok": true,
+      "detail": "form count = 0"
+    },
+    {
+      "name": "sin precios/testimonios/stats inventados",
+      "ok": true,
+      "detail": "sin €/$/testimonios/promesa de conversión"
+    },
+    {
+      "name": "mailto correcto",
+      "ok": true,
+      "detail": "href mailto:hola@trazo.example"
+    },
+    {
+      "name": "toggle visible en móvil",
+      "ok": true,
+      "detail": "nav-toggle visible a 320"
+    },
+    {
+      "name": "menú abre",
+      "ok": true,
+      "detail": "aria-expanded=true navVisible=true"
+    },
+    {
+      "name": "contacto alcanzable por ancla",
+      "ok": true,
+      "detail": "{\"top\":96.15625,\"bottom\":739.71875,\"inView\":true}"
+    },
+    {
+      "name": "botón copiar responde",
+      "ok": true,
+      "detail": "¡Copiada! (demo)"
+    },
+    {
+      "name": "objetivos táctiles >=44px (visibles)",
+      "ok": true,
+      "detail": "ninguno <44px alto"
+    },
+    {
+      "name": "sin errores JS",
+      "ok": true,
+      "detail": "0 pageerrors/console errors"
+    },
+    {
+      "name": "sin overflow 1440",
+      "ok": true,
+      "detail": "scrollWidth=1440"
+    },
+    {
+      "name": "nav desktop visible sin toggle",
+      "ok": true,
+      "detail": "nav visible"
+    },
+    {
+      "name": "sin errores JS desktop",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "teclado: primer Tab enfoca skip-link",
+      "ok": true,
+      "detail": "skip-link"
+    },
+    {
+      "name": "foco visible (CSS)",
+      "ok": true,
+      "detail": "{\"outlineWidth\":\"3px\",\"outlineStyle\":\"solid\"}"
+    }
+  ]
+}

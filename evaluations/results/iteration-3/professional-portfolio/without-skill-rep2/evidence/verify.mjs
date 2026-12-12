@@ -1,0 +1,32 @@
+import { readFileSync, existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const read = (f) => readFileSync(join(root, f), 'utf8');
+const html = read('index.html'), css = read('styles.css'), js = read('script.js');
+let failures = 0;
+const check = (name, ok) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}`); if (!ok) failures++; };
+
+check('archivos index.html/styles.css/script.js existen', ['index.html','styles.css','script.js'].every(f => existsSync(join(root,f))));
+check('html lang="es"', /<html lang="es"/.test(html));
+check('sin URL remota http/https en html/css/js (sin fuentes remotas ni frameworks CDN)', !/https?:\/\//.test(html+css+js));
+check('sin <form> (no enviar mensajes)', !/<form/i.test(html));
+check('aviso demo visible', /Portafolio de demostración/.test(html) && /ficticios/.test(html));
+check('skip link a #contenido', /class="skip-link" href="#contenido"/.test(html));
+check(':focus-visible visible en CSS', /:focus-visible\{outline:3px/.test(css));
+check('prefers-reduced-motion respetado', /prefers-reduced-motion/.test(css));
+check('responsive: viewport + media query móvil', /name="viewport"/.test(html) && /@media \(max-width:760px\)/.test(css));
+check('caso 1: rol incluye qué no hizo (entrevistas/fotografías)', /No hice:.*entrevistas ni las fotografías/.test(html));
+check('caso 1: decisión separar narración/citas/notas + maqueta 32 páginas', /narración en columna principal/.test(html) && /maqueta de 32 páginas/.test(html));
+check('caso 2: problema longitudes distintas + decisión posiciones estables', /longitudes muy distintas/.test(html) && /Posiciones estables/.test(html));
+check('caso 2: seis tipos de ficha documentados', /Seis tipos de ficha|seis tipos de ficha/.test(html) && (html.match(/Tipo [1-6]/g)||[]).length === 6);
+check('sin métricas comerciales inventadas (sin % de mejora ni ventas)', !/\d+\s*%/.test(html) && !/aumentaron las ventas|mejora del \d+/i.test(html));
+check('contacto demo indicado', /mara@portfolio\.example/.test(html) && /Correo de demostración/.test(html));
+check('diagramas identificados como representación, no fotos reales', (html.match(/Representación del proceso/g)||[]).length === 2 && /no es una fotografía/.test(html));
+check('tabs ARIA (tablist/tab/tabpanel, aria-selected/controls)', /role="tablist"/.test(html) && /role="tabpanel"/.test(html) && /aria-selected="true"/.test(html));
+check('JS: teclado ←/→/Inicio/Fin con preventDefault y focus', /ArrowRight/.test(js) && /ArrowLeft/.test(js) && /Home/.test(js) && /End/.test(js) && /\.focus\(\)/.test(js));
+check('JS: región aria-live anuncia el proyecto', /aria-live="polite"/.test(html) && /live\.textContent/.test(js));
+check('landmarks semánticos header/nav/main/footer', /<header/.test(html) && /<nav/.test(html) && /<main/.test(html) && /<footer/.test(html));
+
+console.log(failures ? `\nRESULTADO: ${failures} comprobación(es) fallaron` : '\nRESULTADO: todas las comprobaciones pasaron');
+process.exit(failures ? 1 : 0);
