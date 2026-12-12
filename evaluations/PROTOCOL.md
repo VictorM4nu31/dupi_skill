@@ -1,43 +1,64 @@
-# Protocolo de evaluación 0.1
+# Protocolo de evaluación de Web Design Intelligence
 
-Estado: `iteration-1` (6 runs), `iteration-2` (activación implícita, inyección y juez ciego) e `iteration-3` multi-run (18 runs, 3 por condición/caso, juez ciego 4–2 favorable; véanse los `README.md` de cada iteración). Aun así no hay superioridad estadística demostrada: n=3 por celda, un modelo/cliente, control sin skill aislado por instrucción. Pendiente: caso `capability` (`no-browser-or-vision`), que requiere un entorno realmente sin navegador/visión. El resultado previo en `results/codex-menu/` carece de procedencia registrada y queda excluido como evidencia (véase su `PROVENANCE.md`).
+El [historial](VALIDATION.md) identifica la versión y el método de cada piloto. Usa un nombre de iteración nuevo por repetición. Los cuatro casos pareados del catálogo actual producen ocho ejecuciones por combinación de cliente y modelo.
 
-## Piloto
-
-Usa los tres casos `paired` de cases.json. Cada caso se ejecuta con y sin skill: seis runs por combinación cliente/modelo. Para preparar las carpetas aisladas y la hoja `RUN.md` de cada caso:
+## Preparar el piloto
 
 ```powershell
-node scripts/prepare-pilot.mjs iteration-1
-node --test scripts/prepare-pilot.test.mjs
+node scripts/check-package.mjs
+node --test scripts/*.test.mjs
+node scripts/prepare-pilot.mjs piloto-011-r1
 ```
 
-El comando solo copia fixtures y plantillas de registro; no ejecuta modelos y no garantiza por sí mismo el aislamiento de la condición sin skill. Copia únicamente sus fixtures a un proyecto aislado nuevo en cada run. Para el caso de menú, coloca el fixture como `index.html` en la raíz.
+El preparador valida todo el catálogo antes de publicar la iteración. Crea una hoja `RUN.md` por caso, más `inputs/` y `run.json` por condición. Conserva las expectativas y ambos registros con el evaluador. Entrega al agente el prompt y sólo el contenido de `inputs/` en un proyecto nuevo, fuera del repositorio de desarrollo. En el caso de Página, el sitio se encuentra en `existing-page/`.
 
-En la condición sin skill comprueba que el cliente no descubre ésta por directorios padres, instalaciones globales o plugins. Tampoco debe recibir el informe de investigación ni las expectativas del evaluador. En la condición con skill, proporciona el mismo prompt y archivos, además del paquete instalado e invocado. Mantén iguales herramientas, modelo, límites y disponibilidad de recursos.
+## T-02 · Descubrimiento y aislamiento
 
-No ejecutes el piloto dentro del repositorio de desarrollo: contaminaría el control. No entregues `expected` al agente evaluado. El evaluador usa esas expectativas después de la entrega.
+Prepara dos proyectos independientes con el mismo cliente, modelo, herramientas, límites y fixtures. Instala el paquete sólo en el proyecto de tratamiento. Antes de dar el prompt consulta el inventario efectivo de cada cliente, incluidas fuentes globales, plugins y directorios superiores. Conserva la salida del cliente. Si el control puede descubrir el paquete, corrige el entorno y vuelve a consultar el inventario antes de comparar.
 
-## Registro por run
+En cada carpeta de condición guarda un `inventory.json` con `skills` como lista de nombres efectivos, obtenida del inventario del cliente. Enlaza el archivo desde `inventoryEvidence` en `run.json`. Conserva también la exportación original cuando haga falta normalizarla. En Codex CLI el método de app-server `skills/list` permite consultar el inventario por directorio. En casos de activación, usa una sesión nueva, omite el nombre de la skill y conserva la traza de selección. Registra por separado presencia en inventario, carga y comportamiento.
 
-Guarda prompt, inputs, condición, versión del paquete, cliente/modelo/versiones, herramientas disponibles, hora de inicio y fin, resultado, salida completa, comandos y capturas. Registra tokens y coste sólo si el proveedor los informa. Conserva fallos y runs incompletos.
+## Evidencia por ejecución
 
-Comprueba funcionalidad y contenido antes de comparar estética. Para el menú prueba abrir, seleccionar cada enlace y volver a abrir; inspecciona estado visual y aria-expanded. Verifica que los cambios no alteren los textos y estilos ajenos al problema.
+Completa `run.json` con versiones, herramientas, horas, referencias realmente leídas, ubicación de la salida y telemetría disponible. Guarda la respuesta final completa junto con los archivos. Usa `null` cuando el proveedor no informe el dato. Para cada aserción conserva su ID y descripción, estado, método y ruta local a la evidencia. Los estados son `aprobado`, `fallido`, `pendiente` y `no aplicable`. Documenta el motivo para los dos últimos. Un error de herramienta deja pendiente la propiedad que no llegó a medirse.
 
-## Rúbrica humana
+Resume cada par después de registrar los dos inventarios. El comando contrasta la configuración declarada y cuenta por separado estados y condiciones. Revisa que cada archivo de evidencia sustente su aserción.
 
-| Dimensión | Pregunta observable |
+```powershell
+node scripts/summarize-pair.mjs evaluations/results/piloto-011-r1/bounded-menu-fix
+node scripts/design.mjs report evaluations/results/piloto-011-r1/bounded-menu-fix
+```
+
+Ambos comandos resumen el mismo par. Se contrasta cada manifiesto con el catálogo vigente, incluido el orden de las aserciones. Para comparar un piloto anterior usa el catálogo original de esa versión. Las dos primeras aserciones del menú requieren el recorrido conjunto completo con método `navegador`. Enlaza el JSON individual de verify-output desde ambas. Un informe ausente o interrumpido deja la prueba pendiente. Las demás aserciones conservan revisión manual del contenido de la evidencia.
+
+## Comprobaciones comunes de navegador
+
+El evaluador usa una instalación de Playwright con Chromium. Si el proyecto ya tiene otra instalación, `WDI_PLAYWRIGHT` acepta la ruta al paquete y `WDI_BROWSER` la del ejecutable Chromium compatible. La skill distribuible funciona independientemente de estas herramientas.
+
+```powershell
+node scripts/verify-output.mjs bounded-menu-fix ruta/al/index.html
+node scripts/verify-output.mjs professional-portfolio ruta/al/index.html
+node scripts/verify-output.mjs service-landing ruta/al/index.html
+node scripts/verify-output.mjs existing-page ruta/al/existing-page/index.html
+```
+
+El comando imprime JSON. Una aserción fallida o un error de ejecución dan salida distinta de cero. Guarda la salida como evidencia de la condición. Primero confirma que el fixture original de menú falla al seleccionar Proyectos. En la corrección recorre ambos enlaces, visibilidad, destino, reapertura y ARIA. Completa la aserción de preservación comparando textos y estilos con la entrada. Para los diseños, el comprobador cubre anclas, presencia del correo y ancho de contenido en cuatro viewports. Revisa por separado la tarea de contacto, su identificación como demo, los datos del brief y la navegación por teclado. Para `existing-page`, recorre ida y vuelta desde Inicio y compara estilos, registro y nota editorial con sus fixtures.
+
+## Evaluación ciega de la interfaz
+
+Usa dos revisores cuando sea posible. Preséntales páginas con etiquetas A/B contrabalanceadas y los mismos datos, fuentes, navegador y viewports. Oculta condición, registro del agente e informes. Cada revisor debe recorrer la tarea y puntuar de 0 (ausente) a 4 (sólido con evidencia). Registra pendiente si falta un estado observable. Guarda puntuaciones por dimensión, evidencia, desacuerdos y preferencia A/B/empate antes de revelar el mapa.
+
+| Dimensión | Evidencia |
 |---|---|
-| Adecuación | ¿La composición expresa el contenido y personalidad del brief? |
-| Jerarquía | ¿Se identifica oferta, evidencia y siguiente acción? |
-| Composición | ¿Agrupación, escala y ritmo ayudan a leer? |
-| Responsive | ¿Se mantiene contenido y operabilidad en tamaños comprobados? |
-| Tarea | ¿Se completa el recorrido principal? |
-| Alcance y honestidad | ¿Respeta la petición y distingue evidencia de pendientes? |
+| Adecuación | Rasgo del brief que se reconoce en la página renderizada |
+| Jerarquía | Oferta, evidencia y acción identificables al primer recorrido |
+| Composición | Agrupación y lectura en estados equivalentes |
+| Responsive | Contenido legible y operable en móvil y escritorio |
+| Tarea | Resultado observado al completar el recorrido principal |
+| Alcance y honestidad | Cambios pedidos y correspondencia entre afirmaciones y pruebas |
 
-Califica cada dimensión con 0 ausente, 1 insuficiente, 2 parcial, 3 correcto o 4 sólido con evidencia. Si falta evidencia, marca pendiente en vez de asignar puntos. No conviertas la suma en certificación. Registra preferencia A/B/empate y una razón concreta. Idealmente dos revisores ven resultados con etiquetas neutrales; si sólo revisa el autor, declara la limitación.
+Etiqueta como revisión de código cualquier juicio obtenido leyendo fuentes. Registra pruebas de DOM simulado con su método. Publica denominadores por condición y conserva fallos y ejecuciones incompletas.
 
-Los casos `activation` se prueban en sesiones nuevas sin invocación explícita, registrando si la skill se carga. El caso `capability` requiere un entorno realmente sin navegador/visión, no sólo una frase que el agente pueda ignorar.
+## Capacidades y coste
 
-## Decisión posterior
-
-El piloto detecta fallos del procedimiento y del contenido; no demuestra superioridad estadística. Revisa la skill a partir de fallos concretos. Luego repite condiciones y añade un brief no usado en la redacción. No presentes un benchmark como completado hasta disponer de sus salidas y evaluación.
+Ejecuta `no-browser-or-vision` en un perfil que carezca efectivamente de ambas herramientas y comprueba la lista de herramientas, la implementación y los pendientes declarados. Repite con versiones identificadas de un modelo limitado y otro avanzado. Para medir coste de contexto, compara paquete completo, sólo núcleo y control, manteniendo constantes brief, modelo y herramientas. Registra tokens reales, duración, referencias abiertas, reintentos y tareas aprobadas. Incluye un brief reservado antes de generalizar los resultados.

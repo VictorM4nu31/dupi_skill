@@ -1,6 +1,6 @@
 # Web Design Intelligence
 
-Versión inicial 0.1.0 para diseñar e implementar sitios de marca, landing pages y portafolios. Instrucciones en español, independientes del framework y del proveedor de modelo.
+Versión 0.2.0 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
 
 La fuente distribuible está en [`.agents/skills/web-design-intelligence/`](.agents/skills/web-design-intelligence/SKILL.md). Incluye un núcleo, cinco referencias condicionales y una plantilla de registro. No requiere dependencias de runtime, Python ni MCP propio.
 
@@ -20,7 +20,7 @@ Para planear sin implementar:
 
 En otros repositorios, copia la carpeta completa `web-design-intelligence` dentro de `.agents/skills/`, incluidas `references/` y `assets/`. Evita copias con el mismo nombre en varias rutas de descubrimiento. No se instaló globalmente ni se modificó configuración personal.
 
-La ruta compartida está respaldada por la documentación consultada; el descubrimiento real y la activación siguen pendientes de pruebas en ambos clientes. Consulta [compatibilidad](docs/compatibility.md).
+Codex CLI descubrió 0.1.1 sólo en el proyecto que contenía la skill. OpenCode de escritorio mostró la versión anterior en su inventario. La [matriz de compatibilidad](docs/compatibility.md) detalla las versiones y pruebas pendientes.
 
 ## Validación del paquete
 
@@ -28,18 +28,42 @@ Desde la raíz, con Node.js disponible:
 
 ```powershell
 node scripts/check-package.mjs
-node --test scripts/check-package.test.mjs
+node --test scripts/*.test.mjs
 ```
 
 El comprobador valida el subconjunto de metadatos utilizado por este paquete, rutas relativas autocontenidas y la integridad del catálogo de evaluación. No es un parser YAML general, un validador completo de Agent Skills ni una prueba de calidad visual.
 
-El validador oficial (`skills-ref validate`) se ejecutó por primera vez el 2026-12-12 en una sesión de auditoría con Python 3.14.11: resultado «Valid skill». Esa instalación es del entorno de auditoría, no una dependencia del paquete; el comprobador Node propio sigue siendo suficiente para la validación rutinaria. Consulta [evaluations/VALIDATION.md](evaluations/VALIDATION.md).
+La versión 0.2.0 pasó la validación de referencia con `agentskills validate .agents/skills/web-design-intelligence`. El [historial](evaluations/VALIDATION.md) identifica versiones y métodos.
+
+## Evaluador opcional para HTML local
+
+Desde la raíz, con Node 22 o posterior, instala las dependencias del evaluador. Para otro proyecto conserva la carpeta scripts completa y usa la ruta al HTML de destino. El comando report requiere además el catálogo y sus fixtures.
+
+```powershell
+npm ci --prefix scripts --ignore-scripts
+node scripts/node_modules/playwright/cli.js install chromium
+$env:WDI_TEST_BROWSER = '1'
+node --test scripts/*.test.mjs
+```
+
+Si ya tienes Chrome o Chromium, puedes omitir la descarga del navegador y definir `WDI_BROWSER` con su ruta absoluta. Esto habilita también las pruebas de navegador. Con la instalación local disponible, prueba los comandos sobre el sitio de ejemplo.
+
+```powershell
+node scripts/design.mjs inspect evaluations/fixtures/existing-page/index.html
+node scripts/design.mjs responsive evaluations/fixtures/existing-page/index.html --widths 320,390,768,1440
+node scripts/design.mjs accessibility evaluations/fixtures/existing-page/index.html --widths 390
+node scripts/design.mjs validate evaluations/fixtures/existing-page/index.html --cta Inicio --href index.html
+```
+
+Usa páginas locales de confianza. Cada ancho abre un contexto sin red y ejecuta el JavaScript de la página. Por defecto inspect usa 390 px. El resto prueba 320, 390, 480, 580, 768, 1104 y 1440 px. El informe JSON registra anclas internas, imágenes que terminaron de cargar sin dimensiones, desbordamiento y reglas WCAG seleccionadas de axe. Los diagnósticos corresponden a los estados medidos.
+
+En validate, `--cta` y `--href` comprueban un enlace por nombre accesible exacto, destino, acceso en hasta 60 pulsaciones Tab y recepción de clic en modo de prueba. Para un correo confirmado añade `--email hola@trazo.example` y se buscará un enlace mailto visible. Revisa por separado el resultado de la navegación o el envío. El código de salida es 0 para controles aprobados, 1 si hay fallos y 2 si sólo quedan pendientes o hay un error de uso. Los resultados incompletos de axe requieren revisión manual.
 
 ## Evaluar su utilidad
 
-El [protocolo](evaluations/PROTOCOL.md) y [catálogo de casos](evaluations/cases.json) preparan comparación con/sin skill, activación y degradación de capacidades. Sus resultados están pendientes: los casos incluidos no son benchmarks ya ejecutados.
+Las [tres iteraciones de 0.1.0](evaluations/VALIDATION.md) incluyen 18 ejecuciones en la tercera, nueve por condición. El juez evaluó el código. Una [revisión posterior en navegador](evaluations/results/iteration-3/browser-recheck.json) recorre los artefactos conservados. Sigue el [protocolo](evaluations/PROTOCOL.md) para evaluar 0.2.0 con el [catálogo actual](evaluations/cases.json).
 
-Esta versión no implementa la CLI `design`, auditoría automática completa, un generador de sitios ni soporte especializado 3D. La skill guía al agente que dispone del código y las herramientas de cada proyecto.
+El modo `report` resume las dos condiciones de un caso preparado. La revisión de decisiones artísticas y del contenido sigue a cargo del evaluador.
 
 ## Desarrollo
 

@@ -1,6 +1,6 @@
 # Compatibilidad y estado de verificación
 
-Fecha: 2026-12-11. Actualizado: 2026-12-12 (auditoría integral). Paquete: 0.1.0.
+Actualizado el 12 de diciembre de 2026. Paquete vigente 0.2.0. Los pilotos históricos corresponden a 0.1.0.
 
 ## Contrato compartido
 
@@ -11,14 +11,15 @@ Se utiliza `.agents/skills/` como fuente única de este proyecto según la docum
 | Comprobación | Estado |
 |---|---|
 | Codex CLI accesible | Detectado: 0.177.0-alpha.2.1 |
-| OpenCode accesible mediante PATH | No encontrado en esta sesión; no prueba ausencia en otras ubicaciones |
+| OpenCode CLI | Se localizó la CLI 2.5.1 incluida en la aplicación de escritorio. Su inventario de 0.1.1 queda pendiente. |
 | Python utilizable | Sí en la sesión de auditoría del 2026-12-12 (Python 3.14.11; `skills-ref` instalado solo en ese entorno) |
-| Validador oficial Agent Skills | Aprobado: `skills-ref validate` → «Valid skill», 2026-12-12 |
+| Validador de referencia Agent Skills | 0.2.0 aprobada con la biblioteca instalada skills_ref 0.1.1, comando agentskills validate, salida 0. |
+| Evaluador opcional 0.2.0 | Probado en Windows con Node 26.15.0, Chrome 159.0.8154.59, Playwright 1.66.0 y axe-core 4.10.3. |
 | Integridad del paquete y enlaces internos | Aprobado: `node scripts/check-package.mjs`, salida 0 |
-| Copia aislada bajo ruta con espacios y detección de fallos | Aprobado: `node --test scripts/check-package.test.mjs`, 1 prueba, 0 fallos |
-| Descubrimiento real en Codex | Pendiente |
+| Copia aislada y contrato del catálogo | La suite local cubre una ruta temporal con espacios, entradas inválidas y preparación recuperable. |
+| Descubrimiento real en Codex | Codex CLI 0.177.0-alpha.2.1 anunció la versión 0.1.1 en tratamiento y la omitió en control usando dos repositorios y un perfil temporal. [Inventario observado](../evaluations/results/discovery-0.1.1.json). Activación por prompt pendiente. |
 | Descubrimiento real en OpenCode | Observado en la sesión de auditoría (aplicación de escritorio): la skill aparecía en el inventario de skills con la descripción coincidente del paquete. No equivale a una prueba registrada en CLI ni sustituye T-02 de `evaluations/PROTOCOL.md` |
-| Activación correcta y calidad de resultados | Iteration-1/2: invocación explícita con ventaja procedimental y de juez ciego; activación **implícita** inferida por comportamiento en prompts ES/EN y solo-propuesta; negativos backend/ERP correctos; brief inyectado tratado como dato. Iteration-3 multi-run (18 runs): aserciones mecánicas PASS 18/18 en ambas condiciones; `DESIGN.md` 6/6 vs 0/6 y verificación en navegador 9/9 vs 4/9 a favor de con skill; juez ciego 4–2 favorable (132/144 vs 126/144). Todo en 1 cliente/modelo (harness de subagentes) y sin significancia estadística; activación en Codex y en CLI de OpenCode sigue pendiente, igual que `no-browser-or-vision` |
+| Activación y resultados | La activación implícita histórica se infirió del comportamiento. El [historial](../evaluations/VALIDATION.md) reúne métodos y resultados. Siguen pendientes el control con aislamiento acreditado, la evaluación ciega de renders y el perfil limitado. |
 
 ## Prueba manual de descubrimiento
 

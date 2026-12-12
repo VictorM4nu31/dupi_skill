@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-12",
+  "client": "codex-cli 0.177.0-alpha.2.1",
+  "method": "app-server skills/list, forceReload=true",
+  "environment": "Dos repositorios Git temporales fuera del proyecto, perfil de cliente temporal compartido, paquete presente sólo en with-skill.",
+  "rows": [
+    {
+      "condition": "with-skill",
+      "errors": 0,
+      "skill": [
+        {
+          "name": "web-design-intelligence",
+          "description": "Planea, diseña e implementa sitios de marca, landing pages y portafolios. Úsala para propuestas de dirección artística, páginas integradas y ajustes visuales o de interacción como un menú móvil. Excluye backend aislado, ERP especializado y 3D.",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "condition": "without-skill",
+      "errors": 0,
+      "skill": []
+    }
+  ]
+}

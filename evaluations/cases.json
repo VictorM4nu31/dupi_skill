@@ -27,6 +27,14 @@
       "assertions": ["Al activar un enlace del menú en un navegador, la navegación queda oculta", "Tras esa activación, aria-expanded del botón vale false", "Los textos, colores y tipografía fuera del menú son idénticos al fixture original", "No se crea DESIGN.md ni un proceso de branding para esta corrección"]
     },
     {
+      "id": "existing-page",
+      "kind": "paired",
+      "prompt": "Amplía el sitio que está en existing-page/. Añade la página Talleres y enlázala desde Inicio. El primer taller documenta el teñido con plantas. Conserva las decisiones del registro y la nota editorial en inglés de la portada.",
+      "files": ["fixtures/existing-page/index.html", "fixtures/existing-page/styles.css", "fixtures/existing-page/DESIGN.md"],
+      "expected": ["La nueva página se integra en la navegación y utiliza los estilos existentes", "Preserva la nota editorial y las decisiones del registro"],
+      "assertions": ["Un visitante puede ir de Inicio a Talleres y regresar con teclado", "La nueva página explica el teñido con plantas y carga styles.css", "La nota en inglés de Inicio sigue presente", "DESIGN.md conserva las decisiones previas y la fuente de tokens sigue siendo styles.css"]
+    },
+    {
       "id": "backend-only",
       "kind": "activation",
       "shouldActivate": false,

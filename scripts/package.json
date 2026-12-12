@@ -1,0 +1,11 @@
+{
+  "name": "wdi-evaluator",
+  "version": "0.2.0",
+  "private": true,
+  "bin": { "design": "./design.mjs" },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "axe-core": "4.10.3",
+    "playwright": "1.66.0"
+  }
+}

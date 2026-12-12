@@ -33,6 +33,18 @@ Cinco sesiones limpias sin mencionar la skill en el prompt: `backend-only` y `er
 
 ## Iteration-3: multi-run (2026-12-12)
 
-18 runs (3 repeticiones × 2 condiciones × 3 casos `paired`), sesiones limpias y directorios aislados, con capturas conservadas. Aserciones mecánicas del evaluador: **PASS 18/18 en ambas condiciones** (sin discriminación de contenido). Diferencias consistentes: `DESIGN.md` en 6/6 diseños con skill frente a 0/6 sin skill, y verificación en navegador real en 9/9 runs con skill frente a 4/9 sin skill (un run sin skill tuvo su verificación interrumpida por timeout y lo declaró). Juez ciego independiente sobre los 6 pares de diseño: preferencia por la versión con skill en 4 de 6 pares; totales 132/144 (con skill) frente a 126/144 (sin skill), con medias por caso de 22,0 vs 21,3 (servicio) y 22,0 vs 20,7 (portafolio). Lectura: efecto estabilizador de proceso y ventaja pequeña de calidad juzgada a ciegas; no concluyente estadísticamente (n=3 por celda, un modelo/cliente, control sin skill aislado por instrucción). Detalle en `evaluations/results/iteration-3/README.md`.
+La tercera iteración histórica registró 9/9 controles básicos aprobados por condición. Los tres menús del control se probaron entonces con DOM simulado. El juez ciego prefirió el código con skill en 4/6 pares. Un solo modelo, control aislado por instrucción y ausencia de telemetría limitan la interpretación. El [informe de la iteración](results/iteration-3/README.md) distingue la evidencia histórica y la repetición posterior en navegador.
 
 El hallazgo F-07 (sin licencia) se cerró el 2026-12-12 aplicando la licencia MIT: archivo `LICENSE` en la raíz y dentro de la carpeta de la skill, y campo `license: MIT` en su frontmatter (revalidado con `skills-ref`: «Valid skill»).
+
+## Correcciones 0.1.1 · 12 de diciembre de 2026
+
+La biblioteca de referencia skills_ref 0.1.1 devolvió «Valid skill» para el paquete actualizado mediante `agentskills validate`. El comprobador local y las pruebas Node cubren catálogo, preparación, recuperación e integridad de evidencia. Codex CLI 0.177.0-alpha.2.1 distinguió el proyecto con paquete del control en [dos inventarios aislados](results/discovery-0.1.1.json).
+
+Se recorrieron nuevamente los 18 artefactos históricos con Chrome y un verificador común. Los [resultados por archivo](results/iteration-3/browser-recheck.json) corresponden a las salidas de 0.1.0. Las ejecuciones de modelos con 0.1.1, el caso Página, la revisión ciega de renders y las mediciones de coste quedan pendientes.
+
+## Evaluador 0.2.0 · 12 de diciembre de 2026
+
+El comprobador local y el validador de referencia aceptaron el paquete. Con Chrome 159 y Node 26 la suite pasó las nueve pruebas, incluidas las de navegador habilitadas mediante WDI_BROWSER. La batería de contacto aplicó tres controles válidos y diez variantes defectuosas a 320 y 480 px. El control válido incluye separación suficiente entre enlaces tras un hallazgo de axe sobre tamaño de objetivos. La prueba de Página recorrió un sitio sintético de dos páginas con teclado. El resumen rechazó una observación contradictoria y una omisión idéntica en ambos manifiestos. El motor aceptó los seis recorridos de menú conservados y evitó aprobar sus 36 mutaciones. El ejemplo de validate del README pasó 28 comprobaciones en siete anchos.
+
+La prueba de Página comprueba el verificador. Siguen pendientes la generación con un modelo limitado y la evaluación de resultados de agentes con esta versión.

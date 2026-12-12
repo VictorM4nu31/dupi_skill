@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { resolve, dirname, relative, isAbsolute, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadCatalog } from './validate-catalog.mjs';
 
 // Valida el subconjunto YAML deliberadamente simple de este paquete; no YAML general.
 export function checkPackage(root) {
@@ -44,23 +45,7 @@ export function checkPackage(root) {
   }
   walk(skill);
   try {
-    const catalog = JSON.parse(read(resolve(root, 'evaluations/cases.json')));
-    if (catalog.schemaVersion !== 1 || catalog.skill !== 'web-design-intelligence' || !Array.isArray(catalog.cases) || !catalog.cases.length) throw new Error('Contrato del catálogo inválido');
-    const ids = new Set();
-    for (const c of catalog.cases) {
-      if (!c.id || ids.has(c.id)) errors.push(`ID ausente o duplicado: ${c.id}`);
-      ids.add(c.id);
-      if (!['paired', 'activation', 'capability'].includes(c.kind) || !c.prompt?.trim() || !Array.isArray(c.expected) || !c.expected.length || c.expected.some(x => typeof x !== 'string' || !x.trim()) || !Array.isArray(c.files)) {
-        errors.push(`Caso incompleto: ${c.id}`); continue;
-      }
-      if (c.kind === 'activation' && typeof c.shouldActivate !== 'boolean') errors.push(`Activación no definida: ${c.id}`);
-      for (const file of c.files) {
-        const base = resolve(root, 'evaluations');
-        if (typeof file !== 'string') { errors.push(`Fixture inválido: ${c.id}`); continue; }
-        const target = resolve(base, file);
-        if (!inside(base, target) || !existsSync(target) || !statSync(target).isFile()) errors.push(`Fixture inaccesible: ${file}`);
-      }
-    }
+    loadCatalog(root);
   } catch (error) { errors.push(`Catálogo: ${error.message}`); }
   return errors;
 }

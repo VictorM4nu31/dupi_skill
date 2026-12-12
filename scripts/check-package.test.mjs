@@ -17,7 +17,8 @@ test('El paquete funciona aislado, incluso bajo una ruta con espacios', t => {
     rmSync(root, { recursive: true, force: true });
   });
   cpSync(join(source, '.agents'), join(root, '.agents'), { recursive: true });
-  cpSync(join(source, 'evaluations'), join(root, 'evaluations'), { recursive: true });
+  cpSync(join(source, 'evaluations/fixtures'), join(root, 'evaluations/fixtures'), { recursive: true });
+  cpSync(join(source, 'evaluations/cases.json'), join(root, 'evaluations/cases.json'));
   assert.deepEqual(checkPackage(root), []);
 
   const entry = join(root, '.agents/skills/web-design-intelligence/SKILL.md');
