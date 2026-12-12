@@ -18,7 +18,7 @@ Se utiliza `.agents/skills/` como fuente única de este proyecto según la docum
 | Copia aislada bajo ruta con espacios y detección de fallos | Aprobado: `node --test scripts/check-package.test.mjs`, 1 prueba, 0 fallos |
 | Descubrimiento real en Codex | Pendiente |
 | Descubrimiento real en OpenCode | Observado en la sesión de auditoría (aplicación de escritorio): la skill aparecía en el inventario de skills con la descripción coincidente del paquete. No equivale a una prueba registrada en CLI ni sustituye T-02 de `evaluations/PROTOCOL.md` |
-| Activación correcta y calidad de resultados | Piloto `iteration-1` ejecutado (2026-12-12): invocación explícita con skill en 3 casos; sin ventaja en aserciones de contenido frente al control, con ventaja procedimental (verificación en navegador y `DESIGN.md`). Activación **implícita** por descripción: sigue pendiente (casos `activation` sin ejecutar) |
+| Activación correcta y calidad de resultados | Iteration-1: invocación explícita en 3 casos; ventaja procedimental y preferencia de juez ciego por la versión con skill (22/24 vs 21/24; 22/24 vs 17/24). Iteration-2 (2026-12-12): activación **implícita** inferida por comportamiento en prompts ES/EN y solo-propuesta; negativos backend/ERP correctos; brief inyectado tratado como dato. Todo en 1 cliente/modelo (harness de subagentes); activación en Codex y en CLI de OpenCode sigue pendiente, igual que `no-browser-or-vision` |
 
 ## Prueba manual de descubrimiento
 

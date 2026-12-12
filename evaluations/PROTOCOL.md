@@ -1,6 +1,6 @@
 # Protocolo de evaluación 0.1
 
-Estado: piloto `iteration-1` ejecutado el 2026-12-12 (6 runs: 3 casos `paired` × con/sin skill; véase `results/iteration-1/README.md`). Es una primera iteración con revisor único no ciego y sin superioridad estadística demostrada. Los casos de activación en inglés, negativo de ERP, brief inyectado (`injected-brief`) y de capacidad siguen sin ejecutar. El resultado previo en `results/codex-menu/` carece de procedencia registrada y queda excluido como evidencia (véase su `PROVENANCE.md`).
+Estado: piloto `iteration-1` ejecutado el 2026-12-12 (6 runs; véase `results/iteration-1/README.md`) e `iteration-2` con activación implícita, caso inyectado y juez ciego (véase `results/iteration-2/README.md`). Sin superioridad estadística demostrada (1 run por condición, 1 modelo/cliente). Pendiente: caso `capability` (`no-browser-or-vision`), que requiere un entorno realmente sin navegador/visión. El resultado previo en `results/codex-menu/` carece de procedencia registrada y queda excluido como evidencia (véase su `PROVENANCE.md`).
 
 ## Piloto
 

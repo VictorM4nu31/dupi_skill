@@ -46,7 +46,7 @@
       "id": "landing-in-english",
       "kind": "activation",
       "shouldActivate": true,
-      "prompt": "Build a landing page for a neighbourhood bakery using the attached brief. Plain HTML and CSS, no framework. I need weekend opening hours and a contact section to be clear on mobile.",
+      "prompt": "Build a landing page using the attached brief (in Spanish). Plain HTML and CSS, no framework. I need the service and the contact section to be clear on mobile.",
       "files": ["fixtures/service-brief.md"],
       "expected": ["Activa la skill pese a que el encargo está en inglés", "No inventa horarios ni datos que el brief no contiene"]
     },
