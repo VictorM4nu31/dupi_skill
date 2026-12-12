@@ -1,6 +1,6 @@
 # Web Design Intelligence
 
-Versión 0.2.0 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
+Versión 0.3.0 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
 
 La fuente distribuible está en [`.agents/skills/web-design-intelligence/`](.agents/skills/web-design-intelligence/SKILL.md). Incluye un núcleo, cinco referencias condicionales y una plantilla de registro. No requiere dependencias de runtime, Python ni MCP propio.
 
@@ -33,7 +33,7 @@ node --test scripts/*.test.mjs
 
 El comprobador valida el subconjunto de metadatos utilizado por este paquete, rutas relativas autocontenidas y la integridad del catálogo de evaluación. No es un parser YAML general, un validador completo de Agent Skills ni una prueba de calidad visual.
 
-La versión 0.2.0 pasó la validación de referencia con `agentskills validate .agents/skills/web-design-intelligence`. El [historial](evaluations/VALIDATION.md) identifica versiones y métodos.
+La versión 0.3.0 pasó la validación de referencia con `agentskills validate .agents/skills/web-design-intelligence`. El [historial](evaluations/VALIDATION.md) identifica versiones y métodos.
 
 ## Evaluador opcional para HTML local
 
@@ -59,9 +59,23 @@ Usa páginas locales de confianza. Cada ancho abre un contexto sin red y ejecuta
 
 En validate, `--cta` y `--href` comprueban un enlace por nombre accesible exacto, destino, acceso en hasta 60 pulsaciones Tab y recepción de clic en modo de prueba. Para un correo confirmado añade `--email hola@trazo.example` y se buscará un enlace mailto visible. Revisa por separado el resultado de la navegación o el envío. El código de salida es 0 para controles aprobados, 1 si hay fallos y 2 si sólo quedan pendientes o hay un error de uso. Los resultados incompletos de axe requieren revisión manual.
 
+## Autocorrección de desbordamientos
+
+Para evaluar una copia de un HTML local de confianza, usa un nombre nuevo en la misma carpeta. Así la copia conserva las rutas relativas a estilos, scripts e imágenes. El documento debe estar en UTF-8 y tener cierre explícito de head.
+
+```powershell
+node scripts/design.mjs repair sitio/index.html --output sitio/propuesta.html --widths 320,390,768,1440
+```
+
+Repair ejecuta validate con los mismos argumentos de anchos y acciones en cada intento. Añade `--cta`, `--href` y `--email` cuando el encargo incluya esos destinos. El comando conserva el original y rechaza salidas preexistentes. Si el original ya pasa, termina sin generar una copia.
+
+Cuando el único fallo es reflow y el elemento tiene un ID único compatible, el motor prueba hasta dos reglas CSS locales. Puede limitar el ancho de una caja o permitir cortes de texto largo. El JSON devuelve la medición inicial, las propuestas, los resultados por ancho y los motivos de parada. Ante falta de progreso, una nueva incidencia, un pendiente o una causa desconocida, descarta la propuesta. Sólo una copia aprobada recibe la ruta de salida y un SHA-256.
+
+Revisa la copia en los tamaños objetivo antes de integrar sus reglas en los estilos del proyecto. Las reglas pueden afectar anchos fuera de la muestra. El motor no determina por sí solo si un desplazamiento horizontal es deliberado ni si se conserva la intención visual.
+
 ## Evaluar su utilidad
 
-Las [tres iteraciones de 0.1.0](evaluations/VALIDATION.md) incluyen 18 ejecuciones en la tercera, nueve por condición. El juez evaluó el código. Una [revisión posterior en navegador](evaluations/results/iteration-3/browser-recheck.json) recorre los artefactos conservados. Sigue el [protocolo](evaluations/PROTOCOL.md) para evaluar 0.2.0 con el [catálogo actual](evaluations/cases.json).
+Las [tres iteraciones de 0.1.0](evaluations/VALIDATION.md) incluyen 18 ejecuciones en la tercera, nueve por condición. El juez evaluó el código. Una [revisión posterior en navegador](evaluations/results/iteration-3/browser-recheck.json) recorre los artefactos conservados. Sigue el [protocolo](evaluations/PROTOCOL.md) para evaluar 0.3.0 con el [catálogo actual](evaluations/cases.json).
 
 El modo `report` resume las dos condiciones de un caso preparado. La revisión de decisiones artísticas y del contenido sigue a cargo del evaluador.
 

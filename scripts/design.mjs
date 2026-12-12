@@ -5,10 +5,11 @@ import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { summarizePair } from './summarize-pair.mjs';
+import { repair } from './repair.mjs';
 
 const require = createRequire(import.meta.url);
-const modes = ['inspect', 'responsive', 'accessibility', 'validate', 'report'];
-const usage = 'design <inspect|responsive|accessibility|validate> archivo.html [--widths 320,390,768,1440] [--cta "Contactar" --href "#contacto"] [--email correo] | design report carpeta-del-par';
+const modes = ['inspect', 'responsive', 'accessibility', 'validate', 'repair', 'report'];
+const usage = 'design <inspect|responsive|accessibility|validate|repair> archivo.html [--widths 320,390,768,1440] [--cta "Contactar" --href "#contacto"] [--email correo] [repair: --output copia.html] | design report carpeta-del-par';
 
 function widthsFor(input) {
   const widths = input.split(',').map(Number);
@@ -46,8 +47,12 @@ async function geometry(page) {
     if (root.scrollWidth > root.clientWidth) {
       for (const element of document.body.querySelectorAll('*')) {
         const box = element.getBoundingClientRect();
-        if (box.right > root.clientWidth + 0.5 || box.left < -0.5) {
-          offenders.push({ tag: element.localName, id: element.id, right: Math.round(box.right) });
+        const longText = element.children.length === 0 && element.textContent.trim().length > 0 &&
+          element.scrollWidth > element.clientWidth && getComputedStyle(element).overflowX === 'visible';
+        if (box.right > root.clientWidth + 0.5 || box.left < -0.5 || longText) {
+          const unique = element.id && document.querySelectorAll('#' + CSS.escape(element.id)).length === 1;
+          offenders.push({ tag: element.localName, id: element.id, right: Math.round(box.right),
+            unique: Boolean(unique), longText, width: Math.round(box.width) });
           if (offenders.length === 5) break;
         }
       }
@@ -169,20 +174,23 @@ export async function audit(browser, mode, file, options = {}) {
 async function main() {
   const { positionals, values } = parseArgs({ allowPositionals: true, options: {
     widths: { type: 'string' }, cta: { type: 'string' }, href: { type: 'string' },
-    email: { type: 'string' }, help: { type: 'boolean' }
+    email: { type: 'string' }, output: { type: 'string' }, help: { type: 'boolean' }
   } });
   if (values.help) return console.log(usage);
   const [mode, file] = positionals;
   if (!modes.includes(mode) || positionals.length !== 2 ||
       (mode === 'report' && values.widths !== undefined) ||
-      (mode !== 'validate' && [values.cta, values.href, values.email].some(v => v !== undefined)) ||
+      (mode === 'repair') !== Boolean(values.output) ||
+      (!['validate', 'repair'].includes(mode) && [values.cta, values.href, values.email].some(v => v !== undefined)) ||
       Object.values(values).some(v => typeof v === 'string' && !v.trim()) ||
       Boolean(values.cta) !== Boolean(values.href)) throw new Error(usage);
   if (mode === 'report') return console.log(JSON.stringify(summarizePair(resolve(file)), null, 2));
   const { chromium } = require(process.env.WDI_PLAYWRIGHT || 'playwright');
   const browser = await chromium.launch({ executablePath: process.env.WDI_BROWSER || undefined });
   try {
-    const result = await audit(browser, mode, file, values);
+    const result = mode === 'repair'
+      ? await repair(file, values.output, path => audit(browser, 'validate', path, values))
+      : await audit(browser, mode, file, values);
     console.log(JSON.stringify(result, null, 2));
     if (result.status !== 'aprobado') process.exitCode = result.status === 'fallido' ? 1 : 2;
   } finally {

@@ -48,3 +48,9 @@ Se recorrieron nuevamente los 18 artefactos históricos con Chrome y un verifica
 El comprobador local y el validador de referencia aceptaron el paquete. Con Chrome 159 y Node 26 la suite pasó las nueve pruebas, incluidas las de navegador habilitadas mediante WDI_BROWSER. La batería de contacto aplicó tres controles válidos y diez variantes defectuosas a 320 y 480 px. El control válido incluye separación suficiente entre enlaces tras un hallazgo de axe sobre tamaño de objetivos. La prueba de Página recorrió un sitio sintético de dos páginas con teclado. El resumen rechazó una observación contradictoria y una omisión idéntica en ambos manifiestos. El motor aceptó los seis recorridos de menú conservados y evitó aprobar sus 36 mutaciones. El ejemplo de validate del README pasó 28 comprobaciones en siete anchos.
 
 La prueba de Página comprueba el verificador. Siguen pendientes la generación con un modelo limitado y la evaluación de resultados de agentes con esta versión.
+
+## Autocorrección 0.3.0 · 12 de diciembre de 2026
+
+El validador de referencia y el comprobador del paquete aprobaron la actualización. La suite con Chrome pasó 12 de 12 pruebas. Un caso sintético con contenedor fijo y texto largo necesitó dos intentos. Se volvió a medir la copia a 320, 390 y 1440 px y se comprobó que el original seguía idéntico. En una ejecución adicional de la CLI, el contenedor de 800 px se corrigió en un intento con los siete anchos predeterminados y el SHA-256 coincidió con la copia.
+
+Las pruebas simuladas cubren la interrupción de una medición, regresiones, falta de progreso, cambios concurrentes del original, resultados pendientes y límite de intentos. La revisión visual y la integración en hojas de estilo reales siguen a cargo del agente o del responsable del proyecto.
