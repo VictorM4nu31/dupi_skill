@@ -18,7 +18,7 @@ Se utiliza `.agents/skills/` como fuente única de este proyecto según la docum
 | Copia aislada bajo ruta con espacios y detección de fallos | Aprobado: `node --test scripts/check-package.test.mjs`, 1 prueba, 0 fallos |
 | Descubrimiento real en Codex | Pendiente |
 | Descubrimiento real en OpenCode | Observado en la sesión de auditoría (aplicación de escritorio): la skill aparecía en el inventario de skills con la descripción coincidente del paquete. No equivale a una prueba registrada en CLI ni sustituye T-02 de `evaluations/PROTOCOL.md` |
-| Activación correcta y calidad de resultados | Pendiente; catálogo preparado |
+| Activación correcta y calidad de resultados | Piloto `iteration-1` ejecutado (2026-12-12): invocación explícita con skill en 3 casos; sin ventaja en aserciones de contenido frente al control, con ventaja procedimental (verificación en navegador y `DESIGN.md`). Activación **implícita** por descripción: sigue pendiente (casos `activation` sin ejecutar) |
 
 ## Prueba manual de descubrimiento
 
