@@ -1,6 +1,6 @@
 # Compatibilidad y estado de verificación
 
-Fecha: 2026-12-11. Paquete: 0.1.0.
+Fecha: 2026-12-11. Actualizado: 2026-12-12 (auditoría integral). Paquete: 0.1.0.
 
 ## Contrato compartido
 
@@ -12,11 +12,12 @@ Se utiliza `.agents/skills/` como fuente única de este proyecto según la docum
 |---|---|
 | Codex CLI accesible | Detectado: 0.177.0-alpha.2.1 |
 | OpenCode accesible mediante PATH | No encontrado en esta sesión; no prueba ausencia en otras ubicaciones |
-| Python utilizable | No disponible; el alias remite a Microsoft Store |
+| Python utilizable | Sí en la sesión de auditoría del 2026-12-12 (Python 3.14.11; `skills-ref` instalado solo en ese entorno) |
+| Validador oficial Agent Skills | Aprobado: `skills-ref validate` → «Valid skill», 2026-12-12 |
 | Integridad del paquete y enlaces internos | Aprobado: `node scripts/check-package.mjs`, salida 0 |
 | Copia aislada bajo ruta con espacios y detección de fallos | Aprobado: `node --test scripts/check-package.test.mjs`, 1 prueba, 0 fallos |
 | Descubrimiento real en Codex | Pendiente |
-| Descubrimiento real en OpenCode | Pendiente |
+| Descubrimiento real en OpenCode | Observado en la sesión de auditoría (aplicación de escritorio): la skill aparecía en el inventario de skills con la descripción coincidente del paquete. No equivale a una prueba registrada en CLI ni sustituye T-02 de `evaluations/PROTOCOL.md` |
 | Activación correcta y calidad de resultados | Pendiente; catálogo preparado |
 
 ## Prueba manual de descubrimiento

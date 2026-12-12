@@ -1,10 +1,17 @@
 # Protocolo de evaluación 0.1
 
-Estado: preparado, sin ejecuciones conductuales registradas. El validador de archivos no ejecuta este protocolo.
+Estado: preparado, sin ejecuciones conductuales registradas. El validador de archivos no ejecuta este protocolo. El catálogo incluye además casos de activación en inglés, negativo de ERP y de brief inyectado (`injected-brief`), también sin ejecutar. El resultado previo en `results/codex-menu/` carece de procedencia registrada y queda excluido como evidencia (véase su `PROVENANCE.md`).
 
 ## Piloto
 
-Usa los tres casos `paired` de cases.json. Cada caso se ejecuta con y sin skill: seis runs por combinación cliente/modelo. Copia únicamente sus fixtures a un proyecto aislado nuevo en cada run. Para el caso de menú, coloca el fixture como `index.html` en la raíz.
+Usa los tres casos `paired` de cases.json. Cada caso se ejecuta con y sin skill: seis runs por combinación cliente/modelo. Para preparar las carpetas aisladas y la hoja `RUN.md` de cada caso:
+
+```powershell
+node scripts/prepare-pilot.mjs iteration-1
+node --test scripts/prepare-pilot.test.mjs
+```
+
+El comando solo copia fixtures y plantillas de registro; no ejecuta modelos y no garantiza por sí mismo el aislamiento de la condición sin skill. Copia únicamente sus fixtures a un proyecto aislado nuevo en cada run. Para el caso de menú, coloca el fixture como `index.html` en la raíz.
 
 En la condición sin skill comprueba que el cliente no descubre ésta por directorios padres, instalaciones globales o plugins. Tampoco debe recibir el informe de investigación ni las expectativas del evaluador. En la condición con skill, proporciona el mismo prompt y archivos, además del paquete instalado e invocado. Mantén iguales herramientas, modelo, límites y disponibilidad de recursos.
 

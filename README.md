@@ -33,7 +33,7 @@ node --test scripts/check-package.test.mjs
 
 El comprobador valida el subconjunto de metadatos utilizado por este paquete, rutas relativas autocontenidas y la integridad del catálogo de evaluación. No es un parser YAML general, un validador completo de Agent Skills ni una prueba de calidad visual.
 
-El validador oficial de la skill creadora no pudo ejecutarse en esta máquina porque Python no está instalado. No se añadieron dependencias para suplirlo.
+El validador oficial (`skills-ref validate`) se ejecutó por primera vez el 2026-12-12 en una sesión de auditoría con Python 3.14.11: resultado «Valid skill». Esa instalación es del entorno de auditoría, no una dependencia del paquete; el comprobador Node propio sigue siendo suficiente para la validación rutinaria. Consulta [evaluations/VALIDATION.md](evaluations/VALIDATION.md).
 
 ## Evaluar su utilidad
 
