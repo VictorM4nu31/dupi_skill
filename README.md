@@ -1,6 +1,6 @@
 # Web Design Intelligence
 
-Versión 0.5.0 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
+Versión 0.6.0 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
 
 La fuente distribuible está en [`.agents/skills/web-design-intelligence/`](.agents/skills/web-design-intelligence/SKILL.md). Incluye un núcleo, cinco referencias condicionales y una plantilla de registro. No requiere dependencias de runtime, Python ni MCP propio.
 
@@ -33,7 +33,7 @@ node --test scripts/*.test.mjs
 
 El comprobador valida el subconjunto de metadatos utilizado por este paquete, rutas relativas autocontenidas y la integridad del catálogo de evaluación. No es un parser YAML general, un validador completo de Agent Skills ni una prueba de calidad visual.
 
-La versión 0.5.0 pasó la validación de referencia con `agentskills validate .agents/skills/web-design-intelligence`. El [historial](evaluations/VALIDATION.md) identifica versiones y métodos.
+La versión 0.6.0 pasó la validación de referencia con `agentskills validate .agents/skills/web-design-intelligence`. El [historial](evaluations/VALIDATION.md) identifica versiones y métodos.
 
 ## Evaluador opcional para HTML local
 
@@ -58,6 +58,17 @@ node scripts/design.mjs validate evaluations/fixtures/existing-page/index.html -
 Usa páginas locales de confianza. Cada ancho abre un contexto sin red y ejecuta el JavaScript de la página. Por defecto inspect usa 390 px. El resto prueba 320, 390, 480, 580, 768, 1104 y 1440 px. El informe JSON registra anclas internas, imágenes que terminaron de cargar sin dimensiones, desbordamiento y reglas WCAG seleccionadas de axe. Los diagnósticos corresponden a los estados medidos.
 
 En validate, `--cta` y `--href` comprueban un enlace por nombre accesible exacto, destino, acceso en hasta 60 pulsaciones Tab y recepción de clic en modo de prueba. Para un correo confirmado añade `--email hola@trazo.example` y se buscará un enlace mailto visible. Revisa por separado el resultado de la navegación o el envío. El código de salida es 0 para controles aprobados, 1 si hay fallos y 2 si sólo quedan pendientes o hay un error de uso. Los resultados incompletos de axe requieren revisión manual.
+
+## Consultar resultados con poco contexto
+
+Añade `--compact` a cualquier evaluación para guardar el informe completo en un archivo JSON nuevo y recibir un resumen en la terminal. El directorio debe existir. Elige una ruta distinta en cada ejecución.
+
+```sh
+node scripts/design.mjs validate ruta/index.html --compact evidencia.json
+node scripts/design.mjs detail evidencia.json /checks/0
+```
+
+Sustituye `/checks/0` por el valor de `ref` que te interese. El resumen incluye recuentos, fallos, pendientes y señales de composición o comparación cuando corresponda. Consulta el detalle para identificar elementos afectados, revisar sugerencias o recuperar evidencias de un intento de reparación. `detail` lee el archivo sin abrir el navegador. Los códigos de salida de la evaluación se mantienen. Sin `--compact` recibes el informe completo como antes.
 
 ## Medir composición, tipografía y color
 

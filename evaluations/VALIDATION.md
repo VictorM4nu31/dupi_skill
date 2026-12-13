@@ -66,3 +66,20 @@ Las 18 incidencias procedían de [una landing](results/iteration-3/service-landi
 Pasaron las 18 pruebas con Chrome y los dos validadores del paquete. Con compare se midieron las doce páginas de servicio y portafolio de iteration-3 a 390 y 1440 px bajo el alcance cross-project. En dos ejecuciones, uno de los 66 pares cumplió el criterio de coincidencia sostenida. En ambos anchos, [portafolio con skill](results/iteration-3/professional-portfolio/with-skill-rep3/index.html) y [portafolio de control](results/iteration-3/professional-portfolio/without-skill-rep3/index.html) compartían cuatro bloques en orden sobre una longitud máxima de cinco, con títulos de geometría similar y un único color de texto común entre once distintos.
 
 Ambas propuestas responden al mismo brief. La señal sirve para investigar si las necesidades del contenido justifican la coincidencia. La muestra carece de etiquetas humanas de repetición y contiene sólo dos briefs. Quedan por medir precisión y sensibilidad en proyectos independientes.
+
+## Contexto 0.6.0 · 12 de diciembre de 2026
+
+Pasaron 20 pruebas con Chrome. La prueba de la CLI compara el informe de reflow normal con el guardado, recupera el fallo por referencia y verifica que un intento de sobrescritura deje el archivo intacto.
+
+Para reproducir la medición, haz que Node pueda resolver `js-tiktoken@1.0.21` mediante `NODE_PATH` o una instalación local temporal. Ejecuta `node scripts/measure-context.mjs` desde la raíz con el navegador configurado. Sólo la medición necesita el tokenizador. Se usó `o200k_base` sobre JSON sin sangría en ambos formatos, a 320 y 1440 px. La última columna cuenta el primer detalle disponible por separado.
+
+| Página y modo | Estado | Completo | Resumen | Primer detalle |
+|---|---|---:|---:|---:|
+| existing-page · validate | aprobado | 301 | 67 | 0 |
+| existing-page · visual | aprobado | 1020 | 164 | 286 |
+| service-landing sin skill rep2 · validate | fallido | 1547 | 231 | 642 |
+| service-landing sin skill rep2 · visual | fallido | 3260 | 257 | 570 |
+| Ambas · compare cross-project | informativo | 903 | 146 | 110 |
+| Total | | 7031 | 865 | 1608 |
+
+Los resúmenes redujeron un 87,7 % los tokens de estos cinco informes. Sumando el primer detalle disponible de cada uno, la reducción fue del 64,8 %. La muestra excluye mensajes del agente y llamadas a herramientas. Falta comprobar si un modelo de contexto limitado selecciona los detalles adecuados y resuelve los mismos defectos.

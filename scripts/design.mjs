@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 import { createRequire } from 'node:module';
-import { realpathSync, statSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { realpathSync, statSync, readFileSync, writeFileSync, existsSync, accessSync, constants } from 'node:fs';
+import { compact, detail } from './context.mjs';
+import { resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { summarizePair } from './summarize-pair.mjs';
@@ -201,12 +202,17 @@ async function main() {
   const { positionals, values } = parseArgs({ allowPositionals: true, options: {
     widths: { type: 'string' }, cta: { type: 'string' }, href: { type: 'string' },
     email: { type: 'string' }, output: { type: 'string' }, help: { type: 'boolean' },
-    scope: { type: 'string' }
+    scope: { type: 'string' }, compact: { type: 'string' }
   } });
   const compareUsage = 'design compare a.html b.html [...] --scope same-site|cross-project [--widths 390,1440]';
-  if (values.help) return console.log(usage + '\n' + compareUsage);
+  const detailUsage = 'design detail evidencia.json /checks/0';
+  if (values.help) return console.log([usage, compareUsage, 'Opción común: --compact evidencia.json', detailUsage].join('\n'));
   const [mode, file] = positionals;
   const files = positionals.slice(1);
+  if (mode === 'detail') {
+    if (files.length !== 2 || Object.keys(values).length) throw new Error(detailUsage);
+    return console.log(JSON.stringify(detail(JSON.parse(readFileSync(file,'utf8')), files[1]), null, 2));
+  }
   if (mode === 'compare') {
     if (files.length < 2 || files.length > 16 || !['same-site','cross-project'].includes(values.scope) ||
         new Set(files.map(path => realpathSync(path))).size !== files.length) throw new Error(compareUsage);
@@ -218,7 +224,19 @@ async function main() {
       (!['validate', 'repair'].includes(mode) && [values.cta, values.href, values.email].some(v => v !== undefined)) ||
       Object.values(values).some(v => typeof v === 'string' && !v.trim()) ||
       Boolean(values.cta) !== Boolean(values.href)) throw new Error(usage);
-  if (mode === 'report') return console.log(JSON.stringify(summarizePair(resolve(file)), null, 2));
+  if (values.compact) {
+    if (!/\.json$/i.test(values.compact) || existsSync(values.compact)) {
+      throw new Error('Indica un archivo .json nuevo para la evidencia');
+    }
+    accessSync(dirname(values.compact), constants.W_OK);
+  }
+  function emit(report) {
+    const full = JSON.stringify(report, null, 2);
+    if (!values.compact) return console.log(full);
+    writeFileSync(values.compact, full, {flag:'wx'});
+    console.log(JSON.stringify(compact(report, values.compact)));
+  }
+  if (mode === 'report') return emit(summarizePair(resolve(file)));
   const { chromium } = require(process.env.WDI_PLAYWRIGHT || 'playwright');
   const browser = await chromium.launch({ executablePath: process.env.WDI_BROWSER || undefined });
   try {
@@ -226,14 +244,14 @@ async function main() {
       const reports = [];
       for (const path of files) reports.push(await audit(browser, mode, path, values));
       const comparison = compareReports(reports, values.scope);
-      console.log(JSON.stringify(comparison, null, 2));
+      emit(comparison);
       if (comparison.status === 'pendiente') process.exitCode = 2;
       return;
     }
     const result = mode === 'repair'
       ? await repair(file, values.output, path => audit(browser, 'validate', path, values))
       : await audit(browser, mode, file, values);
-    console.log(JSON.stringify(result, null, 2));
+    emit(result);
     if (result.status !== 'aprobado') process.exitCode = result.status === 'fallido' ? 1 : 2;
   } finally {
     await browser.close();

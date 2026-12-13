@@ -2,11 +2,13 @@
 
 Adapta los checks a las rutas y comportamientos modificados. Usa las herramientas existentes del proyecto o del cliente. No inventes comandos `design audit` ni instales una suite completa para una corrección pequeña.
 
-## Evaluador opcional WDI 0.5
+## Evaluador opcional WDI 0.6
 
 En un proyecto que ya incluya el evaluador WDI, comprueba su disponibilidad con `node scripts/design.mjs --help` desde la raíz de ese proyecto. La carpeta distribuible de la skill también funciona sola. Si falta el evaluador o el proyecto se sirve por HTTP, usa las herramientas de prueba del proyecto.
 
 Para HTML local de confianza usa `node scripts/design.mjs validate ruta/index.html`. En un ajuste de layout basta `responsive`. Para revisar accesibilidad usa `accessibility`. Para un enlace principal confirmado añade a validate `--cta "Contactar" --href "#contacto"` con el nombre accesible y destino reales. Usa `--email` sólo si se espera un enlace de correo visible. El modo de prueba del enlace verifica foco, destino declarado y recepción de clic. Comprueba aparte que la acción se complete en un entorno autorizado.
+
+Si el contexto es limitado y la ayuda ofrece `--compact`, añade `--compact evidencia.json` con una ruta nueva. Revisa fallos y pendientes por ancho. Consulta el campo `ref` de cada hallazgo con `node scripts/design.mjs detail evidencia.json /checks/0`, sustituyendo la referencia del ejemplo. Conserva el informe completo para verificar las conclusiones.
 
 Lee el JSON por ancho, corrige defectos reproducibles y repite los controles afectados. Conserva los resultados incompletos de axe para revisión manual. Si una herramienta falla, declara pendientes las propiedades sin medir. Este análisis cubre los estados y anchos registrados.
 
