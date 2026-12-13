@@ -83,3 +83,9 @@ Para reproducir la medición, haz que Node pueda resolver `js-tiktoken@1.0.21` m
 | Total | | 7031 | 865 | 1608 |
 
 Los resúmenes redujeron un 87,7 % los tokens de estos cinco informes. Sumando el primer detalle disponible de cada uno, la reducción fue del 64,8 %. La muestra excluye mensajes del agente y llamadas a herramientas. Falta comprobar si un modelo de contexto limitado selecciona los detalles adecuados y resuelve los mismos defectos.
+
+## Distribución piloto 0.7.0 · 12 de diciembre de 2026
+
+Pasaron las 21 pruebas con Chrome y los dos validadores del paquete. Se extrajeron por separado los ZIP de la skill y del evaluador en rutas temporales con espacios. Agent Skills validó la skill extraída. En el evaluador se verificaron los 20 archivos de SHA256SUMS y se instalaron tres paquetes mediante npm ci con scripts desactivados. Chrome 159 aprobó los seis controles de validate sobre existing-page a 320 y 1440 px. El comando detail recuperó la primera observación guardada por --compact.
+
+La prueba automatizada de distribución también genera un par sintético con aserciones pendientes y comprueba report y detail sin instalar Playwright. La instalación se probó en Windows. Continúan pendientes las comparaciones entre modelos y la revisión artística ciega.

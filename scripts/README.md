@@ -1,0 +1,22 @@
+# Evaluador WDI · piloto
+
+Desde la carpeta que contiene `scripts/` y `evaluations/`, usa Node.js 22 o posterior. Instala las dependencias fijadas y configura el navegador.
+
+```powershell
+npm ci --prefix scripts --ignore-scripts
+node scripts/node_modules/playwright/cli.js install chromium
+node scripts/design.mjs --help
+node scripts/design.mjs validate evaluations/fixtures/existing-page/index.html --widths 320,1440 --compact evidencia.json
+```
+
+Puedes omitir la descarga de Chromium si defines `WDI_BROWSER` con la ruta absoluta a Chrome o Chromium. El navegador ejecuta JavaScript local con la red desactivada. Usa únicamente HTML de confianza.
+
+- `inspect`, `responsive` y `accessibility` revisan recursos, desbordamiento y reglas de axe. `validate` combina esos controles.
+- `visual` mide composición y contraste. `compare` requiere dos o más páginas y el alcance `--scope same-site` o `--scope cross-project`. Las señales visuales requieren revisión humana.
+- `repair` necesita `--output copia.html` en la carpeta del original. Sólo conserva una copia si pasa la validación automatizada.
+- `report` recibe una carpeta de caso pareado del catálogo incluido, con inventarios, manifiestos y evidencia. Los resultados del autor se excluyen de la distribución.
+- `--compact` requiere un archivo JSON nuevo. Usa el campo `ref` con `node scripts/design.mjs detail evidencia.json /checks/0` para recuperar una observación.
+
+Las auditorías devuelven 0 si aprueban, 1 ante fallos y 2 ante pendientes o errores. Comprueba también los pendientes cuando haya fallos. En compare, 0 indica un resultado informativo. En report, 0 indica que el resumen se generó correctamente.
+
+El archivo SHA256SUMS enumera los archivos originales de esta copia antes de instalar dependencias. La skill se distribuye por separado.

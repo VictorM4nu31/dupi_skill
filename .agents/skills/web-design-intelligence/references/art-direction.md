@@ -34,7 +34,7 @@ Cuando uses una referencia externa, registra URL, fecha, principio observado y a
 
 ## Diferenciación entre propuestas
 
-Compara diseños sólo cuando el encargo requiera distinguir propuestas o mantener una identidad. Si está instalado el evaluador WDI 0.6 y tienes dos HTML locales de confianza, ejecuta `node scripts/design.mjs compare a.html b.html --scope cross-project --widths 390,1440`. Para rutas de una misma marca usa `--scope same-site`. Si las relaciones son distintas, separa las comparaciones.
+Compara diseños sólo cuando el encargo requiera distinguir propuestas o mantener una identidad. Si está instalado el evaluador WDI 0.7 y tienes dos HTML locales de confianza, ejecuta `node scripts/design.mjs compare a.html b.html --scope cross-project --widths 390,1440`. Para rutas de una misma marca usa `--scope same-site`. Si las relaciones son distintas, separa las comparaciones.
 
 Lee la secuencia de bloques, la posición del título, la escala y los colores. Una coincidencia sostenida invita a revisar la razón de la estructura. Examina los renders y vincula cada cambio con una diferencia del contenido. Si faltan datos, compara manualmente las acciones y la evidencia que necesita el visitante.
 

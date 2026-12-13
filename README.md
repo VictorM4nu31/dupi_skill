@@ -1,6 +1,6 @@
 # Web Design Intelligence
 
-Versión 0.6.0 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
+Versión 0.7.0 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
 
 La fuente distribuible está en [`.agents/skills/web-design-intelligence/`](.agents/skills/web-design-intelligence/SKILL.md). Incluye un núcleo, cinco referencias condicionales y una plantilla de registro. No requiere dependencias de runtime, Python ni MCP propio.
 
@@ -33,11 +33,20 @@ node --test scripts/*.test.mjs
 
 El comprobador valida el subconjunto de metadatos utilizado por este paquete, rutas relativas autocontenidas y la integridad del catálogo de evaluación. No es un parser YAML general, un validador completo de Agent Skills ni una prueba de calidad visual.
 
-La versión 0.6.0 pasó la validación de referencia con `agentskills validate .agents/skills/web-design-intelligence`. El [historial](evaluations/VALIDATION.md) identifica versiones y métodos.
+La versión 0.7.0 pasó la validación de referencia con `agentskills validate .agents/skills/web-design-intelligence`. El [historial](evaluations/VALIDATION.md) identifica versiones y métodos.
 
 ## Evaluador opcional para HTML local
 
-Desde la raíz, con Node 22 o posterior, instala las dependencias del evaluador. Para otro proyecto conserva la carpeta scripts completa y usa la ruta al HTML de destino. El comando report requiere además el catálogo y sus fixtures.
+Desde la raíz, con Node 22 o posterior, instala las dependencias del evaluador. Para usarlo fuera del repositorio, genera una copia con `node scripts/build-cli.mjs`. El destino predeterminado es `dist/wdi-evaluator-0.7.0`. Puedes pasar otra carpeta nueva como argumento. La copia incluye el catálogo y los ejemplos necesarios para report, las versiones fijadas, un inventario SHA-256 y la [guía de instalación](scripts/README.md).
+
+Para empaquetar ambas distribuciones por separado en Windows, ejecuta estos comandos después de generar la copia predeterminada en una carpeta dist limpia.
+
+```powershell
+tar.exe -a -cf dist/wdi-evaluator-0.7.0.zip -C dist wdi-evaluator-0.7.0
+tar.exe -a -cf dist/web-design-intelligence-0.7.0.zip -C .agents/skills web-design-intelligence
+```
+
+Para desarrollar y ejecutar las pruebas en el repositorio usa los siguientes comandos.
 
 ```powershell
 npm ci --prefix scripts --ignore-scripts

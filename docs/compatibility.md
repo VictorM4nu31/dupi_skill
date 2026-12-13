@@ -1,6 +1,6 @@
 # Compatibilidad y estado de verificación
 
-Actualizado el 12 de diciembre de 2026. Paquete vigente 0.6.0. Los pilotos históricos corresponden a 0.1.0.
+Actualizado el 12 de diciembre de 2026. Paquete vigente 0.7.0. Los pilotos históricos corresponden a 0.1.0.
 
 ## Contrato compartido
 
@@ -13,8 +13,8 @@ Se utiliza `.agents/skills/` como fuente única de este proyecto según la docum
 | Codex CLI accesible | Detectado: 0.177.0-alpha.2.1 |
 | OpenCode CLI | Se localizó la CLI 2.5.1 incluida en la aplicación de escritorio. Su inventario de 0.1.1 queda pendiente. |
 | Python utilizable | Sí en la sesión de auditoría del 2026-12-12 (Python 3.14.11; `skills-ref` instalado solo en ese entorno) |
-| Validador de referencia Agent Skills | 0.6.0 aprobada con la biblioteca instalada skills_ref 0.1.1, comando agentskills validate, salida 0. |
-| Evaluador opcional 0.6.0 | Probado en Windows con Node 26.15.0, Chrome 159.0.8154.59, Playwright 1.66.0 y axe-core 4.10.3. Repair requiere permiso para crear archivos junto al HTML. Visual y compare miden el DOM con movimiento reducido. |
+| Validador de referencia Agent Skills | 0.7.0 aprobada con la biblioteca instalada skills_ref 0.1.1, comando agentskills validate, salida 0. |
+| Evaluador opcional 0.7.0 | Probado en Windows con Node 26.15.0, Chrome 159.0.8154.59, Playwright 1.66.0 y axe-core 4.10.3. Repair requiere permiso para crear archivos junto al HTML. Visual y compare miden el DOM con movimiento reducido. |
 | Integridad del paquete y enlaces internos | Aprobado: `node scripts/check-package.mjs`, salida 0 |
 | Copia aislada y contrato del catálogo | La suite local cubre una ruta temporal con espacios, entradas inválidas y preparación recuperable. |
 | Descubrimiento real en Codex | Codex CLI 0.177.0-alpha.2.1 anunció la versión 0.1.1 en tratamiento y la omitió en control usando dos repositorios y un perfil temporal. [Inventario observado](../evaluations/results/discovery-0.1.1.json). Activación por prompt pendiente. |
