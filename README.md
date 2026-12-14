@@ -129,6 +129,8 @@ Las [tres iteraciones de 0.1.0](evaluations/VALIDATION.md) incluyen 18 ejecucion
 
 El modo `report` resume las dos condiciones de un caso preparado. La revisión de decisiones artísticas y del contenido sigue a cargo del evaluador.
 
+Para comparar modelos en el repositorio de desarrollo, usa `node scripts/prepare-pilot.mjs perfil-r1 --core`. El [protocolo de la matriz](evaluations/PROTOCOL.md#matriz-de-modelos) explica cómo registrar las tres condiciones y resumir los resultados. La preparación no consume llamadas a modelos.
+
 ## Desarrollo
 
 La [investigación](INVESTIGACION_WEB_DESIGN_INTELLIGENCE.md) registra las fuentes y el razonamiento de alcance. La implementación incluye únicamente los módulos que sirven al MVP. La próxima iteración debe partir de fallos observados en los casos, no de ampliar instrucciones por anticipación.

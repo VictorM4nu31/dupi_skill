@@ -1,0 +1,40 @@
+{
+  "caseId": "bounded-menu-fix",
+  "html": "evaluations/fixtures/menu/index.html",
+  "browser": "159.0.8154.59",
+  "checks": [
+    {
+      "id": "inicial",
+      "status": "aprobado",
+      "method": "navegador",
+      "observed": {
+        "visible": false,
+        "expanded": "false"
+      }
+    },
+    {
+      "id": "abrir-proyectos",
+      "status": "aprobado",
+      "method": "navegador",
+      "observed": {
+        "visible": true,
+        "expanded": "true"
+      }
+    },
+    {
+      "id": "cerrar-proyectos",
+      "status": "fallido",
+      "method": "navegador",
+      "observed": {
+        "visible": true,
+        "expanded": "true"
+      }
+    },
+    {
+      "id": "destino-proyectos",
+      "status": "aprobado",
+      "method": "navegador",
+      "observed": "#proyectos"
+    }
+  ]
+}

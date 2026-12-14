@@ -89,3 +89,48 @@ Los resúmenes redujeron un 87,7 % los tokens de estos cinco informes. Sumando e
 Pasaron las 21 pruebas con Chrome y los dos validadores del paquete. Se extrajeron por separado los ZIP de la skill y del evaluador en rutas temporales con espacios. Agent Skills validó la skill extraída. En el evaluador se verificaron los 20 archivos de SHA256SUMS y se instalaron tres paquetes mediante npm ci con scripts desactivados. Chrome 159 aprobó los seis controles de validate sobre existing-page a 320 y 1440 px. El comando detail recuperó la primera observación guardada por --compact.
 
 La prueba automatizada de distribución también genera un par sintético con aserciones pendientes y comprueba report y detail sin instalar Playwright. La instalación se probó en Windows. Continúan pendientes las comparaciones entre modelos y la revisión artística ciega.
+
+## Experimentos para 0.8.0 · 12 de diciembre de 2026
+
+Con el evaluador 0.7.0, Chrome 159 y el tokenizador de la medición 0.6.0, `node scripts/replay-context.mjs` ejecutó validate sobre las 18 páginas de iteration-3 a 320 y 1440 px. La decisión reconstruida desde los hallazgos coincidió en 18 de 18 informes. Siete aprobaron, dos fallaron y nueve quedaron pendientes. Las 25 comprobaciones fallidas o pendientes se recuperaron por referencia conservando método, ancho, identificador y estado.
+
+Los [resultados por página](results/replay-0.8.0.json) suman 9903 tokens completos, 2393 de resumen y 2292 de detalles recuperados. La reducción al consultar todos los fallos y pendientes fue del 52,7 % con JSON sin sangría. Se midieron los controles comunes de validate. Quedan fuera la resolución del encargo, la calidad visual y el coste de inferencia.
+
+La prueba de la matriz usa 24 registros sintéticos de dos perfiles para verificar agrupación, telemetría ausente, condiciones incompatibles y aislamiento declarado.
+
+### Disponibilidad en OpenCode CLI 2.5.1
+
+El 12 de diciembre de 2026, `opencode models --standalone` enumeró once modelos del proveedor opencode. La consulta de integraciones autenticadas no encontró ninguna. Se probó la disponibilidad desde carpetas temporales con permisos de herramientas denegados mediante `opencode run --standalone --archived --format json -m <modelo> "Responde solamente OK sin herramientas."`
+
+| Modelo | Respuesta | Espera indicada en ms |
+|---|---|---:|
+| opencode/deepseek-v4.1-flash-free | 429 provider.free-limit | 75128000 |
+| opencode/mimo-v2.6-flash-free | 429 provider.free-limit | 75113000 |
+| opencode/big-pickle | 429 provider.free-limit | 75092000 |
+
+Los tres plazos apuntaron al 13 de diciembre hacia las 18:01 de Ciudad de México. Esta hora estima cuándo reintentar. Ninguna solicitud obtuvo texto del modelo. Las pruebas de disponibilidad quedan fuera de los denominadores de la matriz y siguen pendientes las ejecuciones con los casos del catálogo.
+
+### Reintento del 13 de diciembre de 2026
+
+A las 16:45 de Ciudad de México se probaron desde terminal diez de los once modelos enumerados por OpenCode. Se excluyó Big Pickle. Cada solicitud incluyó el HTML y el encargo de bounded-menu-fix, pidiendo únicamente el script corregido sin herramientas. Ningún modelo generó una respuesta evaluable. Las horas locales estimadas se calcularon sumando retryAfterMs al timestamp del error.
+
+| Modelo de opencode | HTTP | Reintento estimado |
+|---|---:|---|
+| deepseek-v4.1-flash-free | 429 | 17:49:33 |
+| flint-v1.1-free | 429 | 17:48:04 |
+| hy4-flash-free | 429 | 17:58:29 |
+| iceman-free | 429 | 17:46:08 |
+| mimo-v2.6-flash-free | 429 | 17:49:03 |
+| muse-ember-1.1-free | 429 | 17:50:29 |
+| nemotron-3.5-lightning-free | 429 | 17:48:55 |
+| nemotron-3.5-super-vl-free | 429 | 17:48:16 |
+| subq-savant-1.4-free | 429 | 17:45:19 |
+| tidepool-alpha-free | 400 | Sin plazo |
+
+Los nueve errores 429 indicaron provider.free-limit. Una segunda consulta mínima a Tidepool confirmó que el modelo no estaba disponible. Las solicitudes se excluyen de la matriz de eficacia.
+
+### MiMo con activación explícita · 14 de diciembre de 2026
+
+OpenCode ejecutó únicamente `opencode/mimo-v2.6-flash-free` en una carpeta temporal con la skill completa 0.7.0 y el HTML de bounded-menu-fix. Al prompt del catálogo se antepuso «Carga y usa la skill web-design-intelligence.» La CLI registró la herramienta skill como completada, cinco lecturas y una edición. MiMo eligió Ajuste, modificó sólo el script y declaró pendiente la interacción en navegador.
+
+El evaluador ejecutó después `node scripts/verify-output.mjs bounded-menu-fix` con Chrome 159 a 390 px. El [original](results/mimo-2026-12-14/before.json) falló al cerrar Proyectos. La [copia de MiMo](results/mimo-2026-12-14/index.html) aprobó [los siete controles](results/mimo-2026-12-14/after.json), incluidos cierre, aria-expanded y destino de ambos enlaces. Esta prueba individual no mide activación espontánea ni ventaja frente a un control sin skill.

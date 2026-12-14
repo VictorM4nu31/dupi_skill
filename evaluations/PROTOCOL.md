@@ -59,6 +59,34 @@ Usa dos revisores cuando sea posible. Preséntales páginas con etiquetas A/B co
 
 Etiqueta como revisión de código cualquier juicio obtenido leyendo fuentes. Registra pruebas de DOM simulado con su método. Publica denominadores por condición y conserva fallos y ejecuciones incompletas.
 
+## Matriz de modelos
+
+Crea una iteración nueva por cliente, versión de modelo y repetición. Cada iteración de cuatro casos genera doce ejecuciones. Usa las mismas herramientas, límites y materiales en todos los perfiles. Alterna el orden de las condiciones entre repeticiones. Los comandos de preparación y análisis se ejecutan desde el repositorio de desarrollo.
+
+```powershell
+node scripts/prepare-pilot.mjs local-r1 --core
+node scripts/prepare-pilot.mjs economico-r1 --core
+node scripts/prepare-pilot.mjs avanzado-r1 --core
+```
+
+Aplica el aislamiento de T-02 y registra en cada inventory.json el campo `variant` junto a `skills`. Comprueba los archivos realmente disponibles y conserva el inventario original como evidencia. La matriz verifica las declaraciones, sin inspeccionar el cliente remoto.
+
+| variant | Material disponible | skillVersion en run.json |
+|---|---|---|
+| with-skill | Carpeta completa | Versión evaluada |
+| core-only | Sólo SKILL.md en la carpeta de la skill | Misma versión |
+| without-skill | Sin acceso al paquete | null |
+
+Identifica cliente y modelo con versión. Registra startedAt y finishedAt en ISO 8601 con zona horaria. Usa tokens totales de entrada y salida informados por el proveedor, cost en USD, retries como número de reintentos y referencesRead como lista de lecturas de referencias de la skill, sin contar SKILL.md. Un dato desconocido se registra como null. Conserva los registros originales para auditar la telemetría.
+
+Después de completar los manifiestos ejecuta lo siguiente.
+
+```powershell
+node scripts/model-matrix.mjs evaluations/results/local-r1 evaluations/results/economico-r1 evaluations/results/avanzado-r1
+```
+
+Los totales se agrupan por cliente, modelo y condición. Si falta una medición en una ejecución, su total queda en null. Cada tarea cuenta como fallida si falla alguna aserción, pendiente si queda alguna sin resolver o ninguna aplica, y aprobada en los demás casos. Compara los denominadores antes de interpretar totales. Revisa los métodos y la evidencia manualmente. La matriz no ejecuta inferencia ni clasifica modelos por precio o capacidad.
+
 ## Capacidades y coste
 
 Ejecuta `no-browser-or-vision` en un perfil que carezca efectivamente de ambas herramientas y comprueba la lista de herramientas, la implementación y los pendientes declarados. Repite con versiones identificadas de un modelo limitado y otro avanzado. Para medir coste de contexto, compara paquete completo, sólo núcleo y control, manteniendo constantes brief, modelo y herramientas. Registra tokens reales, duración, referencias abiertas, reintentos y tareas aprobadas. Incluye un brief reservado antes de generalizar los resultados.

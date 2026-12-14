@@ -1,0 +1,58 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { preparePilot } from './prepare-pilot.mjs';
+import { matrix } from './model-matrix.mjs';
+
+test('Matriz separa perfiles, conserva datos ausentes y rechaza controles contaminados', t => {
+  const root = mkdtempSync(join(tmpdir(),'wdi matrix '));
+  t.after(() => rmSync(root,{recursive:true,force:true}));
+  const source = fileURLToPath(new URL('../evaluations/',import.meta.url));
+  for (const name of ['cases.json','fixtures']) cpSync(join(source,name),join(root,'evaluations',name),{recursive:true});
+  const read = file => JSON.parse(readFileSync(file));
+  const save = (file,data) => writeFileSync(file,JSON.stringify(data));
+  const paths = [];
+  for (const model of ['demo-a','demo-b']) {
+    const folders = preparePilot(root,model,true);
+    paths.push(join(root,'evaluations/results',model));
+    for (const dir of folders) {
+      for (const variant of ['core-only','with-skill','without-skill']) {
+        const folder = join(dir,variant);
+        const file = join(folder,'run.json');
+        const control = variant === 'without-skill';
+        save(join(folder,'inventory.json'),{variant,skills:control ? [] : ['web-design-intelligence']});
+        const run = read(file);
+        if (run.caseId === 'existing-page') {
+          for (const a of run.assertions) Object.assign(a,{status:'aprobado',method:'manual',evidence:'review.json'});
+          save(join(folder,'review.json'),{demo:true});
+        }
+        save(file,{...run,model,client:'demo',tools:[],skillVersion:control ? null : '0.8.0',
+          inventoryEvidence:'inventory.json',startedAt:'2026-12-12T10:00:00Z',finishedAt:'2026-12-12T10:00:02Z',
+          cost:0,retries:0,referencesRead:[],tokens:control ? null : 100});
+      }
+    }
+  }
+  const {profiles,rows} = matrix(paths,root);
+  assert.equal(rows.length,24);
+  assert.equal(profiles.length,6);
+  for (const p of profiles) {
+    assert.equal(p.tokens,p.condition === 'without-skill' ? null : 400);
+    assert.equal(p.costUSD,0);
+    assert.equal(p.ms,8000);
+    assert.deepEqual(p.tasks,{aprobado:1,pendiente:3,fallido:0});
+  }
+  assert.throws(() => matrix([paths[0],paths[0]],root),/distintas/);
+  const core = join(paths[0],'service-landing/core-only/run.json');
+  const original = read(core);
+  for (const patch of [{tokens:-1},{model:'otro'},{referencesRead:['validation.md']},{finishedAt:'ayer'}]) {
+    save(core,{...original,...patch});
+    assert.throws(() => matrix(paths,root));
+  }
+  save(core,original);
+  const inventory = join(paths[0],'service-landing/without-skill/inventory.json');
+  save(inventory,{variant:'without-skill',skills:['web-design-intelligence']});
+  assert.throws(() => matrix(paths,root),/Aislamiento/);
+});

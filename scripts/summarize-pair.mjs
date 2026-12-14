@@ -4,7 +4,6 @@ import { fileURLToPath } from 'node:url';
 import { loadCatalog } from './validate-catalog.mjs';
 import { menuStatus } from './derive-status.mjs';
 
-const conditions = ['with-skill', 'without-skill'];
 const statuses = ['aprobado', 'fallido', 'pendiente', 'no aplicable'];
 
 function localEvidence(dir, file) {
@@ -16,6 +15,11 @@ function localEvidence(dir, file) {
 }
 
 export function summarizePair(caseDir, root = fileURLToPath(new URL('..', import.meta.url))) {
+  const {caseId,counts,rows} = validateRuns(caseDir, root, ['with-skill','without-skill']);
+  return {caseId,counts,rows};
+}
+
+export function validateRuns(caseDir, root, conditions) {
   const spec = loadCatalog(root).cases.find(c => c.id === basename(caseDir) && c.kind === 'paired');
   if (!spec) throw new Error('Caso ausente del catálogo');
   const rows = [];
@@ -26,7 +30,8 @@ export function summarizePair(caseDir, root = fileURLToPath(new URL('..', import
     if (run.condition !== condition || run.caseId !== basename(caseDir)) throw new Error('Identidad de ejecución incoherente');
     const inventory = JSON.parse(localEvidence(dir, run.inventoryEvidence));
     if (!Array.isArray(inventory.skills) || !inventory.skills.every(s => typeof s === 'string')) throw new Error('Inventario inválido');
-    if (inventory.skills.includes('web-design-intelligence') !== (condition === 'with-skill')) throw new Error('Aislamiento inválido: ' + condition);
+    if (inventory.skills.includes('web-design-intelligence') !== (condition !== 'without-skill')) throw new Error('Aislamiento inválido: ' + condition);
+    if (conditions.includes('core-only') && inventory.variant !== condition) throw new Error('Variante de inventario incorrecta');
     if (!run.client || !run.model || !Array.isArray(run.tools) || !run.prompt || !Array.isArray(run.fixtures)) throw new Error('Configuración de ejecución incompleta');
     if (run.prompt !== spec.prompt || JSON.stringify(run.fixtures) !== JSON.stringify(spec.files) ||
         !Array.isArray(run.assertions) || run.assertions.length !== spec.assertions.length ||
@@ -50,12 +55,12 @@ export function summarizePair(caseDir, root = fileURLToPath(new URL('..', import
     runs.push(run);
   }
   const comparable = r => JSON.stringify([r.client, r.model, [...r.tools].sort(), r.prompt, r.fixtures, r.assertions.map(a => [a.id, a.description])]);
-  if (comparable(runs[0]) !== comparable(runs[1])) throw new Error('Las condiciones del par difieren');
+  if (runs.some(r => comparable(runs[0]) !== comparable(r))) throw new Error('Las condiciones del par difieren');
   const counts = {};
   for (const condition of conditions) {
     counts[condition] = Object.fromEntries(statuses.map(s => [s, rows.filter(r => r.condition === condition && r.status === s).length]));
   }
-  return { caseId: runs[0].caseId, counts, rows };
+  return { caseId: runs[0].caseId, counts, rows, runs };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
