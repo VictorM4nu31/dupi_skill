@@ -144,3 +144,9 @@ La [comparación de doce sesiones](results/mimo-auto-r1/README.md) registró sei
 Pasaron las 25 pruebas con Chrome y ambos validadores del paquete. Las [regresiones](../scripts/book-regressions.test.mjs) cargan los artefactos de la 0.7.0 sin red. Los cambios se aplican en memoria. En Trazo se reprodujo la etiqueta incorrecta después de dos activaciones con Enter. Con el ejemplo nuevo se comprobaron el restablecimiento, el foco, un rechazo seguido de un éxito antiguo, un nuevo intento y la retirada del manejador. Se simuló el portapapeles.
 
 En Mara, con movimiento reducido y axe-core 4.10.3, el evaluador propuso cambiar el texto de `#7a746a` a `#716c63` sobre `#f2efe8`. A 320 y 1440 px los fallos bajaron de 18 a cero por ancho. Los 61 resultados incompletos en cada ancho requieren revisión. La medición es independiente de la [exploración manual previa](../docs/revision-cuatro-libros.md). Falta medir el efecto de las nuevas instrucciones en generaciones independientes y en revisión visual ciega.
+
+## Archivo de semillas · 0.9.0 · 14 de diciembre de 2026
+
+Pasaron las 26 pruebas con Chrome, la comprobación de integridad y Agent Skills. La [prueba de la lámina](../scripts/seed-archive.test.mjs) verificó las seis figuras tras recargar y cambiar de orden, las interrupciones por teclado, el foco, la activación de movimiento reducido durante una transición, el texto sin JavaScript y el ancho a 320, 390, 768, 831 y 1440 px.
+
+Se revisaron capturas a 320 y 1160 px. El modo validate dejó pendiente la revisión del contraste. A 320 px axe no resolvió los seis números SVG ni las tres etiquetas. El texto usa #163e33 sobre #ecebdc con puntos de #163e33 al 15,7 % de opacidad. En reposo, el contraste estimado sobre el punto más oscuro es de 7,46 a 1. Este cálculo no sustituye la verificación con lectores de pantalla ni una evaluación de comprensión por usuarios.

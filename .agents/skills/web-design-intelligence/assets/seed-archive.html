@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archivo de semillas · Lámina 01</title>
+<style>
+*{box-sizing:border-box}
+body{--ink:#163e33;--accent:#993815;margin:0;background:#f6f3e8;color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main{width:min(92%,1290px);margin:auto;padding:clamp(18px,4vw,54px) 0}
+header,footer,.switch{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header{border-bottom:2px solid;padding-bottom:16px}
+header strong{display:flex;align-items:center;gap:10px;font: bold 1.25rem Georgia,serif}
+small,footer,.kicker,.groups{font:600 .74rem/1.5 'Courier New',monospace;letter-spacing:.09em;text-transform:uppercase}
+article{display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:5%;padding:5% 0}
+.kicker{color:var(--accent)}
+h1{font:normal clamp(3.2rem,6.7vw,6.5rem)/.94 Georgia,serif;letter-spacing:-.055em;margin:.26em 0}
+h1 i{display:block}
+p{max-width:38ch}
+.switch{justify-content:start;flex-wrap:wrap;margin:28px 0 12px;gap:6px}
+button{cursor:pointer;background:transparent;border:1px solid var(--ink);color:inherit;border-radius:40px;padding:12px 18px;font:600 .93rem system-ui}
+button:hover{background:#e2e6d4}
+button[aria-pressed=true]{color:white;background:var(--ink)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+#status{font-size:.88rem;min-height:3.2em;margin:0;color:#485949}
+figure{margin:0;min-width:0}
+.plate{background:radial-gradient(#163e3328 .7px,transparent .9px) 0 0/14px 14px,#ecebdc;border:1px solid #bfc6af;padding:2%}
+svg{display:block;max-width:100%}
+.groups{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:2%;font-size:clamp(.63rem,1.1vw,.85rem);letter-spacing:.02em}
+.groups span{border-top:1px solid;padding:8px 0 4px}
+figcaption{font:italic 1rem/1.45 Georgia,serif;margin-top:10px}
+footer{border-top:1px solid;padding-top:15px;flex-wrap:wrap}
+[hidden]{display:none}
+@media(max-width:830px){
+ article{grid-template-columns:1fr;gap:18px;padding:28px 0}
+ h1 i{display:inline}p{max-width:58ch;margin:12px 0}
+ .switch{margin:18px 0 12px}#status{min-height:0}
+}
+@media(max-width:430px){
+ #drawing text{font-size:31px}.groups{font-size:.69rem}
+ header strong{font-size:1rem}small,footer,.kicker{font-size:.66rem}
+ button{padding:12px;font-size:.85rem}h1{font-size:clamp(2.75rem,13vw,3.4rem)}
+ h1 i{display:block}
+}
+</style>
+<main>
+<header><strong><svg width="34" height="34" viewBox="-18 -18 36 36" aria-hidden="true" fill="currentColor"><path d="M0 16Q-26 8 -11 -9Q0 -4 0 16M2 11Q-4 -14 15 -16Q20 2 2 11"/></svg>Herbario gráfico</strong><small>Lámina 01</small></header>
+<article>
+<section>
+<div class="kicker">Colección de estudio &nbsp;·&nbsp; 01</div>
+<h1>Archivo de <i>semillas</i></h1>
+<p>Seis dibujos, tres formas. Cada muestra conserva su número al pasar del orden de registro a la clasificación por forma.</p>
+<div id="controls" class="switch" role="group" aria-label="Orden de las muestras" hidden>
+<button type="button" aria-pressed="true">Por forma</button>
+<button type="button" aria-pressed="false">Por número</button>
+</div>
+<p id="status" role="status">Las muestras se agrupan en pares por su forma.</p>
+</section>
+<figure>
+<div class="plate" id="plate" hidden>
+<svg id="drawing" viewBox="0 0 600 472" aria-hidden="true"></svg>
+<div class="groups" aria-hidden="true"><span>Aladas</span><span>Espinosas</span><span>Plumosas</span></div>
+</div>
+<figcaption>Aladas (02 y 04), espinosas (03 y 05) y plumosas (01 y 06). Los números identifican cada dibujo en ambos órdenes.</figcaption>
+</figure>
+</article>
+<footer><span>Ilustración generativa · SVG</span><span>Estudio ficticio de formas botánicas</span></footer>
+</main>
+<script>
+(() => {
+  const drawing = document.querySelector('#drawing');
+  const plate = document.querySelector('#plate');
+  const controls = document.querySelector('#controls');
+  const buttons = [...controls.querySelectorAll('button')];
+  const labels = [...plate.querySelectorAll('span')];
+  const categories = labels.map(el => el.textContent);
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const ink = '#163e33', rust = '#993815';
+  function svg(parent,tag,attrs) {
+    const node = document.createElementNS(drawing.namespaceURI,tag);
+    for (const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
+    parent.append(node);
+    return node;
+  }
+  // Un generador por muestra mantiene su silueta al cambiar el orden.
+  function specimen(id,type) {
+    let seed = 31415 + id;
+    const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const group = svg(drawing,'g',{'data-id':id,stroke:ink,fill:'none','stroke-linecap':'round'});
+    const body = svg(group,'g',{transform:'rotate(' + (id%2 ? -22 : 18) + ')'});
+    const path = (d,w=1,color=ink,fill='none') => svg(body,'path',{d,stroke:color,'stroke-width':w,fill});
+    const oval = (cx,cy,rx,ry,fill) => svg(body,'ellipse',{cx,cy,rx,ry,fill});
+    if(type===0) {
+      const wide=id===2 ? 40 : 28;
+      path('M0 53 Q-75 -65 0 -87 Q75 -65 0 53',1.5,ink,'#d8ddae');
+      for(let j=0;j<28;j++){
+        const side = j%2 ? 1 : -1;
+        const x = side*(wide+random()*9)*j/28;
+        path('M0 52 Q'+x+' -12 '+x*.28+' -80',.75);
+      }
+      for(let j=0;j<36;j++){
+        const y=-69+j*3;
+        const x= Math.min(29,(55-y)*.43,(y+85)*1.4);
+        path('M0 '+y+' l'+((j%2?1:-1)*x)+' -9',.6);
+      }
+      oval(0,52,16,25,rust);
+      for(let x=-10;x<=10;x+=4) path('M0 73 Q'+x*2+' 52 0 31',.8,'#ffcc8b');
+    } else if(type===1) {
+      const radius=id===3?42:51;
+      for(let j=0;j<64;j++){
+        const a=j*Math.PI/32, x=Math.cos(a), y=Math.sin(a);
+        const r=radius+10+random()*18;
+        path('M0 0 L'+x*r+' '+y*r+' l'+(-y*4)+' '+x*4,1.3);
+      }
+      oval(0,0,radius,radius,ink);
+      for(let j=0;j<165;j++){
+        const a=j*2.399963, r=Math.sqrt(j/165)*(radius-3);
+        oval(r*Math.cos(a),r*Math.sin(a),2.7,2.7,j%7?'#ecc577':'#f6f3e8');
+      }
+    } else {
+      const spread=id===1?1.43:1.12;
+      for(let j=0;j<74;j++){
+        const a=(random()*2-1)*spread, len=52+random()*24;
+        const x=Math.sin(a)*len,y=-12-Math.cos(a)*len;
+        path('M0 -12 Q'+x*.34+' '+(y+14)+' '+x+' '+y,.85);
+        oval(x,y,1.25,1.25,ink);
+      }
+      path('M0 -12 Q8 22 0 62',2);
+      oval(0,58,9,21,rust);
+      for(let j=-6;j<=6;j+=3)path('M0 77 Q'+(j*1.8)+' 55 0 39',.8,'#ffe0ac');
+    }
+    svg(group,'text',{y:108,stroke:'none',fill:ink,'text-anchor':'middle','font-family':'monospace','font-size':21}).textContent='0'+id;
+    return group;
+  }
+  const types = [2,0,1,0,1,2];
+  const items = types.map((type,i)=>specimen(i+1,type));
+  const grouped = types.map((type,i)=>type+3*types.slice(0,i).filter(t=>t===type).length);
+  let order=0,visible=true;
+  const active=new Set();
+  function sync() {
+    for(const a of active) {
+      if(motion.matches) a.finish();
+      else if(document.hidden || !visible) a.pause();
+      else if(a.playState==='paused') a.play();
+    }
+  }
+  function arrange(next,animate) {
+    order=next;
+    const positions=items.map(node=>new DOMMatrix(getComputedStyle(node).transform));
+    for(const a of active) a.cancel();
+    active.clear();
+    items.forEach((node,i)=>{
+      const slot=order ? i : grouped[i];
+      const target='translate('+(100+200*(slot%3))+'px,'+(106+232*Math.floor(slot/3))+'px)';
+      node.style.transform=target;
+      if(!animate || motion.matches || !node.animate) return;
+      const a=node.animate([{transform:positions[i].toString()},{transform:target}],
+        {duration:640,easing:'cubic-bezier(.18,.7,.25,1)'});
+      active.add(a);
+      a.onfinish=()=>active.delete(a);
+    });
+    sync();
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===order)));
+    labels.forEach((el,i)=>el.textContent=order ? ['01 / 04','02 / 05','03 / 06'][i] : categories[i]);
+    document.querySelector('#status').textContent=order
+      ? 'Lee de izquierda a derecha, de la muestra 01 a la 06.'
+      : 'Cada columna reúne dos muestras de la misma forma.';
+  }
+  const events=new AbortController();
+  const options={signal:events.signal};
+  const observer=new IntersectionObserver(entries=>{
+    visible=entries[entries.length-1].isIntersecting;
+    sync();
+  });
+  observer.observe(plate);
+  document.addEventListener('visibilitychange',sync,options);
+  motion.addEventListener('change',sync,options);
+  buttons.forEach((b,i)=>b.addEventListener('click',()=>{if(order!==i)arrange(i,true)},options));
+  window.addEventListener('pagehide',event=>{
+    if(event.persisted)return;
+    observer.disconnect();
+    events.abort();
+    for(const a of active)a.cancel();
+    active.clear();
+  },options);
+  plate.hidden=false;
+  arrange(0,false);
+  controls.hidden=false;
+})();
+</script>
+</html>

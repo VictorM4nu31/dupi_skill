@@ -20,3 +20,5 @@ En escenas generadas con JavaScript, acota velocidad y desplazamiento. Para un m
 Con movimiento reducido muestra directamente la composición informativa. Si esa preferencia cambia durante la escena, detén la simulación y conserva el contenido y el foco. Prueba entrada, interrupción, salida y regreso. Evita añadir un motor de física para una transición sencilla.
 
 Comprueba interacción rápida, cancelación y cambio de tamaño. Evalúa el estado final y la operabilidad con movimiento reducido; una captura estática no verifica la secuencia completa. No prometas rendimiento basándote únicamente en usar transform u opacity.
+
+El [ejemplo de reclasificación](../assets/seed-archive.html) parte de la posición visible al interrumpir una transición. Prueba alternar el orden con teclado y activar movimiento reducido durante el cambio. El foco debe permanecer en el botón y la disposición final debe coincidir con el orden anunciado.

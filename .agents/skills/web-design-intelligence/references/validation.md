@@ -8,7 +8,7 @@ Antes de activar un control, identifica qué acción promete y cómo reconocer e
 
 En acciones reversibles como copiar, repite antes de que caduque la confirmación. Espera a que se borre y simula un rechazo. Mantén la etiqueta estable, anuncia el resultado en una región de estado y ofrece una vía manual. Cancela temporizadores previos e ignora respuestas antiguas. Si necesitas JavaScript sin framework, adapta [este ejemplo](../assets/copy-feedback.mjs) con un botón de tipo button, un elemento con `role="status"` y el texto público que se va a copiar.
 
-## Evaluador opcional WDI 0.8
+## Evaluador opcional WDI 0.9
 
 En un proyecto que ya incluya el evaluador WDI, comprueba su disponibilidad con `node scripts/design.mjs --help` desde la raíz de ese proyecto. La carpeta distribuible de la skill también funciona sola. Si falta el evaluador o el proyecto se sirve por HTTP, usa las herramientas de prueba del proyecto.
 
