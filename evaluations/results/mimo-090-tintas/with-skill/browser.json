@@ -1,0 +1,233 @@
+{
+  "browser": "159.0.8154.59",
+  "runs": [
+    {
+      "width": 320,
+      "js": true,
+      "requests": [],
+      "errors": [],
+      "content": 320,
+      "initial": [
+        {
+          "id": "01",
+          "hash": "c9f5894fcb53d1ec"
+        },
+        {
+          "id": "02",
+          "hash": "c1d4d82177e933f8"
+        },
+        {
+          "id": "03",
+          "hash": "fa997a57ecfbc615"
+        },
+        {
+          "id": "04",
+          "hash": "33a55985d7ee2977"
+        }
+      ],
+      "animating": 2,
+      "afterEscape": 0,
+      "byInk": [
+        {
+          "id": "01",
+          "hash": "c9f5894fcb53d1ec"
+        },
+        {
+          "id": "03",
+          "hash": "fa997a57ecfbc615"
+        },
+        {
+          "id": "02",
+          "hash": "c1d4d82177e933f8"
+        },
+        {
+          "id": "04",
+          "hash": "33a55985d7ee2977"
+        }
+      ],
+      "afterInterrupt": [
+        {
+          "id": "01",
+          "hash": "c9f5894fcb53d1ec"
+        },
+        {
+          "id": "02",
+          "hash": "c1d4d82177e933f8"
+        },
+        {
+          "id": "03",
+          "hash": "fa997a57ecfbc615"
+        },
+        {
+          "id": "04",
+          "hash": "33a55985d7ee2977"
+        }
+      ],
+      "preference": [
+        true,
+        []
+      ],
+      "reducedAnimations": 0,
+      "reduced": [
+        {
+          "id": "01",
+          "hash": "c9f5894fcb53d1ec"
+        },
+        {
+          "id": "03",
+          "hash": "fa997a57ecfbc615"
+        },
+        {
+          "id": "02",
+          "hash": "c1d4d82177e933f8"
+        },
+        {
+          "id": "04",
+          "hash": "33a55985d7ee2977"
+        }
+      ],
+      "settled": [
+        {
+          "id": "01",
+          "hash": "c9f5894fcb53d1ec"
+        },
+        {
+          "id": "03",
+          "hash": "fa997a57ecfbc615"
+        },
+        {
+          "id": "02",
+          "hash": "c1d4d82177e933f8"
+        },
+        {
+          "id": "04",
+          "hash": "33a55985d7ee2977"
+        }
+      ],
+      "domOrder": [
+        "01",
+        "03",
+        "02",
+        "04"
+      ]
+    },
+    {
+      "width": 1280,
+      "js": true,
+      "requests": [],
+      "errors": [],
+      "content": 1280,
+      "initial": [
+        {
+          "id": "01",
+          "hash": "c9f5894fcb53d1ec"
+        },
+        {
+          "id": "02",
+          "hash": "c1d4d82177e933f8"
+        },
+        {
+          "id": "03",
+          "hash": "fa997a57ecfbc615"
+        },
+        {
+          "id": "04",
+          "hash": "33a55985d7ee2977"
+        }
+      ],
+      "animating": 2,
+      "afterEscape": 0,
+      "byInk": [
+        {
+          "id": "01",
+          "hash": "c9f5894fcb53d1ec"
+        },
+        {
+          "id": "03",
+          "hash": "fa997a57ecfbc615"
+        },
+        {
+          "id": "02",
+          "hash": "c1d4d82177e933f8"
+        },
+        {
+          "id": "04",
+          "hash": "33a55985d7ee2977"
+        }
+      ],
+      "afterInterrupt": [
+        {
+          "id": "01",
+          "hash": "c9f5894fcb53d1ec"
+        },
+        {
+          "id": "02",
+          "hash": "c1d4d82177e933f8"
+        },
+        {
+          "id": "03",
+          "hash": "fa997a57ecfbc615"
+        },
+        {
+          "id": "04",
+          "hash": "33a55985d7ee2977"
+        }
+      ],
+      "preference": [
+        true,
+        []
+      ],
+      "reducedAnimations": 0,
+      "reduced": [
+        {
+          "id": "01",
+          "hash": "c9f5894fcb53d1ec"
+        },
+        {
+          "id": "03",
+          "hash": "fa997a57ecfbc615"
+        },
+        {
+          "id": "02",
+          "hash": "c1d4d82177e933f8"
+        },
+        {
+          "id": "04",
+          "hash": "33a55985d7ee2977"
+        }
+      ],
+      "settled": [
+        {
+          "id": "01",
+          "hash": "c9f5894fcb53d1ec"
+        },
+        {
+          "id": "03",
+          "hash": "fa997a57ecfbc615"
+        },
+        {
+          "id": "02",
+          "hash": "c1d4d82177e933f8"
+        },
+        {
+          "id": "04",
+          "hash": "33a55985d7ee2977"
+        }
+      ],
+      "domOrder": [
+        "01",
+        "03",
+        "02",
+        "04"
+      ]
+    },
+    {
+      "width": 320,
+      "js": false,
+      "requests": [],
+      "errors": [],
+      "content": 320,
+      "text": "Taller Tinta\nPORTAFOLIO FICTICIO · LÁMINA 01\n\nMUESTRARIO DE ESTUDIO · CUATRO PRUEBAS\n\nCuatro impresiones, dos lecturas\n\nTaller Tinta es un estudio ficticio de serigrafía. Cada muestra tiene su número, su tinta y su trama dibujada en SVG: al cambiar de orden, el dibujo viaja con su ficha.\n\nCÓMO SE LEE\nPOR NÚMERO\n01 azul · 02 rojo · 03 azul · 04 rojo\nPOR TINTA\nPrimero las azules 01 y 03; después las rojas 02 y 04\nLÁMINA INTERACTIVA\n\nOrden por número: 01 azul, 02 rojo, 03 azul, 04 rojo.\n\n01\nAZUL\nDiagonal\n\nAnillo y punto cortan la trama girada 45°.\n\n02\nROJO\nPuntos\n\nEl triángulo deja en blanco la retícula de puntos.\n\n03\nAZUL\nRetícula\n\nEl rombo se recorta sobre la malla regular.\n\n04\nROJO\nOnda\n\nOcho rayos abren un claro en las ondas.\n\nSin JavaScript los botones no aparecen: la lámina se lee en orden de número (01, 02, 03, 04) y cada ficha explica su muestra.\n\nTaller Tinta · portafolio ficticio (demo)\nTRAMAS SVG · UN SOLO ARCHIVO · SIN RECURSOS EXTERNOS"
+    }
+  ]
+}

@@ -150,3 +150,7 @@ En Mara, con movimiento reducido y axe-core 4.10.3, el evaluador propuso cambiar
 Pasaron las 26 pruebas con Chrome, la comprobación de integridad y Agent Skills. La [prueba de la lámina](../scripts/seed-archive.test.mjs) verificó las seis figuras tras recargar y cambiar de orden, las interrupciones por teclado, el foco, la activación de movimiento reducido durante una transición, el texto sin JavaScript y el ancho a 320, 390, 768, 831 y 1440 px.
 
 Se revisaron capturas a 320 y 1160 px. El modo validate dejó pendiente la revisión del contraste. A 320 px axe no resolvió los seis números SVG ni las tres etiquetas. El texto usa #163e33 sobre #ecebdc con puntos de #163e33 al 15,7 % de opacidad. En reposo, el contraste estimado sobre el punto más oscuro es de 7,46 a 1. Este cálculo no sustituye la verificación con lectores de pantalla ni una evaluación de comprensión por usuarios.
+
+### Taller Tinta · 14 de diciembre de 2026
+
+La [comparación con MiMo](results/mimo-090-tintas/README.md) confirmó la lectura espontánea del ejemplo 0.9.0. Ambos HTML conservaron los identificadores y dibujos al reorganizarlos. Sólo la variante con skill sincronizó el orden DOM con el visual. La generación con skill quedó sin informe final al alcanzar los 900 segundos. Pasaron las 27 pruebas con Chrome, incluida la comprobación de que Archivo de semillas reanuda las mismas animaciones al regresar a pantalla.

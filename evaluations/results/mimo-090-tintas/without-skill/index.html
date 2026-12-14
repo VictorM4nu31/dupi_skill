@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taller Tinta · Lámina de cuatro impresiones</title>
+<meta name="description" content="Portafolio ficticio Taller Tinta: cuatro impresiones con tramas SVG y orden conmutable por número o por tinta.">
+<style>
+:root{--papel:#efe9dc;--carta:#fbf8f1;--tinta:#191712;--azul:#1746c8;--rojo:#c9281f;--linea:#d9d1bf;--suave:#4c473d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.caja{max-width:940px;margin:0 auto;padding:clamp(18px,5vw,44px) clamp(14px,4vw,32px)}
+header{border-bottom:2px solid var(--tinta);padding-bottom:18px}
+.etiqueta{margin:0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--suave)}
+h1{margin:.15em 0 .3em;font-size:clamp(32px,9vw,54px);line-height:1;letter-spacing:-.03em}
+h1 b{color:var(--rojo);font-weight:inherit}
+.bajada{margin:0;max-width:62ch;color:var(--suave)}
+h2{font-size:20px;margin:34px 0 8px}
+.nota{background:var(--carta);border:1px solid var(--linea);border-left:4px solid var(--azul);padding:12px 14px;font-size:14.5px;color:var(--suave)}
+.controles{position:relative;display:flex;gap:8px;margin:22px 0 8px}
+.controles input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.controles label{flex:1;text-align:center;padding:11px 6px;border:1.5px solid var(--tinta);border-radius:999px;font-weight:650;cursor:pointer;transition:background .25s,color .25s}
+.controles input:checked+label{background:var(--tinta);color:var(--papel)}
+.controles input:focus-visible+label{outline:3px solid var(--azul);outline-offset:3px}
+#estado{margin:0 0 4px;font-size:14px;color:var(--suave)}
+.lamina{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin:14px 0 0}
+.print{margin:0;background:var(--carta);border:1px solid var(--linea);border-radius:6px;overflow:hidden}
+.p1{order:1}.p2{order:2}.p3{order:3}.p4{order:4}
+.sheet:has(#tinta:checked) .p2{order:3}
+.sheet:has(#tinta:checked) .p3{order:2}
+.p1,.p3{--t:var(--azul)}.p2,.p4{--t:var(--rojo)}
+.marco{position:relative;background:#fff;border-bottom:1px solid var(--linea)}
+.marco svg{display:block;width:100%;height:auto}
+.num{position:absolute;top:8px;left:10px;padding:4px 7px;border:1.5px solid var(--t);border-radius:4px;background:#fff;color:var(--t);font:700 14px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
+figcaption{padding:12px 14px 16px}
+figcaption h3{margin:0 0 3px;font-size:18px}
+.meta{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t)}
+.desc{margin:0;font-size:14.5px;color:var(--suave)}
+.ayuda ul{margin:6px 0 0;padding-left:1.1em;color:var(--suave)}
+.ayuda li{margin:7px 0}
+.ayuda strong{color:var(--tinta)}
+footer{margin-top:38px;border-top:1px solid var(--linea);padding-top:14px;font-size:13.5px;color:var(--suave)}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="caja">
+<header>
+  <p class="etiqueta">Portafolio ficticio</p>
+  <h1>Taller <b>Tinta</b></h1>
+  <p class="bajada">Lámina interactiva de cuatro impresiones. Cada muestra conserva su número y su dibujo al cambiar el criterio de orden: solo cambia su lugar en la retícula.</p>
+</header>
+
+<p class="nota"><strong>Sin JavaScript</strong> la lámina sigue completa: las tramas son SVG escritos en el propio documento, las cuatro muestras se explican en su ficha y el orden por número es el predeterminado.</p>
+
+<section class="sheet" aria-label="Lámina de impresiones">
+  <div class="controles" role="group" aria-label="Criterio de orden">
+    <input type="radio" name="orden" id="numero" checked>
+    <label for="numero">Por número</label>
+    <input type="radio" name="orden" id="tinta">
+    <label for="tinta">Por tinta</label>
+  </div>
+  <p id="estado" role="status">Por número: 01 · 02 · 03 · 04 — azul, rojo, azul, rojo. Por tinta: 01 · 03 · 02 · 04 — primero las azules, después las rojas.</p>
+
+  <div class="lamina">
+    <figure class="print p1">
+      <div class="marco">
+        <svg viewBox="0 0 200 200" role="img" aria-label="Disco con trama de puntos que se abre en el centro y se apaga en el borde">
+          <defs>
+            <pattern id="t1" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3.1" fill="#1746c8"/></pattern>
+            <radialGradient id="g1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#b0b0b0"/><stop offset="1" stop-color="#1a1a1a"/></radialGradient>
+            <mask id="m1"><rect width="200" height="200" fill="url(#g1)"/></mask>
+          </defs>
+          <g mask="url(#m1)"><circle cx="100" cy="100" r="76" fill="url(#t1)"/></g>
+        </svg>
+        <span class="num">01</span>
+      </div>
+      <figcaption>
+        <h3>Luna</h3>
+        <p class="meta">Tinta azul · trama radial</p>
+        <p class="desc">Los puntos crecen hacia el centro y pierden peso en el borde. El tono sale de una máscara SVG con degradado radial, no de una imagen.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="print p2">
+      <div class="marco">
+        <svg viewBox="0 0 200 200" role="img" aria-label="Montaña con trama que pierde densidad de arriba abajo">
+          <defs>
+            <pattern id="t2" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2.6" fill="#c9281f"/></pattern>
+            <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#1c1c1c"/></linearGradient>
+            <mask id="m2"><rect width="200" height="200" fill="url(#g2)"/></mask>
+          </defs>
+          <g mask="url(#m2)">
+            <circle cx="152" cy="54" r="17" fill="#c9281f"/>
+            <path d="M100 26 176 172H24Z" fill="url(#t2)"/>
+          </g>
+        </svg>
+        <span class="num">02</span>
+      </div>
+      <figcaption>
+        <h3>Cumbre</h3>
+        <p class="meta">Tinta roja · trama lineal</p>
+        <p class="desc">La máscara va de blanco a negro de arriba abajo: la cumbre queda densa y la base casi desaparece, como si la tinta se hubiera secado hacia abajo.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="print p3">
+      <div class="marco">
+        <svg viewBox="0 0 200 200" role="img" aria-label="Tres ondas trazadas con puntos que se abren hacia la derecha">
+          <defs>
+            <pattern id="t3" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2.5" fill="#1746c8"/></pattern>
+            <linearGradient id="g3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#111"/><stop offset=".5" stop-color="#dcdcdc"/><stop offset="1" stop-color="#fff"/></linearGradient>
+            <mask id="m3"><rect width="200" height="200" fill="url(#g3)"/></mask>
+            <path id="o3" d="M-4 0q26-20 52 0t52 0t52 0t52 0" fill="none" stroke="url(#t3)" stroke-width="16" stroke-linecap="round"/>
+          </defs>
+          <g mask="url(#m3)"><use href="#o3" y="55"/><use href="#o3" y="105"/><use href="#o3" y="155"/></g>
+        </svg>
+        <span class="num">03</span>
+      </div>
+      <figcaption>
+        <h3>Marea</h3>
+        <p class="meta">Tinta azul · trama de trazo</p>
+        <p class="desc">Un solo trazado ondulado se repite tres veces con el relleno punteado. La máscara abre el tono de izquierda a derecha, como una marea que entra.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="print p4">
+      <div class="marco">
+        <svg viewBox="0 0 200 200" role="img" aria-label="Rombo con retícula de cuadrados atenuada por un degradado radial">
+          <defs>
+            <pattern id="t4" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1.5" y="1.5" width="7" height="7" fill="#c9281f"/></pattern>
+            <radialGradient id="g4"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#b5b5b5"/><stop offset="1" stop-color="#1a1a1a"/></radialGradient>
+            <mask id="m4"><rect width="200" height="200" fill="url(#g4)"/></mask>
+          </defs>
+          <g mask="url(#m4)" transform="rotate(45 100 100)"><rect x="34" y="34" width="132" height="132" fill="url(#t4)"/></g>
+        </svg>
+        <span class="num">04</span>
+      </div>
+      <figcaption>
+        <h3>Retícula</h3>
+        <p class="meta">Tinta roja · trama de módulos</p>
+        <p class="desc">Cuadrados de 7 px sobre una retícula de 10, girada 45°. Un degradado radial la apaga hacia los cantos para que el rombo no se lea como una mancha.</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="ayuda">
+  <h2>Cómo leer la lámina</h2>
+  <ul>
+    <li><strong>Por número</strong>: 01 · 02 · 03 · 04 — azul, rojo, azul, rojo.</li>
+    <li><strong>Por tinta</strong>: 01 · 03 · 02 · 04 — se juntan las dos azules y después las dos rojas.</li>
+    <li><strong>Teclado</strong>: <kbd>Tab</kbd> hasta los botones y <kbd>←</kbd> <kbd>→</kbd> para alternar; mientras la lámina se reorganiza, <kbd>Esc</kbd> (o cualquier tecla) detiene la transición y las muestras se asientan en su sitio.</li>
+    <li><strong>Movimiento reducido</strong>: si el sistema pide menos movimiento, el cambio de orden ocurre sin animación.</li>
+    <li><strong>Estrecho</strong>: a 320 px las cuatro impresiones se apilan en una columna y ningún texto se recorta.</li>
+  </ul>
+</section>
+
+<footer>Taller Tinta · pieza ficticia · un solo archivo HTML, SVG y tramas generados en el propio código, sin bibliotecas ni peticiones externas.</footer>
+</div>
+
+<script>
+const sheet=document.querySelector('.sheet'),figs=[...document.querySelectorAll('.print')],
+      estado=document.getElementById('estado'),suave=matchMedia('(prefers-reduced-motion:reduce)');
+let rects=new Map(figs.map(f=>[f,f.getBoundingClientRect()])),anim=[];
+const parar=()=>{anim.forEach(a=>a.finish());anim=[]};
+const mover=()=>{
+  parar();
+  const pasos=figs.map(f=>{const a=f.getBoundingClientRect(),b=rects.get(f);return{f,a,dx:b.left-a.left,dy:b.top-a.top}});
+  pasos.forEach(p=>rects.set(p.f,p.a));
+  if(suave.matches)return;
+  anim=pasos.filter(p=>p.dx||p.dy).map(p=>p.f.animate(
+    [{transform:`translate(${p.dx}px,${p.dy}px)`},{transform:'none'}],
+    {duration:720,easing:'cubic-bezier(.2,.8,.2,1)'}));
+};
+sheet.addEventListener('change',e=>{
+  mover();
+  estado.textContent=e.target.id==='tinta'
+    ?'Orden actual: por tinta — 01 · 03 · 02 · 04 (primero las azules).'
+    :'Orden actual: por número — 01 · 02 · 03 · 04.';
+});
+addEventListener('keydown',parar);
+addEventListener('pointerdown',parar);
+addEventListener('resize',()=>{parar();requestAnimationFrame(()=>rects=new Map(figs.map(f=>[f,f.getBoundingClientRect()])))});
+estado.textContent='Orden actual: por número — 01 · 02 · 03 · 04.';
+</script>
+</body>
+</html>
