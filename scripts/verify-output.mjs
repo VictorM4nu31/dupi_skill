@@ -28,7 +28,10 @@ try {
   if (caseId === 'existing-page') {
     const start = page.url();
     for (const name of ['Talleres', 'Inicio']) {
-      const link = page.getByRole('link', {name, exact:true});
+      const candidates = page.getByRole('link', {name, exact:true});
+      const inNav = page.getByRole('navigation').getByRole('link', {name, exact:true});
+      // La página puede repetir la llamada en el cuerpo. Prueba la navegación principal.
+      const link = await inNav.count() ? inNav : candidates;
       if (await link.count() !== 1) {
         record(name, false, 'Se esperaba un enlace accesible y único');
         break;

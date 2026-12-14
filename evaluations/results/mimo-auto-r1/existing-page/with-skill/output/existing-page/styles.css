@@ -1,0 +1,15 @@
+:root { --papel: #f8f3e8; --tinta: #25382f; --acento: #843d24; }
+body { max-width: 60rem; margin: auto; padding: 1rem; background: var(--papel); color: var(--tinta); font: 1.1rem/1.6 Georgia, serif; }
+a { color: var(--acento); }
+:focus-visible { outline: 3px solid var(--acento); }
+
+nav a[aria-current="page"] { color: var(--tinta); text-decoration: none; }
+.taller { border-top: 1px solid var(--acento); margin-top: 2rem; padding-top: .5rem; }
+.taller__num { display: block; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--acento); }
+.ficha { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1.25rem; }
+.ficha dt { font-weight: bold; }
+.ficha dd { margin: 0; }
+.pasos li { margin-bottom: .75rem; }
+.materiales li { margin-bottom: .25rem; }
+.volver { margin-top: 2rem; }
+@media (max-width: 34rem) { .ficha { grid-template-columns: 1fr; } .ficha dt { margin-top: .75rem; } }

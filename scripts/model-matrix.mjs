@@ -22,8 +22,10 @@ function metrics(run, counts, version) {
   const ms = Date.parse(finishedAt) - Date.parse(startedAt);
   if (![startedAt,finishedAt].every(t => text(t) && /T.*(Z|[+-]\d\d:\d\d)$/.test(t)) ||
       !Number.isFinite(ms) || ms < 0) throw new Error('Intervalo inválido');
-  const status = counts.fallido ? 'fallido' : counts.pendiente || !counts.aprobado ? 'pendiente' : 'aprobado';
-  return {condition,status,counts,tokens,costUSD:cost,retries,ms,references:referencesRead?.length ?? null};
+  const timeout = run.timeout ?? false;
+  if (typeof timeout !== 'boolean') throw new Error('Indicador de tiempo inválido');
+  const status = counts.fallido ? 'fallido' : timeout || counts.pendiente || !counts.aprobado ? 'pendiente' : 'aprobado';
+  return {condition,status,timeout,counts,tokens,costUSD:cost,retries,ms,references:referencesRead?.length ?? null};
 }
 
 export function matrix(paths, root = fileURLToPath(new URL('..',import.meta.url))) {

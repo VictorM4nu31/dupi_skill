@@ -1,0 +1,9 @@
+{
+  "variant": "without-skill",
+  "skills": [
+    "opencode",
+    "report",
+    "browser"
+  ],
+  "source": "OpenCode GET /api/skill"
+}

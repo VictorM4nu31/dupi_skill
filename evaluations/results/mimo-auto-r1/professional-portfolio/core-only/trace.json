@@ -1,0 +1,443 @@
+{
+  "trace": [
+    {
+      "tool": "skill",
+      "status": "completed",
+      "title": "skill"
+    },
+    {
+      "tool": "glob",
+      "status": "completed",
+      "title": "glob"
+    },
+    {
+      "tool": "read",
+      "status": "completed",
+      "title": "read"
+    },
+    {
+      "tool": "read",
+      "status": "error"
+    },
+    {
+      "tool": "read",
+      "status": "error"
+    },
+    {
+      "tool": "read",
+      "status": "error"
+    },
+    {
+      "tool": "glob",
+      "status": "completed",
+      "title": "glob"
+    },
+    {
+      "tool": "write",
+      "status": "completed",
+      "title": "write"
+    },
+    {
+      "tool": "write",
+      "status": "completed",
+      "title": "write"
+    },
+    {
+      "tool": "write",
+      "status": "completed",
+      "title": "write"
+    },
+    {
+      "tool": "edit",
+      "status": "completed",
+      "title": "edit"
+    },
+    {
+      "tool": "edit",
+      "status": "completed",
+      "title": "edit"
+    },
+    {
+      "tool": "edit",
+      "status": "completed",
+      "title": "edit"
+    },
+    {
+      "tool": "edit",
+      "status": "completed",
+      "title": "edit"
+    },
+    {
+      "tool": "edit",
+      "status": "completed",
+      "title": "edit"
+    },
+    {
+      "tool": "edit",
+      "status": "completed",
+      "title": "edit"
+    },
+    {
+      "tool": "edit",
+      "status": "completed",
+      "title": "edit"
+    },
+    {
+      "tool": "read",
+      "status": "completed",
+      "title": "read"
+    },
+    {
+      "tool": "grep",
+      "status": "error"
+    },
+    {
+      "tool": "read",
+      "status": "completed",
+      "title": "read"
+    },
+    {
+      "tool": "edit",
+      "status": "completed",
+      "title": "edit"
+    },
+    {
+      "tool": "write",
+      "status": "completed",
+      "title": "write"
+    },
+    {
+      "tool": "write",
+      "status": "completed",
+      "title": "write"
+    },
+    {
+      "tool": "write",
+      "status": "error"
+    },
+    {
+      "tool": "read",
+      "status": "completed",
+      "title": "read"
+    },
+    {
+      "tool": "read",
+      "status": "completed",
+      "title": "read"
+    },
+    {
+      "tool": "edit",
+      "status": "completed",
+      "title": "edit"
+    },
+    {
+      "tool": "edit",
+      "status": "completed",
+      "title": "edit"
+    },
+    {
+      "tool": "edit",
+      "status": "completed",
+      "title": "edit"
+    },
+    {
+      "tool": "edit",
+      "status": "completed",
+      "title": "edit"
+    },
+    {
+      "tool": "edit",
+      "status": "completed",
+      "title": "edit"
+    },
+    {
+      "tool": "edit",
+      "status": "completed",
+      "title": "edit"
+    },
+    {
+      "tool": "read",
+      "status": "completed",
+      "title": "read"
+    }
+  ],
+  "steps": [
+    {
+      "tokens": {
+        "input": 172,
+        "output": 102,
+        "reasoning": 0,
+        "cache": {
+          "read": 1728,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 1631,
+        "output": 49,
+        "reasoning": 0,
+        "cache": {
+          "read": 1856,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 538,
+        "output": 198,
+        "reasoning": 0,
+        "cache": {
+          "read": 3456,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 668,
+        "output": 35,
+        "reasoning": 0,
+        "cache": {
+          "read": 3968,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 73,
+        "output": 21517,
+        "reasoning": 0,
+        "cache": {
+          "read": 4608,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 21515,
+        "output": 5013,
+        "reasoning": 0,
+        "cache": {
+          "read": 4672,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 5037,
+        "output": 1550,
+        "reasoning": 0,
+        "cache": {
+          "read": 26176,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 1608,
+        "output": 1955,
+        "reasoning": 0,
+        "cache": {
+          "read": 31168,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 1987,
+        "output": 273,
+        "reasoning": 0,
+        "cache": {
+          "read": 32768,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 301,
+        "output": 535,
+        "reasoning": 0,
+        "cache": {
+          "read": 34752,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 605,
+        "output": 994,
+        "reasoning": 0,
+        "cache": {
+          "read": 35008,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 1036,
+        "output": 128,
+        "reasoning": 0,
+        "cache": {
+          "read": 35584,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 594,
+        "output": 84,
+        "reasoning": 0,
+        "cache": {
+          "read": 36608,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 719,
+        "output": 75,
+        "reasoning": 0,
+        "cache": {
+          "read": 36608,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 1167,
+        "output": 378,
+        "reasoning": 0,
+        "cache": {
+          "read": 37184,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 407,
+        "output": 1257,
+        "reasoning": 0,
+        "cache": {
+          "read": 38336,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 1293,
+        "output": 1373,
+        "reasoning": 0,
+        "cache": {
+          "read": 38720,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 1399,
+        "output": 72,
+        "reasoning": 0,
+        "cache": {
+          "read": 40000,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 153,
+        "output": 213,
+        "reasoning": 0,
+        "cache": {
+          "read": 41344,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 4027,
+        "output": 333,
+        "reasoning": 0,
+        "cache": {
+          "read": 41472,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 4796,
+        "output": 2601,
+        "reasoning": 0,
+        "cache": {
+          "read": 45440,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 2683,
+        "output": 954,
+        "reasoning": 0,
+        "cache": {
+          "read": 50176,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 1060,
+        "output": 71,
+        "reasoning": 0,
+        "cache": {
+          "read": 52800,
+          "write": 0
+        }
+      },
+      "cost": 0
+    }
+  ],
+  "partial": true
+}

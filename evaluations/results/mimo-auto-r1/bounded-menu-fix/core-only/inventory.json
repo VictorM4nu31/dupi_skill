@@ -1,0 +1,10 @@
+{
+  "variant": "core-only",
+  "skills": [
+    "opencode",
+    "report",
+    "browser",
+    "web-design-intelligence"
+  ],
+  "source": "OpenCode GET /api/skill"
+}

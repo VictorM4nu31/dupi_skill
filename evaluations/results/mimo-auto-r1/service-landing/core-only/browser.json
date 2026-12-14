@@ -1,0 +1,55 @@
+{
+  "caseId": "service-landing",
+  "html": "evaluations/results/mimo-auto-r1/service-landing/core-only/output/index.html",
+  "browser": "159.0.8154.59",
+  "checks": [
+    {
+      "id": "anclas",
+      "status": "aprobado",
+      "method": "navegador",
+      "observed": []
+    },
+    {
+      "id": "correo-demo-presente",
+      "status": "aprobado",
+      "method": "navegador",
+      "observed": "hola@trazo.example"
+    },
+    {
+      "id": "reflow-320",
+      "status": "aprobado",
+      "method": "navegador",
+      "observed": {
+        "content": 320,
+        "viewport": 320
+      }
+    },
+    {
+      "id": "reflow-390",
+      "status": "aprobado",
+      "method": "navegador",
+      "observed": {
+        "content": 390,
+        "viewport": 390
+      }
+    },
+    {
+      "id": "reflow-768",
+      "status": "aprobado",
+      "method": "navegador",
+      "observed": {
+        "content": 768,
+        "viewport": 768
+      }
+    },
+    {
+      "id": "reflow-1440",
+      "status": "aprobado",
+      "method": "navegador",
+      "observed": {
+        "content": 1440,
+        "viewport": 1440
+      }
+    }
+  ]
+}

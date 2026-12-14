@@ -1,0 +1,26 @@
+{
+  "caseId": "existing-page",
+  "html": "evaluations/results/mimo-auto-r1/existing-page/core-only/output/existing-page/index.html",
+  "browser": "159.0.8154.59",
+  "checks": [
+    {
+      "id": "Talleres",
+      "status": "aprobado",
+      "method": "navegador",
+      "observed": {
+        "tabs": 2,
+        "href": "talleres.html",
+        "styled": true
+      }
+    },
+    {
+      "id": "Inicio",
+      "status": "aprobado",
+      "method": "navegador",
+      "observed": {
+        "tabs": 1,
+        "href": "index.html"
+      }
+    }
+  ]
+}

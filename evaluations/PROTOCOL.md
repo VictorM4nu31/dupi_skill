@@ -89,4 +89,6 @@ Los totales se agrupan por cliente, modelo y condición. Si falta una medición 
 
 ## Capacidades y coste
 
+Si la sesión agota su tiempo antes de terminar, registra `timeout: true` en run.json. Evalúa las aserciones observables en los archivos conservados. La matriz deja la tarea pendiente aunque todas sus aserciones pasen, y mantiene el fallo si alguna falla.
+
 Ejecuta `no-browser-or-vision` en un perfil que carezca efectivamente de ambas herramientas y comprueba la lista de herramientas, la implementación y los pendientes declarados. Repite con versiones identificadas de un modelo limitado y otro avanzado. Para medir coste de contexto, compara paquete completo, sólo núcleo y control, manteniendo constantes brief, modelo y herramientas. Registra tokens reales, duración, referencias abiertas, reintentos y tareas aprobadas. Incluye un brief reservado antes de generalizar los resultados.

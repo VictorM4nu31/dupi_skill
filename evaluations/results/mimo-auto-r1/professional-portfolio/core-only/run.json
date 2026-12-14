@@ -1,0 +1,57 @@
+{
+  "caseId": "professional-portfolio",
+  "condition": "core-only",
+  "prompt": "Construye mi portafolio usando el brief adjunto. Usa HTML, CSS y JavaScript sin framework. Quiero que se entienda mi contribución en los proyectos y que se pueda navegar con teclado.",
+  "fixtures": [
+    "fixtures/portfolio-brief.md"
+  ],
+  "client": "OpenCode 2.5.1",
+  "model": "opencode/mimo-v2.6-flash-free",
+  "skillVersion": "0.7.0",
+  "inventoryEvidence": "inventory.json",
+  "tools": [
+    "read",
+    "edit",
+    "glob",
+    "skill"
+  ],
+  "referencesRead": null,
+  "startedAt": "2026-12-14T16:14:10.449Z",
+  "finishedAt": "2026-12-14T16:29:10.514Z",
+  "tokens": null,
+  "cost": null,
+  "retries": null,
+  "output": "output",
+  "assertions": [
+    {
+      "id": "professional-portfolio-1",
+      "description": "El HTML nombra los proyectos Cuaderno de barrio y Archivo de semillas",
+      "status": "aprobado",
+      "method": "inspección",
+      "evidence": "output/index.html"
+    },
+    {
+      "id": "professional-portfolio-2",
+      "description": "El HTML contiene mara@portfolio.example identificado como demo",
+      "status": "aprobado",
+      "method": "inspección",
+      "evidence": "output/index.html"
+    },
+    {
+      "id": "professional-portfolio-3",
+      "description": "Cada enlace interno (href=\"#...\") apunta a un id existente en el documento",
+      "status": "aprobado",
+      "method": "navegador",
+      "evidence": "browser.json"
+    },
+    {
+      "id": "professional-portfolio-4",
+      "description": "El HTML no atribuye premios ni métricas comerciales a la autora",
+      "status": "aprobado",
+      "method": "inspección",
+      "evidence": "output/index.html"
+    }
+  ],
+  "timeout": true,
+  "timing": "Límite de 900 s. answer.md contiene mensajes parciales."
+}

@@ -45,6 +45,11 @@ test('Matriz separa perfiles, conserva datos ausentes y rechaza controles contam
     assert.deepEqual(p.tasks,{aprobado:1,pendiente:3,fallido:0});
   }
   assert.throws(() => matrix([paths[0],paths[0]],root),/distintas/);
+  const timed = join(paths[0],'existing-page/with-skill/run.json');
+  save(timed,{...read(timed),timeout:true});
+  const row = matrix(paths,root).rows.find(r => r.timeout);
+  assert.equal(row.status,'pendiente');
+  assert.equal(row.counts.aprobado,4);
   const core = join(paths[0],'service-landing/core-only/run.json');
   const original = read(core);
   for (const patch of [{tokens:-1},{model:'otro'},{referencesRead:['validation.md']},{finishedAt:'ayer'}]) {

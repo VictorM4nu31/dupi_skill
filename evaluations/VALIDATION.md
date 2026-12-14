@@ -134,3 +134,7 @@ Los nueve errores 429 indicaron provider.free-limit. Una segunda consulta mínim
 OpenCode ejecutó únicamente `opencode/mimo-v2.6-flash-free` en una carpeta temporal con la skill completa 0.7.0 y el HTML de bounded-menu-fix. Al prompt del catálogo se antepuso «Carga y usa la skill web-design-intelligence.» La CLI registró la herramienta skill como completada, cinco lecturas y una edición. MiMo eligió Ajuste, modificó sólo el script y declaró pendiente la interacción en navegador.
 
 El evaluador ejecutó después `node scripts/verify-output.mjs bounded-menu-fix` con Chrome 159 a 390 px. El [original](results/mimo-2026-12-14/before.json) falló al cerrar Proyectos. La [copia de MiMo](results/mimo-2026-12-14/index.html) aprobó [los siete controles](results/mimo-2026-12-14/after.json), incluidos cierre, aria-expanded y destino de ambos enlaces. Esta prueba individual no mide activación espontánea ni ventaja frente a un control sin skill.
+
+### MiMo con activación espontánea · 14 de diciembre de 2026
+
+La [comparación de doce sesiones](results/mimo-auto-r1/README.md) registró seis llamadas a skill en ocho sesiones donde estaba disponible. Se activó para Talleres, la landing y el portafolio en ambas variantes. El menú se resolvió sin llamar a la herramienta. Terminaron tres de cuatro tareas con la skill completa, dos con el núcleo y tres en el control. Cuatro sesiones agotaron el tiempo. Una repetición por condición y la telemetría parcial impiden establecer una ventaja de eficacia o coste.

@@ -1,0 +1,10 @@
+{
+  "partial": true,
+  "source": "Eventos de la terminal antes del límite de tiempo",
+  "trace": [
+    {
+      "tool": "skill",
+      "status": "completed"
+    }
+  ]
+}

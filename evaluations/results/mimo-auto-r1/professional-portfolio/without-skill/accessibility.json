@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "mode": "accessibility",
+  "file": "evaluations/results/mimo-auto-r1/professional-portfolio/without-skill/output/index.html",
+  "browser": "159.0.8154.59",
+  "widths": [
+    320,
+    1440
+  ],
+  "status": "pendiente",
+  "checks": [
+    {
+      "id": "axe",
+      "width": 320,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "engine": "4.10.3",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "impact": "serious",
+            "targets": [
+              [
+                ".marca-nombre"
+              ],
+              [
+                "#nav-proyectos"
+              ],
+              [
+                "#nav-metodo"
+              ],
+              [
+                "#nav-contacto"
+              ],
+              [
+                ".hero-texto > .etiqueta"
+              ],
+              [
+                "#titulo-principal"
+              ],
+              [
+                ".h1-sub"
+              ],
+              [
+                ".hero-destacado"
+              ],
+              [
+                ".hero-texto > p:nth-child(4)"
+              ],
+              [
+                "li:nth-child(2) > .boton-secundario.boton[href$=\"#contacto\"]"
+              ],
+              [
+                "#proyectos > .contenedor > .etiqueta"
+              ],
+              [
+                "#tit-proyectos"
+              ],
+              [
+                "#proyectos > .contenedor > .seccion-intro"
+              ],
+              [
+                "a[href$=\"#cuaderno-de-barrio\"] > .tarjeta-ver > span[aria-hidden=\"true\"]"
+              ],
+              [
+                "a[href$=\"#archivo-de-semillas\"] > .tarjeta-ver > span[aria-hidden=\"true\"]"
+              ],
+              [
+                ".seccion-cierre > .boton-secundario.boton[href$=\"#contacto\"]"
+              ],
+              [
+                ".boton-secundario.boton[href$=\"#contacto\"] > span[aria-hidden=\"true\"]"
+              ],
+              [
+                "li:nth-child(2) > p"
+              ],
+              [
+                "li:nth-child(3) > p"
+              ],
+              [
+                ".contenedor-estrecho > .etiqueta"
+              ],
+              [
+                "#tit-contacto"
+              ],
+              [
+                ".contenedor-estrecho > .seccion-intro"
+              ],
+              [
+                "a[href=\"mailto:mara@portfolio.example\"]"
+              ],
+              [
+                ".contacto-nota"
+              ],
+              [
+                "#copiar-correo"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "revisión-manual",
+      "width": 320,
+      "method": "axe",
+      "status": "pendiente",
+      "observed": [
+        "color-contrast"
+      ]
+    },
+    {
+      "id": "axe",
+      "width": 1440,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "engine": "4.10.3",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "impact": "serious",
+            "targets": [
+              [
+                ".marca-nombre"
+              ],
+              [
+                ".marca-rol"
+              ],
+              [
+                "#nav-proyectos"
+              ],
+              [
+                "#nav-metodo"
+              ],
+              [
+                "#nav-contacto"
+              ],
+              [
+                ".hero-texto > .etiqueta"
+              ],
+              [
+                "#titulo-principal"
+              ],
+              [
+                ".h1-sub"
+              ],
+              [
+                ".hero-destacado"
+              ],
+              [
+                ".hero-texto > p:nth-child(4)"
+              ],
+              [
+                "li:nth-child(2) > .boton-secundario.boton[href$=\"#contacto\"]"
+              ],
+              [
+                "#proyectos > .contenedor > .etiqueta"
+              ],
+              [
+                "#tit-proyectos"
+              ],
+              [
+                "#proyectos > .contenedor > .seccion-intro"
+              ],
+              [
+                "a[href$=\"#cuaderno-de-barrio\"] > .tarjeta-ver > span[aria-hidden=\"true\"]"
+              ],
+              [
+                "a[href$=\"#archivo-de-semillas\"] > .tarjeta-ver > span[aria-hidden=\"true\"]"
+              ],
+              [
+                ".seccion-cierre > .boton-secundario.boton[href$=\"#contacto\"]"
+              ],
+              [
+                ".boton-secundario.boton[href$=\"#contacto\"] > span[aria-hidden=\"true\"]"
+              ],
+              [
+                ".contenedor-estrecho > .etiqueta"
+              ],
+              [
+                "#tit-contacto"
+              ],
+              [
+                ".contenedor-estrecho > .seccion-intro"
+              ],
+              [
+                "a[href=\"mailto:mara@portfolio.example\"]"
+              ],
+              [
+                ".contacto-nota"
+              ],
+              [
+                "#copiar-correo"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "revisión-manual",
+      "width": 1440,
+      "method": "axe",
+      "status": "pendiente",
+      "observed": [
+        "color-contrast"
+      ]
+    }
+  ]
+}

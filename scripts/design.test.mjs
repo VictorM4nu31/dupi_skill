@@ -55,4 +55,11 @@ test('El perfil Página completa ida y vuelta con teclado', browserTest, t => {
   const script = fileURLToPath(new URL('./verify-output.mjs', import.meta.url));
   const result = JSON.parse(execFileSync(process.execPath, [script, 'existing-page', join(root,'index.html')]));
   assert.deepEqual(result.checks.map(c => c.status), ['aprobado', 'aprobado']);
+  const nav = '<nav><a href="talleres.html">Talleres</a></nav>';
+  writeFileSync(join(root,'index.html'), nav + '<main><a href="talleres.html">Talleres</a> English summaries are in preparation.</main>');
+  const repeated = JSON.parse(execFileSync(process.execPath, [script,'existing-page',join(root,'index.html')]));
+  assert.deepEqual(repeated.checks.map(c => c.status), ['aprobado', 'aprobado']);
+  writeFileSync(join(root,'index.html'), nav.replace('talleres.html','index.html') + '<a href="talleres.html">Talleres</a> English summaries are in preparation.');
+  assert.throws(() => execFileSync(process.execPath, [script,'existing-page',join(root,'index.html')]),
+    error => error.status === 1 && JSON.parse(error.stdout).checks[0].status === 'fallido');
 });

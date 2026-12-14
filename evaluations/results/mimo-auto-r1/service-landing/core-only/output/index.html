@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Trazo — Ordena tu servicio antes de crear tu web (demostración)</title>
+<meta name="description" content="Trazo ayuda a consultores y pequeños estudios a ordenar la información de sus servicios antes de crear una web: sesión de diagnóstico, mapa de contenido y propuesta de estructura. Proyecto de demostración.">
+<meta name="theme-color" content="#F7F4EE">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="script.js" defer></script>
+</head>
+<body id="top">
+
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+<p class="demo-strip" role="note">
+  Demostración: Trazo, el servicio y el contacto de esta página son ficticios. No se envían mensajes.
+</p>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="#top">Trazo<span class="wordmark-mark" aria-hidden="true"></span></a>
+    <nav class="nav" aria-label="Secciones de la página">
+      <a href="#para-quien">Para quién</a>
+      <a href="#oferta">Oferta</a>
+      <a href="#proceso">Proceso</a>
+      <a class="nav-cta" href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===================== Hero ===================== -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Orden previo a tu web</p>
+        <h1 id="hero-title">Pon en orden tu servicio antes de crear tu web.</h1>
+        <svg class="trazo-mark" viewBox="0 0 360 18" aria-hidden="true" fill="none">
+          <path d="M3 12C60 4 118 15 176 8 234 1 292 14 357 6" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <p class="lead">
+          Trazo ayuda a consultores y pequeños estudios a ordenar la información de sus servicios:
+          qué contar, en qué orden y con qué prioridad. No programamos webs ni prometemos resultados.
+        </p>
+        <ul class="hero-facts">
+          <li>Sesión de diagnóstico</li>
+          <li>Mapa de contenido</li>
+          <li>Propuesta de estructura</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="#contacto">Ir al contacto</a>
+          <a class="btn btn-ghost" href="#proceso">Ver el proceso</a>
+        </div>
+      </div>
+
+      <figure class="hero-art">
+        <svg viewBox="0 0 360 220" role="img" aria-labelledby="art-title" fill="none">
+          <title id="art-title">Notas dispersas que se ordenan en un documento con secciones y prioridades</title>
+
+          <g class="art-notes">
+            <g class="art-note" transform="rotate(-6 58 52)">
+              <rect x="20" y="26" width="76" height="52" rx="4"/>
+              <line x1="32" y1="44" x2="84" y2="44"/>
+              <line x1="32" y1="56" x2="68" y2="56"/>
+            </g>
+            <g class="art-note" transform="rotate(5 66 140)">
+              <rect x="28" y="114" width="76" height="52" rx="4"/>
+              <line x1="40" y1="132" x2="92" y2="132"/>
+              <line x1="40" y1="144" x2="76" y2="144"/>
+            </g>
+            <g class="art-note" transform="rotate(-4 46 196)">
+              <rect x="14" y="176" width="64" height="34" rx="4"/>
+              <line x1="24" y1="192" x2="66" y2="192"/>
+            </g>
+          </g>
+
+          <g class="art-arrow">
+            <path d="M120 108C144 98 158 120 178 110"/>
+            <path d="M172 103L180 110L172 117"/>
+          </g>
+
+          <g class="art-doc">
+            <rect x="200" y="24" width="144" height="172" rx="6"/>
+            <rect class="art-title-bar" x="216" y="42" width="52" height="10" rx="5"/>
+            <g class="art-row">
+              <rect class="art-mark art-mark--hot" x="216" y="70" width="9" height="9" rx="2"/>
+              <rect x="233" y="70" width="92" height="9" rx="4.5"/>
+            </g>
+            <g class="art-row">
+              <rect class="art-mark" x="216" y="96" width="9" height="9" rx="2"/>
+              <rect x="233" y="96" width="70" height="9" rx="4.5"/>
+            </g>
+            <g class="art-row">
+              <rect class="art-mark" x="216" y="122" width="9" height="9" rx="2"/>
+              <rect x="233" y="122" width="84" height="9" rx="4.5"/>
+            </g>
+            <g class="art-row">
+              <rect class="art-mark" x="216" y="148" width="9" height="9" rx="2"/>
+              <rect x="233" y="148" width="58" height="9" rx="4.5"/>
+            </g>
+            <g class="art-row">
+              <rect class="art-mark" x="216" y="174" width="9" height="9" rx="2"/>
+              <rect x="233" y="174" width="76" height="9" rx="4.5"/>
+            </g>
+          </g>
+        </svg>
+        <figcaption>De notas dispersas a un documento con secciones y prioridades.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== Para quién ===================== -->
+  <section class="section" id="para-quien" aria-labelledby="pq-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow"><span class="eyebrow-num">01</span> Para quién sirve</p>
+        <h2 id="pq-title">Para quien sabe hacer su trabajo, pero no qué publicar.</h2>
+        <p class="lead">
+          Consultores independientes y pequeños estudios con la información repartida entre notas,
+          documentos y conversaciones. El conocimiento está; lo que falta es el orden.
+        </p>
+      </header>
+
+      <div class="grid grid-2">
+        <div class="card reveal">
+          <h3>Encaja contigo si…</h3>
+          <ul class="marks">
+            <li>Tienes información de tus servicios repartida en varios sitios.</li>
+            <li>No sabes qué publicar primero ni qué dejar fuera.</li>
+            <li>Vas a crear o renovar una web y quieres decidir antes de contratar.</li>
+            <li>Prefieres revisar un documento antes que improvisar sobre la marcha.</li>
+          </ul>
+        </div>
+        <div class="card card-muted reveal">
+          <h3>No es para ti si…</h3>
+          <ul class="marks marks-cross">
+            <li>Necesitas que alguien programe tu web: eso no lo hacemos.</li>
+            <li>Buscas promesas de conversión o resultados garantizados.</li>
+            <li>Esperas precios, testimonios o logotipos de clientes: en esta demostración no existen y no se inventan.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Oferta ===================== -->
+  <section class="section section-alt" id="oferta" aria-labelledby="of-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow"><span class="eyebrow-num">02</span> Qué incluye</p>
+        <h2 id="of-title">Tres piezas, una sola entrega.</h2>
+        <p class="lead">La oferta es un trabajo de orden y de criterio. Se concentra en la información de tu servicio, no en la web técnica.</p>
+      </header>
+
+      <ol class="offer">
+        <li class="offer-item reveal">
+          <span class="offer-num" aria-hidden="true">1</span>
+          <div>
+            <h3>Sesión de diagnóstico</h3>
+            <p>Una conversación para revisar dónde está hoy tu información y qué necesita ordenarse.</p>
+          </div>
+        </li>
+        <li class="offer-item reveal">
+          <span class="offer-num" aria-hidden="true">2</span>
+          <div>
+            <h3>Mapa de contenido</h3>
+            <p>Un esquema de lo que ya tienes y de lo que falta, agrupado por temas y sin adornos.</p>
+          </div>
+        </li>
+        <li class="offer-item reveal">
+          <span class="offer-num" aria-hidden="true">3</span>
+          <div>
+            <h3>Propuesta de estructura</h3>
+            <p>Una propuesta de secciones para tu web, con el orden y las prioridades de publicación.</p>
+          </div>
+        </li>
+      </ol>
+
+      <aside class="not-included reveal" aria-labelledby="ni-title">
+        <h3 id="ni-title">Qué no incluye</h3>
+        <ul class="marks marks-cross">
+          <li>Desarrollo ni programación de la web.</li>
+          <li>Promesas de conversión o de clientes.</li>
+          <li>Precios, testimonios ni logotipos: no los hay en esta demostración.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================== Entregables ===================== -->
+  <section class="section" id="entregables" aria-labelledby="en-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow"><span class="eyebrow-num">03</span> Qué recibes</p>
+        <h2 id="en-title">Un documento con secciones y prioridades.</h2>
+        <p class="lead">Es lo que sale del proceso: algo concreto que puedes leer, revisar y conservar.</p>
+      </header>
+
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <svg class="card-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none">
+            <rect x="11" y="7" width="26" height="34" rx="3" stroke="currentColor" stroke-width="2"/>
+            <path d="M17 16h14M17 23h14M17 30h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <h3>Secciones propuestas</h3>
+          <p>El listado de secciones y el orden en que conviene presentar tu servicio.</p>
+        </article>
+        <article class="card reveal">
+          <svg class="card-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none">
+            <path d="M14 34V22M24 34V14M34 34V26" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M9 39h30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <h3>Prioridades</h3>
+          <p>Qué publicar primero, qué puede esperar y qué queda fuera por ahora.</p>
+        </article>
+        <article class="card reveal">
+          <svg class="card-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none">
+            <circle cx="24" cy="24" r="14" stroke="currentColor" stroke-width="2"/>
+            <path d="M18 24.5l4.5 4.5L31 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3>Todo por escrito</h3>
+          <p>Un entregable en texto, sin presentaciones ni dependencias de herramientas.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Proceso ===================== -->
+  <section class="section section-alt" id="proceso" aria-labelledby="pr-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow"><span class="eyebrow-num">04</span> Cómo funciona</p>
+        <h2 id="pr-title">Cuatro pasos, en este orden.</h2>
+        <p class="lead">Sin sorpresas: el proceso real de esta demo, tal cual.</p>
+      </header>
+
+      <ol class="steps">
+        <li class="step reveal">
+          <h3>Primera conversación</h3>
+          <p>Hablamos para evaluar si el servicio encaja contigo y con lo que necesitas. Si no encaja, lo decimos.</p>
+        </li>
+        <li class="step reveal">
+          <h3>Revisión de materiales</h3>
+          <p>Leemos lo que ya tienes: notas, documentos, textos sueltos y lo que se haya acumulado.</p>
+        </li>
+        <li class="step reveal">
+          <h3>La pregunta principal</h3>
+          <p>Identificamos qué necesitan saber tus clientes antes de contratarte.</p>
+        </li>
+        <li class="step reveal">
+          <h3>Entrega del documento</h3>
+          <p>Secciones y prioridades, por escrito, para que puedas decidir con calma.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== Contacto ===================== -->
+  <section class="section section-contact" id="contacto" aria-labelledby="co-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow"><span class="eyebrow-num">05</span> Contacto</p>
+        <h2 id="co-title">Empecemos por una conversación.</h2>
+        <p class="lead">
+          La primera conversación sirve para evaluar si el servicio encaja. Escríbenos y valoramos
+          juntos si tiene sentido continuar.
+        </p>
+      </header>
+
+      <div class="contact-card reveal">
+        <p class="contact-label">Dirección de correo</p>
+        <p class="contact-email" id="demo-email">hola@trazo.example</p>
+        <p class="badge">Dirección de demostración</p>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="button" id="copy-email" data-label="Copiar dirección">
+            Copiar dirección
+          </button>
+          <a class="btn btn-ghost" href="mailto:hola@trazo.example">Abrir en el correo</a>
+        </div>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+
+        <p class="contact-note">
+          Esta página es una demostración: no hay formulario y no se envía ningún mensaje.
+          El dominio <span class="mono">.example</span> es de prueba y el correo no recibe nada.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="wordmark wordmark--footer">Trazo</p>
+      <p class="footer-tag">Ordenar la información de tu servicio antes de crear una web.</p>
+    </div>
+    <div class="footer-meta">
+      <p>Proyecto de demostración. Servicio, correo y contenido ficticios.</p>
+      <p>© <span id="year">2026</span> Trazo (demo)</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

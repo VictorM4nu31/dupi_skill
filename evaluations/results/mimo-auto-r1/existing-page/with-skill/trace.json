@@ -1,0 +1,240 @@
+{
+  "trace": [
+    {
+      "tool": "skill",
+      "status": "completed",
+      "title": "skill"
+    },
+    {
+      "tool": "glob",
+      "status": "completed",
+      "title": "glob"
+    },
+    {
+      "tool": "read",
+      "status": "completed",
+      "title": "read"
+    },
+    {
+      "tool": "read",
+      "status": "completed",
+      "title": "read"
+    },
+    {
+      "tool": "read",
+      "status": "completed",
+      "title": "read"
+    },
+    {
+      "tool": "write",
+      "status": "completed",
+      "title": "write"
+    },
+    {
+      "tool": "write",
+      "status": "completed",
+      "title": "write"
+    },
+    {
+      "tool": "edit",
+      "status": "completed",
+      "title": "edit"
+    },
+    {
+      "tool": "edit",
+      "status": "completed",
+      "title": "edit"
+    },
+    {
+      "tool": "read",
+      "status": "completed",
+      "title": "read"
+    },
+    {
+      "tool": "read",
+      "status": "completed",
+      "title": "read"
+    },
+    {
+      "tool": "read",
+      "status": "completed",
+      "title": "read"
+    },
+    {
+      "tool": "glob",
+      "status": "completed",
+      "title": "glob"
+    },
+    {
+      "tool": "glob",
+      "status": "completed",
+      "title": "glob"
+    },
+    {
+      "tool": "read",
+      "status": "completed",
+      "title": "read"
+    },
+    {
+      "tool": "glob",
+      "status": "completed",
+      "title": "glob"
+    },
+    {
+      "tool": "read",
+      "status": "completed",
+      "title": "read"
+    },
+    {
+      "tool": "read",
+      "status": "completed",
+      "title": "read"
+    }
+  ],
+  "steps": [
+    {
+      "tokens": {
+        "input": 1400,
+        "output": 50,
+        "reasoning": 0,
+        "cache": {
+          "read": 512,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 1923,
+        "output": 57,
+        "reasoning": 0,
+        "cache": {
+          "read": 1856,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 287,
+        "output": 87,
+        "reasoning": 0,
+        "cache": {
+          "read": 3776,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 262,
+        "output": 2024,
+        "reasoning": 0,
+        "cache": {
+          "read": 4032,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 2571,
+        "output": 437,
+        "reasoning": 0,
+        "cache": {
+          "read": 3776,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 479,
+        "output": 103,
+        "reasoning": 0,
+        "cache": {
+          "read": 6336,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 786,
+        "output": 424,
+        "reasoning": 0,
+        "cache": {
+          "read": 6784,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 3108,
+        "output": 99,
+        "reasoning": 0,
+        "cache": {
+          "read": 6784,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 145,
+        "output": 67,
+        "reasoning": 0,
+        "cache": {
+          "read": 9856,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 372,
+        "output": 217,
+        "reasoning": 0,
+        "cache": {
+          "read": 9984,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 905,
+        "output": 1065,
+        "reasoning": 0,
+        "cache": {
+          "read": 10304,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 2245,
+        "output": 669,
+        "reasoning": 0,
+        "cache": {
+          "read": 11200,
+          "write": 0
+        }
+      },
+      "cost": 0
+    }
+  ]
+}

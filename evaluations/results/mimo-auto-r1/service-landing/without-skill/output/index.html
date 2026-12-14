@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trazo — Ordena la información de tus servicios (demo)</title>
+<meta name="description" content="Trazo ayuda a consultores y pequeños estudios a ordenar su contenido antes de crear una web: sesión de diagnóstico, mapa de contenido y propuesta de estructura. Página de demostración.">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6a4f'/%3E%3Cpath d='M8 11h16M16 11v13' stroke='%23f7f4ee' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera" id="inicio">
+  <div class="contenedor barra">
+    <a class="marca" href="#inicio">
+      <span class="marca__nombre">Trazo</span>
+      <span class="etiqueta">demo</span>
+    </a>
+
+    <button class="nav__boton" type="button" aria-expanded="false" aria-controls="nav-principal">
+      <span class="nav__boton-texto">Menú</span>
+      <span class="nav__boton-icono" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+    </button>
+
+    <nav class="nav" id="nav-principal" aria-label="Navegación principal">
+      <ul class="nav__lista">
+        <li><a href="#oferta">Oferta</a></li>
+        <li><a href="#para-quien">Para quién</a></li>
+        <li><a href="#entregables">Entregables</a></li>
+        <li><a href="#proceso">Proceso</a></li>
+        <li><a class="nav__cta" href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- ============ Portada ============ -->
+  <section class="portada" aria-labelledby="titulo-portada">
+    <div class="contenedor portada__rejilla">
+      <div class="portada__texto">
+        <p class="cintillo">Servicio de demostración · sin desarrollo web</p>
+        <h1 id="titulo-portada">Ordena qué contar de tus servicios antes de montar tu web.</h1>
+        <p class="portada__entrada">
+          Trazo ayuda a profesionales independientes a poner en orden la información de su
+          servicio: revisamos lo que ya tienes, definimos la pregunta que hacen tus clientes
+          y te devolvemos un documento con secciones y prioridades.
+        </p>
+        <div class="acciones">
+          <a class="boton boton--principal" href="#contacto">Ir al contacto</a>
+          <a class="boton boton--secundario" href="#proceso">Ver el proceso</a>
+        </div>
+        <p class="portada__nota">Sin precios, sin promesas de conversión y sin testimonios: esta es una demo.</p>
+      </div>
+
+      <div class="portada__grafico">
+        <svg viewBox="0 0 320 240" aria-hidden="true" focusable="false">
+          <title>Contenido disperso convertido en una estructura ordenada</title>
+          <!-- contenido disperso -->
+          <g class="svg-suave">
+            <rect x="12" y="18" width="70" height="34" rx="6"/>
+            <rect x="26" y="70" width="58" height="30" rx="6"/>
+            <rect x="8" y="118" width="76" height="30" rx="6"/>
+            <rect x="30" y="166" width="54" height="34" rx="6"/>
+          </g>
+          <!-- flecha -->
+          <path class="svg-linea" d="M104 100 C 132 100, 132 120, 158 120"/>
+          <path class="svg-linea" d="M150 112 L160 120 L150 128"/>
+          <!-- estructura ordenada -->
+          <g class="svg-relleno">
+            <rect x="184" y="40" width="124" height="34" rx="6"/>
+            <rect x="184" y="86" width="124" height="34" rx="6"/>
+            <rect x="184" y="132" width="124" height="34" rx="6"/>
+            <rect x="184" y="178" width="80" height="34" rx="6"/>
+          </g>
+          <g class="svg-texto">
+            <rect x="196" y="53" width="60" height="8" rx="4"/>
+            <rect x="196" y="99" width="76" height="8" rx="4"/>
+            <rect x="196" y="145" width="52" height="8" rx="4"/>
+            <rect x="196" y="191" width="44" height="8" rx="4"/>
+          </g>
+        </svg>
+        <p class="pie-grafico">De material disperso a una estructura con prioridades.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Aviso demo ============ -->
+  <aside class="aviso" aria-label="Aviso de demostración">
+    <div class="contenedor">
+      <div class="aviso__caja">
+        <span class="etiqueta etiqueta--aviso">Demo</span>
+        <p>
+          Todo el negocio y el contacto de esta página son ficticios y se muestran solo como
+          demostración. No se envían mensajes ni se realizan envíos externos.
+        </p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ Oferta ============ -->
+  <section class="seccion" id="oferta" aria-labelledby="titulo-oferta">
+    <div class="contenedor">
+      <p class="cintillo">La oferta</p>
+      <h2 id="titulo-oferta">Tres piezas, sin código</h2>
+      <p class="seccion__entrada">
+        Trazo no crea tu web. Ordena la información para que quien la vaya a crear sepa qué
+        publicar y en qué orden.
+      </p>
+
+      <ul class="rejilla rejilla--3">
+        <li class="ficha">
+          <span class="ficha__numero" aria-hidden="true">01</span>
+          <h3>Sesión de diagnóstico</h3>
+          <p>Una conversación para revisar qué tienes ya: notas, propuestas, presentaciones y textos sueltos, y qué se repite o falta.</p>
+        </li>
+        <li class="ficha">
+          <span class="ficha__numero" aria-hidden="true">02</span>
+          <h3>Mapa de contenido</h3>
+          <p>Un esquema de qué información va en cada parte de la futura web, siguiendo el orden en que la necesita quien te lee.</p>
+        </li>
+        <li class="ficha">
+          <span class="ficha__numero" aria-hidden="true">03</span>
+          <h3>Propuesta de estructura</h3>
+          <p>Un documento con secciones y prioridades, y la pregunta principal a la que responde cada una.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ Para quién ============ -->
+  <section class="seccion seccion--alterna" id="para-quien" aria-labelledby="titulo-para-quien">
+    <div class="contenedor rejilla-rep">
+      <div>
+        <p class="cintillo">Para quién sirve</p>
+        <h2 id="titulo-para-quien">Si tienes el contenido por todas partes y no sabes qué publicar</h2>
+        <p class="seccion__entrada">
+          El servicio está pensado para quien ya sabe explicar su trabajo, pero esa explicación
+          vive en cinco documentos distintos.
+        </p>
+      </div>
+
+      <div class="listas">
+        <div class="lista">
+          <h3>Encaja si eres</h3>
+          <ul class="marcas">
+            <li>Consultor o consultora independiente.</li>
+            <li>Un estudio pequeño de dos a cinco personas.</li>
+            <li>Un profesional con material disperso en notas, PDFs y presentaciones.</li>
+            <li>Alguien que no sabe qué secciones necesita su web.</li>
+          </ul>
+        </div>
+        <div class="lista lista--no">
+          <h3>No encaja si buscas</h3>
+          <ul class="marcas marcas--no">
+            <li>Desarrollo o programación de la web.</li>
+            <li>Diseño llave en mano o publicación.</li>
+            <li>Garantías de conversiones o resultados.</li>
+            <li>Un precio cerrado publicado (esta demo no los tiene).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Entregables ============ -->
+  <section class="seccion" id="entregables" aria-labelledby="titulo-entregables">
+    <div class="contenedor">
+      <p class="cintillo">Entregables</p>
+      <h2 id="titulo-entregables">Lo que recibes y lo que no</h2>
+
+      <div class="rejilla rejilla--2">
+        <div class="panel panel--si">
+          <h3>Se entrega</h3>
+          <ul class="marcas">
+            <li>Documento con secciones y prioridades.</li>
+            <li>Mapa de contenido por bloque de la web.</li>
+            <li>Resumen de la sesión de diagnóstico.</li>
+            <li>La pregunta principal que responde cada sección.</li>
+          </ul>
+        </div>
+
+        <div class="panel panel--no">
+          <h3>No se entrega</h3>
+          <ul class="marcas marcas--no">
+            <li>Código, plantillas ni web publicada.</li>
+            <li>Precios, tarifas ni presupuestos.</li>
+            <li>Testimonios, logotipos de clientes ni estadísticas.</li>
+            <li>Promesas de conversión o de resultados.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Proceso ============ -->
+  <section class="seccion seccion--alterna" id="proceso" aria-labelledby="titulo-proceso">
+    <div class="contenedor">
+      <p class="cintillo">Proceso</p>
+      <h2 id="titulo-proceso">Cuatro pasos, en orden</h2>
+      <p class="seccion__entrada">
+        El primer paso sirve para evaluar si el servicio encaja. Si no encaja, se dice pronto.
+      </p>
+
+      <ol class="pasos">
+        <li class="paso">
+          <span class="paso__numero">1</span>
+          <div>
+            <h3>Primera conversación</h3>
+            <p>Hablamos de tu situación para ver si el servicio encaja. No hay compromiso al finalizarla.</p>
+          </div>
+        </li>
+        <li class="paso">
+          <span class="paso__numero">2</span>
+          <div>
+            <h3>Revisar los materiales existentes</h3>
+            <p>Leemos lo que ya tienes: textos, notas, propuestas y presentaciones.</p>
+          </div>
+        </li>
+        <li class="paso">
+          <span class="paso__numero">3</span>
+          <div>
+            <h3>Identificar la pregunta principal</h3>
+            <p>Definimos qué quieren saber tus clientes antes de contratarte.</p>
+          </div>
+        </li>
+        <li class="paso">
+          <span class="paso__numero">4</span>
+          <div>
+            <h3>Entregar el documento</h3>
+            <p>Recibes un documento con secciones y prioridades, listo para quien vaya a montar la web.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ Contacto ============ -->
+  <section class="seccion contacto" id="contacto" aria-labelledby="titulo-contacto">
+    <div class="contenedor">
+      <div class="contacto__caja">
+        <p class="cintillo">Contacto</p>
+        <h2 id="titulo-contacto">Escríbenos y valoramos si encaja</h2>
+        <p class="seccion__entrada">
+          La primera conversación sirve para evaluar el servicio. Cuéntanos dónde tienes hoy el
+          contenido de tus servicios y qué te gustaría publicar.
+        </p>
+
+        <a class="correo" href="mailto:hola@trazo.example">
+          <span class="correo__texto">hola@trazo.example</span>
+        </a>
+
+        <p class="aviso-correo">
+          <strong>Dirección de demostración.</strong>
+          Es una dirección ficticia y no recibe mensajes: al pulsar se abre tu aplicación de correo
+          con el destinatario ya escrito.
+        </p>
+
+        <div class="panel panel--datos">
+          <h3>Qué incluir en el correo</h3>
+          <ul class="marcas">
+            <li>En qué punto estás: textos sueltos, propuestas, nada todavía.</li>
+            <li>Quién es tu cliente y qué te pregunta antes de contratar.</li>
+            <li>Qué material ya tienes y dónde está guardado.</li>
+          </ul>
+          <p class="panel__nota">Esta página no tiene formulario: no se envía ningún mensaje desde aquí.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__caja">
+    <p><strong>Trazo</strong> es una página de demostración. Negocio, contacto y datos son ficticios.</p>
+    <p class="pie__enlace"><a href="#inicio">Volver arriba</a></p>
+  </div>
+</footer>
+
+<a class="cta-fija" href="#contacto">
+  <span>Ir al contacto</span>
+  <span aria-hidden="true">→</span>
+</a>
+
+<script src="script.js" defer></script>
+</body>
+</html>
