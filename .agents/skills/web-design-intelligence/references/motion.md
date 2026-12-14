@@ -15,4 +15,8 @@ Mantén el contenido visible si el inicializador de animación falla. Evita depe
 
 Respeta [prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion). Si la animación usa JavaScript, adapta también ese comportamiento, no sólo sus estilos. Las callbacks necesarias para completar un estado deben funcionar aunque se elimine la transición.
 
+En escenas generadas con JavaScript, acota velocidad y desplazamiento. Para un movimiento que sigue un objetivo, amortigua la llegada y define cuándo detenerlo. Libera partículas caducadas. Suspende el dibujo fuera de pantalla y al ocultarse la pestaña. Al regresar, reinicia la referencia temporal y verifica que sólo haya un ciclo activo. Al desmontar, cancela el ciclo y retira observadores.
+
+Con movimiento reducido muestra directamente la composición informativa. Si esa preferencia cambia durante la escena, detén la simulación y conserva el contenido y el foco. Prueba entrada, interrupción, salida y regreso. Evita añadir un motor de física para una transición sencilla.
+
 Comprueba interacción rápida, cancelación y cambio de tamaño. Evalúa el estado final y la operabilidad con movimiento reducido; una captura estática no verifica la secuencia completa. No prometas rendimiento basándote únicamente en usar transform u opacity.

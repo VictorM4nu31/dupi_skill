@@ -42,14 +42,16 @@ export function sharedColors({failed, passed}) {
   for (const color of candidates) {
     const uses = p => p.foreground === color || p.background === color;
     const affected = failed.pairs.filter(uses);
-    if (affected.length < 2) continue;
+    const affectedNodes = affected.reduce((n,p) => n + (p.count ?? 1),0);
+    // Un solo par repetido también puede revelar un token de texto compartido.
+    if (affectedNodes < 2 || (affected.length === 1 && affected[0].foreground !== color)) continue;
     const pairs = [...affected, ...passed.pairs.filter(uses)];
     if (pairs.some(p => p.foreground === p.background)) continue;
     const constraints = pairs.map(p => ({
       other: p.foreground === color ? p.background : p.foreground, expected:p.expected
     }));
     const change = findColor(color,constraints);
-    if (change) suggestions.push({original:color, affectedPairs:affected.length, checkedPairs:pairs.length, change});
+    if (change) suggestions.push({original:color, affectedNodes, affectedPairs:affected.length, checkedPairs:pairs.length, change});
   }
   return suggestions;
 }

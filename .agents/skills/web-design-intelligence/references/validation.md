@@ -2,7 +2,13 @@
 
 Adapta los checks a las rutas y comportamientos modificados. Usa las herramientas existentes del proyecto o del cliente. No inventes comandos `design audit` ni instales una suite completa para una corrección pequeña.
 
-## Evaluador opcional WDI 0.7
+## Acciones con respuesta temporal
+
+Antes de activar un control, identifica qué acción promete y cómo reconocer el resultado. Prueba éxito, repetición rápida, fallo y recuperación con teclado. Comprueba que foco, etiqueta, anuncio y estado real coincidan. Para envíos irreversibles usa una simulación y comprueba que una segunda activación no duplique la operación.
+
+En acciones reversibles como copiar, repite antes de que caduque la confirmación. Espera a que se borre y simula un rechazo. Mantén la etiqueta estable, anuncia el resultado en una región de estado y ofrece una vía manual. Cancela temporizadores previos e ignora respuestas antiguas. Si necesitas JavaScript sin framework, adapta [este ejemplo](../assets/copy-feedback.mjs) con un botón de tipo button, un elemento con `role="status"` y el texto público que se va a copiar.
+
+## Evaluador opcional WDI 0.8
 
 En un proyecto que ya incluya el evaluador WDI, comprueba su disponibilidad con `node scripts/design.mjs --help` desde la raíz de ese proyecto. La carpeta distribuible de la skill también funciona sola. Si falta el evaluador o el proyecto se sirve por HTTP, usa las herramientas de prueba del proyecto.
 
@@ -15,6 +21,8 @@ Lee el JSON por ancho, corrige defectos reproducibles y repite los controles afe
 ### Revisar composición, tipografía y contraste
 
 Si el encargo incluye jerarquía o color y el evaluador está disponible, usa `node scripts/design.mjs visual ruta/index.html --widths 320,1440` con los anchos del proyecto. Contrasta las medidas de escala, alineación, separaciones y posibles recortes con el contenido y las capturas. Trátalas como observaciones. El estado del comando refleja la regla de contraste y la ejecución. Revisa los pares incompletos y el estado normal de las animaciones, pues la medición solicita movimiento reducido.
+
+Si el contraste cambia durante la entrada, conserva la medición inicial y repite al finalizar la transición y con movimiento reducido. Documenta cada estado por separado. Una transición nunca debe impedir usar el control.
 
 Antes de aplicar una propuesta de `sharedColors`, confirma que las combinaciones comparten el mismo token CSS. Prueba el color en una copia, repite la medición en todos los anchos y revisa su identidad, foco y estados. Evita sustituir valores globalmente por coincidencia de color.
 

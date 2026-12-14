@@ -3,7 +3,7 @@ name: web-design-intelligence
 description: Planea, diseña e implementa sitios de marca, landing pages y portafolios. Úsala para propuestas de dirección artística, páginas integradas y ajustes visuales o de interacción como un menú móvil. Excluye backend aislado, ERP especializado y 3D.
 license: MIT
 metadata:
-  version: "0.7.0"
+  version: "0.8.0"
   language: "es"
 ---
 
@@ -43,7 +43,7 @@ Las rutas siguientes son relativas a esta carpeta, no al proyecto del usuario.
 | Añadir o corregir animación | [Movimiento](references/motion.md) |
 | Comprobar una implementación o informar de pruebas | [Validación](references/validation.md) |
 
-No cargues todas las referencias de antemano. No necesitas investigar sitios externos para cada ajuste. Si consultas referencias, registra qué observaste realmente y cómo adaptas el principio.
+No cargues todas las referencias de antemano. Si falta una, continúa con el núcleo sin repetir búsquedas de archivos ausentes. No necesitas investigar sitios externos para cada ajuste. Si consultas referencias, registra qué observaste realmente y cómo adaptas el principio.
 
 ## 4. Decide e implementa
 

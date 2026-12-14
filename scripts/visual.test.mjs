@@ -17,6 +17,21 @@ test('El color común conserva los pares ya aprobados o descarta la propuesta', 
   assert.deepEqual(sharedColors({failed,passed:{distinct:1,pairs:[conflict]}}),[]);
 });
 
+test('Un par repetido propone el texto común y protege sus otros fondos', () => {
+  const pair = {foreground:'#7a746a',background:'#f2efe8',expected:'4.5:1',count:18};
+  const failed = {distinct:1,pairs:[pair]};
+  const passed = {distinct:0,pairs:[]};
+  const suggestions = sharedColors({failed,passed});
+  assert.equal(suggestions.length,1);
+  const [s] = suggestions;
+  assert.equal(s.original,pair.foreground);
+  assert.equal(s.affectedNodes,18);
+  assert.equal(s.affectedPairs,1);
+  assert.ok(s.change.minimumRatio >= 4.5);
+  assert.deepEqual(sharedColors({failed,passed:{distinct:1,pairs:[{...pair,background:'#000000'}]}}),[]);
+  assert.deepEqual(sharedColors({failed:{distinct:1,pairs:[{...pair,count:1}]},passed}),[]);
+});
+
 test('Contraste propone texto en ambos sentidos y descarta fondos desconocidos', () => {
   const pair = {foreground:'#777777',background:'#ffffff',expected:'4.5:1'};
   assert.equal(suggestForeground(pair).foreground,'#767676');

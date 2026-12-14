@@ -24,6 +24,15 @@ Si la marca está definida, extrae su lógica antes de introducir cambios. Si no
 
 Ejemplo propio: un taller que documenta restauraciones puede usar comparaciones antes/después y notas de materiales. Esas pruebas justifican una composición; una paleta beige por sí sola no explica el servicio.
 
+## Gráficos derivados del contenido
+
+Cuando falta una imagen que explique el trabajo, elige una relación observable y una regla para representarla. Define qué cambia y qué permanece reconocible. Prueba primero una versión estática con HTML, CSS o SVG.
+
+- Para un servicio que organiza información, sigue los mismos fragmentos desde el material disperso hasta el esquema final. El visitante debe reconocer qué recibe.
+- Para un portafolio editorial, representa narración, citas y notas en bandas rotuladas. En móvil conserva la relación entre capas aunque cambie su disposición.
+
+Identifica las representaciones del proceso. Evita que números de piezas, áreas o colores sugieran métricas inventadas. Si hay azar, fija una semilla para reproducir las pruebas. Mantén una explicación textual accesible. Descarta el gráfico si no ayuda a explicar la decisión o desplaza la acción principal.
+
 ## Crítica concreta
 
 Observa la página a tamaño normal y móvil. Identifica primero qué se ve, qué se entiende y qué invita a actuar. Pregunta si las secciones tienen propósito, si el ritmo corresponde al contenido y si la identidad sobrevive al retirar un efecto decorativo.
@@ -34,7 +43,7 @@ Cuando uses una referencia externa, registra URL, fecha, principio observado y a
 
 ## Diferenciación entre propuestas
 
-Compara diseños sólo cuando el encargo requiera distinguir propuestas o mantener una identidad. Si está instalado el evaluador WDI 0.7 y tienes dos HTML locales de confianza, ejecuta `node scripts/design.mjs compare a.html b.html --scope cross-project --widths 390,1440`. Para rutas de una misma marca usa `--scope same-site`. Si las relaciones son distintas, separa las comparaciones.
+Compara diseños sólo cuando el encargo requiera distinguir propuestas o mantener una identidad. Si está instalado el evaluador WDI 0.8 y tienes dos HTML locales de confianza, ejecuta `node scripts/design.mjs compare a.html b.html --scope cross-project --widths 390,1440`. Para rutas de una misma marca usa `--scope same-site`. Si las relaciones son distintas, separa las comparaciones.
 
 Lee la secuencia de bloques, la posición del título, la escala y los colores. Una coincidencia sostenida invita a revisar la razón de la estructura. Examina los renders y vincula cada cambio con una diferencia del contenido. Si faltan datos, compara manualmente las acciones y la evidencia que necesita el visitante.
 

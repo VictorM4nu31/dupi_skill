@@ -138,3 +138,9 @@ El evaluador ejecutó después `node scripts/verify-output.mjs bounded-menu-fix`
 ### MiMo con activación espontánea · 14 de diciembre de 2026
 
 La [comparación de doce sesiones](results/mimo-auto-r1/README.md) registró seis llamadas a skill en ocho sesiones donde estaba disponible. Se activó para Talleres, la landing y el portafolio en ambas variantes. El menú se resolvió sin llamar a la herramienta. Terminaron tres de cuatro tareas con la skill completa, dos con el núcleo y tres en el control. Cuatro sesiones agotaron el tiempo. Una repetición por condición y la telemetría parcial impiden establecer una ventaja de eficacia o coste.
+
+## Primera aplicación de los cuatro libros · 0.8.0 · 14 de diciembre de 2026
+
+Pasaron las 25 pruebas con Chrome y ambos validadores del paquete. Las [regresiones](../scripts/book-regressions.test.mjs) cargan los artefactos de la 0.7.0 sin red. Los cambios se aplican en memoria. En Trazo se reprodujo la etiqueta incorrecta después de dos activaciones con Enter. Con el ejemplo nuevo se comprobaron el restablecimiento, el foco, un rechazo seguido de un éxito antiguo, un nuevo intento y la retirada del manejador. Se simuló el portapapeles.
+
+En Mara, con movimiento reducido y axe-core 4.10.3, el evaluador propuso cambiar el texto de `#7a746a` a `#716c63` sobre `#f2efe8`. A 320 y 1440 px los fallos bajaron de 18 a cero por ancho. Los 61 resultados incompletos en cada ancho requieren revisión. La medición es independiente de la [exploración manual previa](../docs/revision-cuatro-libros.md). Falta medir el efecto de las nuevas instrucciones en generaciones independientes y en revisión visual ciega.

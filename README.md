@@ -1,8 +1,8 @@
 # Web Design Intelligence
 
-Versión 0.7.0 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
+Versión 0.8.0 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
 
-La fuente distribuible está en [`.agents/skills/web-design-intelligence/`](.agents/skills/web-design-intelligence/SKILL.md). Incluye un núcleo, cinco referencias condicionales y una plantilla de registro. No requiere dependencias de runtime, Python ni MCP propio.
+La fuente distribuible está en [`.agents/skills/web-design-intelligence/`](.agents/skills/web-design-intelligence/SKILL.md). Incluye un núcleo, cinco referencias condicionales, una plantilla de registro y un ejemplo opcional de copia al portapapeles. No requiere dependencias de runtime, Python ni MCP propio.
 
 ## Uso
 
@@ -33,17 +33,17 @@ node --test scripts/*.test.mjs
 
 El comprobador valida el subconjunto de metadatos utilizado por este paquete, rutas relativas autocontenidas y la integridad del catálogo de evaluación. No es un parser YAML general, un validador completo de Agent Skills ni una prueba de calidad visual.
 
-La versión 0.7.0 pasó la validación de referencia con `agentskills validate .agents/skills/web-design-intelligence`. El [historial](evaluations/VALIDATION.md) identifica versiones y métodos.
+La versión 0.8.0 pasó la validación de referencia con `agentskills validate .agents/skills/web-design-intelligence`. El [historial](evaluations/VALIDATION.md) identifica versiones y métodos.
 
 ## Evaluador opcional para HTML local
 
-Desde la raíz, con Node 22 o posterior, instala las dependencias del evaluador. Para usarlo fuera del repositorio, genera una copia con `node scripts/build-cli.mjs`. El destino predeterminado es `dist/wdi-evaluator-0.7.0`. Puedes pasar otra carpeta nueva como argumento. La copia incluye el catálogo y los ejemplos necesarios para report, las versiones fijadas, un inventario SHA-256 y la [guía de instalación](scripts/README.md).
+Desde la raíz, con Node 22 o posterior, instala las dependencias del evaluador. Para usarlo fuera del repositorio, genera una copia con `node scripts/build-cli.mjs`. El destino predeterminado es `dist/wdi-evaluator-0.8.0`. Puedes pasar otra carpeta nueva como argumento. La copia incluye el catálogo y los ejemplos necesarios para report, las versiones fijadas, un inventario SHA-256 y la [guía de instalación](scripts/README.md).
 
 Para empaquetar ambas distribuciones por separado en Windows, ejecuta estos comandos después de generar la copia predeterminada en una carpeta dist limpia.
 
 ```powershell
-tar.exe -a -cf dist/wdi-evaluator-0.7.0.zip -C dist wdi-evaluator-0.7.0
-tar.exe -a -cf dist/web-design-intelligence-0.7.0.zip -C .agents/skills web-design-intelligence
+tar.exe -a -cf dist/wdi-evaluator-0.8.0.zip -C dist wdi-evaluator-0.8.0
+tar.exe -a -cf dist/web-design-intelligence-0.8.0.zip -C .agents/skills web-design-intelligence
 ```
 
 Para desarrollar y ejecutar las pruebas en el repositorio usa los siguientes comandos.
@@ -90,7 +90,7 @@ El modo visual espera las fuentes disponibles y solicita movimiento reducido. Em
 - **Composición** es informativo. Agrupa bordes izquierdos y distancias verticales entre hijos directos consecutivos de main o body que coinciden horizontalmente. Mide en píxeles CSS los tamaños de texto por etiqueta, la relación entre las medianas de h1 y p, las familias, pesos y colores computados de elementos de texto. Una escala plana o un posible recorte puede ser deliberado. Valora cada señal en el diseño renderizado.
 - **Contraste** usa la regla color-contrast de axe e identifica pares de texto y fondo, razón, umbral, frecuencia y un selector de ejemplo. Los fallos dan salida 1. Sin fallos, un resultado incompleto o sin nodos aprobados da salida 2. El código 0 indica que pasó el contraste medido. El comando analiza el estado cargado, sin desplegar menús ni recorrer estados interactivos.
 
-Para colores hexadecimales opacos el evaluador prueba mezclas sRGB con blanco o negro en pasos de 1 %. Selecciona el primer paso que supera o iguala el umbral usando luminancia linealizada. `suggestion` considera el texto de un par. `sharedColors` busca una propuesta para un valor presente en varios pares fallidos, conservando también los umbrales de los pares aprobados que lo usan en ese ancho. Omite propuestas conjuntas cuando hay más de 200 grupos aprobados o fallidos. El informe muestra hasta 12 ejemplos por grupo. Los casos incompletos quedan fuera del cálculo.
+Para colores hexadecimales opacos el evaluador prueba mezclas sRGB con blanco o negro en pasos de 1 %. Selecciona el primer paso que supera o iguala el umbral usando luminancia linealizada. `suggestion` considera el texto de un par. `sharedColors` busca una propuesta para un valor presente en varios pares fallidos o para un texto que falla repetidamente sobre el mismo fondo. Conserva los umbrales de los pares aprobados que usan ese valor en el ancho examinado. `affectedNodes` cuenta elementos y `affectedPairs` cuenta combinaciones. Confirma en el CSS que compartan la misma variable antes de modificarla. Omite propuestas conjuntas cuando hay más de 200 grupos aprobados o fallidos. El informe muestra hasta 12 ejemplos por grupo. Los casos incompletos quedan fuera del cálculo.
 
 Las propuestas son independientes. Confirma qué variable CSS controla cada uso, prueba un cambio a la vez y vuelve a medir. El comando visual sólo lee la página.
 
@@ -132,6 +132,8 @@ El modo `report` resume las dos condiciones de un caso preparado. La revisión d
 Para comparar modelos en el repositorio de desarrollo, usa `node scripts/prepare-pilot.mjs perfil-r1 --core`. El [protocolo de la matriz](evaluations/PROTOCOL.md#matriz-de-modelos) explica cómo registrar las tres condiciones y resumir los resultados. La preparación no consume llamadas a modelos.
 
 ## Desarrollo
+
+La [revisión de los cuatro libros](docs/revision-cuatro-libros.md) explica las decisiones de interacción, jerarquía, ilustración y movimiento. Las [pruebas de regresión](scripts/book-regressions.test.mjs) usan Chrome y los archivos históricos de MiMo sin modificarlos. El [ejemplo de copia](.agents/skills/web-design-intelligence/assets/copy-feedback.mjs) es opcional. Llama a `bindCopyFeedback(button, status, texto)` una vez al montar el control y ejecuta la función devuelta al desmontarlo.
 
 La [investigación](INVESTIGACION_WEB_DESIGN_INTELLIGENCE.md) registra las fuentes y el razonamiento de alcance. La implementación incluye únicamente los módulos que sirven al MVP. La próxima iteración debe partir de fallos observados en los casos, no de ampliar instrucciones por anticipación.
 
