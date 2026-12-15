@@ -15,6 +15,7 @@ Puedes omitir la descarga de Chromium si defines `WDI_BROWSER` con la ruta absol
 - `visual` mide composición y contraste. `compare` requiere dos o más páginas y el alcance `--scope same-site` o `--scope cross-project`. Las señales visuales requieren revisión humana.
 - `repair` necesita `--output copia.html` en la carpeta del original. Sólo conserva una copia si pasa la validación automatizada.
 - `report` recibe una carpeta de caso pareado del catálogo incluido, con inventarios, manifiestos y evidencia. Los resultados del autor se excluyen de la distribución.
+- `node scripts/model-matrix.mjs ruta/iteracion` compara las tres condiciones del catálogo en iteraciones completas ya registradas. Usa carpetas con `with-skill`, `core-only` y `without-skill` por caso. Cada fila de `pairs` resta la referencia (`baseline`) de la condición. Los pares pendientes carecen de diferencias numéricas. La matriz no ejecuta modelos ni mide preferencia visual.
 - `--compact` requiere un archivo JSON nuevo. Usa el campo `ref` con `node scripts/design.mjs detail evidencia.json /checks/0` para recuperar una observación.
 
 Las auditorías devuelven 0 si aprueban, 1 ante fallos y 2 ante pendientes o errores. Comprueba también los pendientes cuando haya fallos. En compare, 0 indica un resultado informativo. En report, 0 indica que el resumen se generó correctamente.

@@ -66,9 +66,14 @@ test('La revisión local invierte el orden, mantiene las páginas operables y ex
     assert.ok(html.includes('title="Propuesta A" sandbox="allow-scripts" srcdoc="'+first.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')+'"'));
     await checkPage(browser,current,reviewId);
   }
+  const poem=join(root,'poem');
+  const reviewers=prepareReview(poem,'0.9.3');
+  const origin=JSON.parse(readFileSync(join(poem,'origen.json')));
+  assert.deepEqual(origin.paths,['mimo-093-pausa/with-skill','mimo-093-pausa/without-skill']);
+  for(const id of reviewers) await checkPage(browser,poem,id,true);
 });
 
-async function checkPage(browser,dest,id) {
+async function checkPage(browser,dest,id,poem=false) {
   const page=await browser.newPage({offline:true,reducedMotion:'reduce'});
   page.setDefaultTimeout(4000);
   const errors=[];
@@ -83,9 +88,16 @@ async function checkPage(browser,dest,id) {
   for(const i of [0,1]){
     await page.locator('[data-view]').nth(i).click();
     const frame=page.frameLocator('iframe').nth(i);
-    assert.equal(await frame.locator('figure').count(),4);
-    await frame.locator('button,label').filter({hasText:'Por tinta'}).click();
-    await frame.locator('#estado').filter({hasText:/tinta/i}).waitFor();
+    if(poem){
+      assert.equal(await page.locator('h1').innerText(),'Pausa');
+      assert.match(await page.locator('fieldset:visible').innerText(),/tres versos/);
+      await frame.locator('a[href$="#nota"]').first().press('Enter');
+      await frame.locator('#nota:target').waitFor();
+    }else{
+      assert.equal(await frame.locator('figure').count(),4);
+      await frame.locator('button,label').filter({hasText:'Por tinta'}).click();
+      await frame.locator('#estado').filter({hasText:/tinta/i}).waitFor();
+    }
     for (const width of [1280,320]) {
       const control=page.locator('[data-width="'+width+'"]');
       await control.press('Enter');

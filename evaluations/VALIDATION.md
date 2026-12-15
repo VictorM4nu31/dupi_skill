@@ -176,3 +176,13 @@ Pasaron 30 de 30 pruebas con Chrome, los dos validadores de la skill y la revisi
 El [ejemplo Pausa](../.agents/skills/web-design-intelligence/assets/pausa.html) conserva las dos versiones del poema de la referencia anterior. En Chrome se probaron 28 combinaciones de siete anchos (320, 390, 746, 747, 1280, 1493 y 1494 px), dos tamaños raíz (16 y 32 px) y dos familias (Georgia y Arial en el título y los versos). La [prueba](../scripts/pausa.test.mjs) verifica los inicios de verso, la sangría de las continuaciones, el cambio de columnas, el ancho y los indicios de recorte. A 320 px se revisaron las capturas con [raíz de 16 px](results/pausa-094/pausa-root-16.png) y [raíz de 32 px](results/pausa-094/pausa-root-32.png). Es una sustitución CSS controlada, distinta del zoom de página y de una comprobación con tecnologías de asistencia.
 
 El modo visual aprobó el contraste de Pausa a 320 y 1280 px. Pasaron las 31 pruebas de la suite, los validadores quick_validate y agentskills validate y la comprobación del paquete. Se verificaron los dos ZIP y el inventario SHA-256 del evaluador. El ensayo es local y no incluye nuevas generaciones de MiMo.
+
+### 0.9.5 · Evaluación comparativa
+
+Pasaron 32 de 32 pruebas en Chrome con tres procesos de prueba simultáneos después de ampliar el tiempo de navegación inicial de Taller Tinta. Pasaron también quick_validate, agentskills validate y la comprobación del paquete. Se verificaron los ZIP y las 21 entradas SHA-256 del evaluador. La matriz distribuida reprodujo doce comparaciones de 0.7.0. El formulario de Pausa usa los HTML originales de 0.9.3 y adapta los destinos internos al marco de revisión.
+
+El [nuevo ensayo de Ronda](results/mimo-095-ronda/README.md) queda pendiente. El proveedor devolvió HTTP 429 por cuota gratuita en las tres condiciones. Sin entregas no se asignan puntuaciones ni se atribuyen mejoras visuales a 0.9.5.
+
+### 15 de diciembre de 2026 · Preparación de Ronda
+
+Dos reintentos manuales recibieron HTTP 429. El segundo se hizo después del plazo inicial. No se programaron más ejecuciones. Pasaron 34 de 34 pruebas con Chrome y tres procesos de prueba simultáneos. Se comprobó la [cartelera de referencia](results/mimo-095-ronda/reference/index.html) a cuatro anchos, se detectaron defectos introducidos deliberadamente y se simuló la reanudación tras un error de cuota. La generación de las tres propuestas reales sigue pendiente.

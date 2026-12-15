@@ -28,6 +28,36 @@ function metrics(run, counts, version) {
   return {condition,status,timeout,counts,tokens,costUSD:cost,retries,ms,references:referencesRead?.length ?? null};
 }
 
+// Compara sólo ejecuciones del mismo caso, iteración y perfil ya validados.
+export function pairedResults(rows) {
+  const cases=new Map();
+  for (const row of rows) {
+    const key=JSON.stringify([row.iteration,row.caseId,row.client,row.model]);
+    if (!cases.has(key)) cases.set(key,new Map());
+    const group=cases.get(key);
+    if (!conditions.includes(row.condition) || group.has(row.condition)) throw new Error('Condición desconocida o repetida');
+    group.set(row.condition,row);
+  }
+  const result=[];
+  for (const group of cases.values()) {
+    if (group.size!==conditions.length) throw new Error('Faltan condiciones del caso');
+    const {iteration,caseId,client,model}=group.get('with-skill');
+    for (const [i,condition] of conditions.entries()) {
+      for (const baseline of conditions.slice(i+1)) {
+        const a=group.get(condition), b=group.get(baseline);
+        const pending=[a,b].some(r=>r.timeout || r.status==='pendiente');
+        const outcome=pending?'pendiente':a.status===b.status?'empate':
+          a.status==='aprobado'?'mejora':'retroceso';
+        const delta=field=>pending || a[field]==null || b[field]==null ? null : a[field]-b[field];
+        result.push({iteration,caseId,client,model,condition,baseline,
+          status:a.status,baselineStatus:b.status,outcome,
+          deltaMs:delta('ms'),deltaTokens:delta('tokens'),deltaCostUSD:delta('costUSD')});
+      }
+    }
+  }
+  return result;
+}
+
 export function matrix(paths, root = fileURLToPath(new URL('..',import.meta.url))) {
   const iterations = paths.map(path => realpathSync(path));
   if (!iterations.length || new Set(iterations).size !== iterations.length) throw new Error('Indica iteraciones distintas');
@@ -67,7 +97,7 @@ export function matrix(paths, root = fileURLToPath(new URL('..',import.meta.url)
     return {client,model,condition,n:samples.length,tasks,tokens:total('tokens'),costUSD:total('costUSD'),
       ms:total('ms'),retries:total('retries'),references:total('references')};
   });
-  return {version,tools,profiles,rows};
+  return {version,tools,profiles,rows,pairs:pairedResults(rows)};
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

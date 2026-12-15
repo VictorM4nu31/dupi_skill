@@ -5,7 +5,29 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { preparePilot } from './prepare-pilot.mjs';
-import { matrix } from './model-matrix.mjs';
+import { matrix,pairedResults } from './model-matrix.mjs';
+
+test('Los pares respetan el caso, el perfil y la incertidumbre de cada medición',()=>{
+  const rows=['with-skill','core-only','without-skill'].map((condition,i)=>({
+    iteration:1,caseId:'x',client:'cli',model:'m',condition,
+    status:i===1?'fallido':'aprobado',ms:10+i,tokens:i===2?null:i,costUSD:0
+  }));
+  const pairs=pairedResults([...rows].reverse());
+  assert.deepEqual(pairs.map(p=>p.outcome),['mejora','empate','retroceso']);
+  assert.equal(pairs[0].deltaTokens,-1);
+  assert.equal(pairs[1].deltaTokens,null);
+  assert.equal(pairs[1].deltaMs,-2);
+  assert.equal(pairs[1].deltaCostUSD,0);
+  assert.throws(()=>pairedResults([...rows,rows[0]]),/repetida/);
+  for(const patch of [{iteration:2},{caseId:'y'},{model:'z'},{client:'otro'}]){
+    assert.throws(()=>pairedResults([{...rows[0],...patch},...rows.slice(1)]),/Faltan/);
+  }
+  for(const patch of [{timeout:true},{status:'pendiente'}]){
+    const pair=pairedResults([{...rows[0],...patch},...rows.slice(1)])[0];
+    assert.equal(pair.outcome,'pendiente');
+    assert.equal(pair.deltaMs,null);
+  }
+});
 
 test('Matriz separa perfiles, conserva datos ausentes y rechaza controles contaminados', t => {
   const root = mkdtempSync(join(tmpdir(),'wdi matrix '));

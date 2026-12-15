@@ -7,7 +7,7 @@ import { loadCatalog } from './validate-catalog.mjs';
 
 const source = fileURLToPath(new URL('..', import.meta.url));
 const modules = ['design', 'context', 'patterns', 'repair', 'visual', 'summarize-pair',
-  'derive-status', 'validate-catalog'];
+  'derive-status', 'validate-catalog', 'model-matrix'];
 
 export function buildCli(destination, root = source) {
   const base = realpathSync(root);

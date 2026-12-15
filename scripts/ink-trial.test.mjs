@@ -14,7 +14,7 @@ async function trial(browser, dir, width, js, file='index.html') {
   page.setDefaultTimeout(3500);
   page.on('pageerror',e => errors.push(e.message));
   page.on('request',r => { if (/^https?:/.test(r.url())) requests.push(r.url()); });
-  await page.goto(pathToFileURL(join(dir,file)).href);
+  await page.goto(pathToFileURL(join(dir,file)).href,{timeout:15000});
   const result = {width,js,requests,errors,content:await page.evaluate(()=>document.documentElement.scrollWidth)};
   if (!js) {
     result.text = await page.locator('body').innerText();

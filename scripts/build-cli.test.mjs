@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
 import { join, relative } from 'node:path';
 import { buildCli } from './build-cli.mjs';
 import { preparePilot } from './prepare-pilot.mjs';
@@ -24,6 +25,13 @@ test('El evaluador aislado incluye el catálogo y resuelve report sin instalar P
   }
   assert.throws(() => buildCli(root),/ya existe/);
   assert.match(run('--help'),/compact/);
+  const matrix=execFileSync(process.execPath,['scripts/model-matrix.mjs',
+    fileURLToPath(new URL('../evaluations/results/mimo-auto-r1/',import.meta.url))],
+    {cwd:root,encoding:'utf8'});
+  const historical=JSON.parse(matrix);
+  assert.equal(historical.version,'0.7.0');
+  assert.equal(historical.pairs.length,12);
+  assert.equal(historical.pairs.filter(p=>p.outcome==='pendiente').length,6);
   const [folder] = preparePilot(root, 'piloto').map(path => relative(root,path));
   for (const condition of ['with-skill','without-skill']) {
     const dir = join(folder,condition);

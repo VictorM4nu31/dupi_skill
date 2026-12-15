@@ -1,0 +1,41 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync,existsSync,rmSync} from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {fileURLToPath} from 'node:url';
+import {runRonda} from './run-ronda.mjs';
+
+test('Ronda se detiene ante cuota, respeta la espera y conserva entregas previas sin contactar al proveedor',t=>{
+  const folder=mkdtempSync(join(tmpdir(),'ronda-test-'));
+  t.after(()=>rmSync(folder,{recursive:true,force:true}));
+  const source=fileURLToPath(new URL('../.agents/skills/web-design-intelligence/',import.meta.url));
+  const file=join(folder,'attempts.json');
+  const read=()=>JSON.parse(readFileSync(file,'utf8'));
+  const save=data=>writeFileSync(file,JSON.stringify(data));
+  const version=readFileSync(join(source,'SKILL.md'),'utf8').match(/^  version: "([^"]+)"/m)[1];
+  save({model:'opencode/mimo-v2.6-flash-free',version,prompt:'ensayo',attempts:[]});
+  const calls=[];
+  const simulate=({cwd,prompt,condition})=>{
+    t.after(()=>rmSync(cwd,{recursive:true,force:true}));
+    assert.equal(prompt,'ensayo');
+    const dir=join(cwd,'.agents/skills/web-design-intelligence');
+    assert.equal(existsSync(join(dir,'SKILL.md')),condition!=='without-skill');
+    assert.equal(existsSync(join(dir,'references')),condition==='with-skill');
+    calls.push(condition);
+    if(calls.length===2) return [{type:'error',timestamp:Date.now(),
+      error:{type:'provider.free-limit',status:429,retryAfterMs:60000}}];
+    return [{type:'text',timestamp:100,part:{text:'<html lang="es">Prueba</html>'}},
+      {type:'step_finish',timestamp:101,part:{reason:'stop'}}];
+  };
+  assert.equal(runRonda(folder,source,simulate).http,429);
+  assert.deepEqual(calls,['without-skill','with-skill']);
+  assert.throws(()=>runRonda(folder,source,simulate),/Espera/);
+  const data=read();
+  data.attempts.at(-1).timestamp-=61000;
+  save(data);
+  assert.equal(runRonda(folder,source,simulate).status,'completed');
+  runRonda(folder,source,simulate);
+  assert.deepEqual(calls,['without-skill','with-skill','with-skill','core-only']);
+  assert.equal(read().attempts.filter(a=>a.status==='completed').length,3);
+});

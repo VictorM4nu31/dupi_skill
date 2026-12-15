@@ -77,6 +77,14 @@ node scripts/summarize-review.mjs revision-tinta/clave.json ficha1.json ficha2.j
 
 El resumen exige dos identificadores distintos de la misma clave, la rúbrica original y evidencia para cada respuesta. Conserva los textos en `rows` y traduce las preferencias según el orden de cada ficha. En `summary`, `n` indica cuántas puntuaciones numéricas hay por condición y dimensión. `mean` es su media y `difference` es la diferencia absoluta entre revisores cuando puntuaron ambos. Una media con una sola puntuación requiere especial cautela. El comando valida la estructura. La independencia de los revisores y la pertinencia de las evidencias se comprueban aparte.
 
+### Revisión local de Pausa
+
+Usa `node scripts/prepare-review.mjs revision-pausa 0.9.3` desde el repositorio. La versión del argumento identifica el ensayo original. Cada formulario carga los dos HTML de MiMo con las mismas seis dimensiones y preguntas específicas de poesía. La referencia creada aparte queda excluida. Los enlaces internos de las copias apuntan al fragmento dentro de cada marco. Los originales permanecen intactos. Aplica las mismas reglas de revisión independiente, conservación de la clave y resumen descritas arriba.
+
+### Comparaciones por tarea
+
+Cada entrada de `pairs` mantiene fijos la iteración, el cliente, el modelo y el caso. Se contrasta el paquete completo con núcleo y control, y el núcleo con el control. Una mejora indica que la condición aprobó y la referencia falló. Un retroceso indica el caso inverso. Empate significa que ambas aprobaron o ambas fallaron. Consulta los dos estados. Un tiempo agotado o una tarea sin resolver deja el par pendiente. Los deltas restan la referencia de la condición. Los valores desconocidos quedan en null. No cuentes los tres pares de una tarea como tres ensayos independientes.
+
 ## Matriz de modelos
 
 Crea una iteración nueva por cliente, versión de modelo y repetición. Cada iteración de cuatro casos genera doce ejecuciones. Usa las mismas herramientas, límites y materiales en todos los perfiles. Alterna el orden de las condiciones entre repeticiones. Los comandos de preparación y análisis se ejecutan desde el repositorio de desarrollo.

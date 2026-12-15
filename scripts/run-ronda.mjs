@@ -1,0 +1,92 @@
+// Ejecución manual. No instala dependencias, no programa reintentos.
+import {spawnSync} from 'node:child_process';
+import {cpSync,existsSync,mkdirSync,mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {basename,join,resolve} from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+
+const root=fileURLToPath(new URL('..',import.meta.url));
+const model='opencode/mimo-v2.6-flash-free';
+const conditions=['without-skill','with-skill','core-only'];
+const skill='web-design-intelligence';
+const permissions={'*':'deny',skill:{'*':'deny',[skill]:'allow'},
+  read:{'*':'deny',['.agents/skills/'+skill+'/*']:'allow',['**/.agents/skills/'+skill+'/**']:'allow'}};
+
+function generate({cwd,prompt}){
+  const exe=process.env.WDI_OPENCODE || (process.platform==='win32'
+    ? join(process.env.APPDATA,'npm/node_modules/@opencode/cli/bin/opencode.exe'):'opencode');
+  const result=spawnSync(exe,['run','--standalone','--archived','--format','json','-m',model,prompt],{
+    cwd,windowsHide:true,encoding:'utf8',timeout:900000,maxBuffer:16*1024*1024,
+    env:{...process.env,OPENCODE_CONFIG_CONTENT:JSON.stringify({permission:permissions})}
+  });
+  if(result.error) throw result.error;
+  const events=result.stdout.trim().split(/\r?\n/).filter(Boolean).map(line=>JSON.parse(line));
+  if(result.status!==0 && !events.some(e=>e.type==='error')) throw Error('OpenCode terminó sin respuesta válida');
+  return events;
+}
+
+export function runRonda(folder,source,execute=generate){
+  const file=join(folder,'attempts.json');
+  const record=JSON.parse(readFileSync(file,'utf8'));
+  const version=readFileSync(join(source,'SKILL.md'),'utf8').match(/^  version: "([^"]+)"/m)?.[1];
+  if(record.model!==model || record.version!==version) throw Error('Modelo o versión incompatibles');
+  const last=record.attempts.at(-1);
+  if(last?.retryAfterMs && Date.now()<last.timestamp+last.retryAfterMs){
+    throw Error('Espera indicada por el proveedor hasta '+new Date(last.timestamp+last.retryAfterMs).toISOString());
+  }
+  const attempt='r'+(1+Math.max(1,...record.attempts.map(a=>Number(a.attempt?.slice(1)??1))));
+  for(const condition of conditions){
+    const output=join(folder,condition,'index.html');
+    if(record.attempts.some(a=>a.condition===condition&&a.status==='completed')){
+      if(!existsSync(output)) throw Error('Falta el HTML registrado en '+condition);
+      continue;
+    }
+    if(existsSync(output)) throw Error('Existe un HTML sin registrar en '+condition);
+    const cwd=mkdtempSync(join(tmpdir(),'wdi-ronda-'));
+    const target=join(cwd,'.agents/skills',skill);
+    if(condition==='with-skill') cpSync(source,target,{recursive:true});
+    if(condition==='core-only') cpSync(join(source,'SKILL.md'),join(target,'SKILL.md'));
+    const events=execute({cwd,prompt:record.prompt,condition});
+    const failure=events.find(e=>e.type==='error');
+    const end=failure??events.at(-1);
+    if(!end) throw Error('No se recibieron eventos');
+    const entry={condition,attempt,timestamp:end.timestamp};
+    if(failure){
+      const {type,status,retryAfterMs}=failure.error;
+      Object.assign(entry,{status:'blocked',http:status,error:type,retryAfterMs});
+    }else{
+      if(end.part?.reason!=='stop') throw Error('Respuesta incompleta en '+condition);
+      const text=events.filter(e=>e.type==='text').map(e=>e.part.text).join('\n').trim();
+      const html=text.replace(/^```html\s*/i,'').replace(/\s*```$/,'');
+      if(!/<html\b/i.test(html)||/<script|<iframe|<object|<embed|https?:|javascript:|\son\w+=|url\(|@import|http-equiv/i.test(html)){
+        writeFileSync(join(cwd,'respuesta.txt'),text,{flag:'wx'});
+        throw Error('Revisa la respuesta sin ejecutar en '+cwd);
+      }
+      const tools=events.filter(e=>e.type==='tool_use').map(({part:p})=>({
+        tool:p.tool,status:p.state.status,target:basename(p.state.input.id??p.state.input.path??'')
+      }));
+      mkdirSync(join(folder,condition),{recursive:true});
+      writeFileSync(output,html,{flag:'wx'});
+      Object.assign(entry,{status:'completed',elapsedMs:end.timestamp-events[0].timestamp,
+        characters:[...html].length,fenced:text!==html,tools});
+    }
+    record.attempts.push(entry);
+    writeFileSync(file,JSON.stringify(record,null,2)+'\n');
+    if(failure) return entry;
+  }
+  return {status:'completed'};
+}
+
+if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
+  const folder=join(root,'evaluations/results/mimo-095-ronda');
+  const run=process.argv[2]==='--run';
+  if(!run&&process.argv[2]!=='--inspect') throw Error('Usa --run para MiMo o --inspect para inspección local');
+  const result=run?runRonda(folder,join(root,'.agents/skills',skill)):null;
+  if(result?.status==='blocked'){console.error(result);process.exitCode=2}
+  for(const name of conditions){
+    const dir=join(folder,name);
+    if(!existsSync(join(dir,'index.html'))){console.log(name,'sin HTML');continue}
+    const child=spawnSync(process.execPath,[join(root,'scripts/inspect-ronda.mjs'),dir],{stdio:'inherit'});
+    if(child.status!==0) process.exitCode=1;
+  }
+}

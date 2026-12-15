@@ -13,19 +13,32 @@ const rubric = [
 ];
 
 export const dimensions = rubric.map(([name])=>name);
+const editorial=[
+  '¿Qué rasgo del diseño comunica que se trata de una microeditorial de poesía?',
+  '¿El primer vistazo permite encontrar el poema y distinguir Aire de Eco?',
+  '¿La disposición ayuda a identificar las palabras que cierran cada verso?',
+  '¿Se conservan los tres versos de cada versión a 320 y 1280 px?',
+  'Intenta comparar las dos versiones y llegar a la nota con teclado. ¿Qué ocurrió?',
+  '¿La nota explica el efecto de la pausa sin atribuir una autoría inventada?'
+];
 
-function render(id, pages) {
+function render(id, pages, poem) {
+  const title=poem?'Pausa':'Taller Tinta';
+  const task=poem?'Localiza Aire y Eco, compara sus cortes de verso y abre la nota.':
+    'Ordena las impresiones por tinta y vuelve al orden numérico.';
   const fields = rubric.map(([title,question],i)=>`
     <label>${title}<select name="s${i}" required>
       <option value="">Puntuar</option><option>Pendiente</option>
       ${[0,1,2,3,4].map(n=>'<option>'+n+'</option>').join('')}
     </select></label>
-    <label class="question">${question}
+    <label class="question">${poem?editorial[i]:question}
       <textarea name="e${i}" rows="2" required placeholder="Evidencia o motivo del pendiente"></textarea>
     </label>`).join('');
   // Los documentos sólo se insertan en srcdoc. No interpolar HTML de las propuestas en el script.
   const frames = pages.map((html,i)=>{
-    const src = html.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+    // Un fragmento relativo en srcdoc toma por base el formulario exterior.
+    const local = poem ? html.replaceAll('href="#','href="about:srcdoc#') : html;
+    const src = local.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
     return `<section id="v${i}" ${i?'hidden':''}>
       <iframe title="Propuesta ${'AB'[i]}" sandbox="allow-scripts" srcdoc="${src}" width="320" height="844"></iframe>
     </section>`;
@@ -33,7 +46,7 @@ function render(id, pages) {
   return `<!doctype html><html lang="es"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src 'self' about:; base-uri 'none'; form-action 'none'">
-<title>Revisión · Taller Tinta</title>
+<title>Revisión · ${title}</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#e6e9e5;color:#152e2c;font:15px/1.5 system-ui}
 header,nav,main{padding:16px 3vw}header{background:#123631;color:white}
@@ -49,7 +62,7 @@ textarea{display:block;width:100%;margin-top:5px}button[type=submit]{width:100%;
 :focus-visible{outline:3px solid #bb5723;outline-offset:2px}
 @media(max-width:840px){main{grid-template-columns:minmax(0,1fr)}iframe{height:75vh}}
 </style>
-<header><h1>Taller Tinta</h1><p>Compara las dos propuestas a ambos anchos. Ordena las impresiones por tinta y vuelve al orden numérico.</p></header>
+<header><h1>${title}</h1><p>Compara las dos propuestas a ambos anchos. ${task}</p></header>
 <nav aria-label="Vista de evaluación">
 <button data-view="0" aria-pressed="true">Propuesta A</button><button data-view="1" aria-pressed="false">Propuesta B</button>
 <button data-width="320" aria-pressed="true">320 px</button><button data-width="1280" aria-pressed="false">1280 px</button>
@@ -93,13 +106,14 @@ document.querySelector('form').onsubmit=e=>{
 </script></html>`;
 }
 
-// La comparación mantiene el mismo control y usa las salidas originales de MiMo.
+// Cada ensayo usa sólo los dos originales de su encargo.
 export function prepareReview(destination,version='0.9.0') {
-  if (!['0.9.0','0.9.1'].includes(version)) throw new Error('Versión de Taller Tinta desconocida');
+  if (!['0.9.0','0.9.1','0.9.3'].includes(version)) throw new Error('Versión de ensayo desconocida');
+  const poem=version==='0.9.3';
   const source = fileURLToPath(new URL('../evaluations/results/',import.meta.url));
   const variants = ['with-skill','without-skill'];
   const treatment=version==='0.9.1'?'mimo-091b-tintas/retry':'mimo-090-tintas/with-skill';
-  const paths=[treatment,'mimo-090-tintas/without-skill'];
+  const paths=poem?variants.map(v=>'mimo-093-pausa/'+v):[treatment,'mimo-090-tintas/without-skill'];
   const pages = paths.map(v=>readFileSync(join(source,v,'index.html'),'utf8'));
   const first = randomInt(2);
   mkdirSync(destination);
@@ -107,7 +121,7 @@ export function prepareReview(destination,version='0.9.0') {
   for (const index of [first,1-first]) {
     const id = randomUUID();
     key[id] = {A:variants[index],B:variants[1-index]};
-    writeFileSync(join(destination,id+'.html'),render(id,[pages[index],pages[1-index]]),{flag:'wx'});
+    writeFileSync(join(destination,id+'.html'),render(id,[pages[index],pages[1-index]],poem),{flag:'wx'});
   }
   writeFileSync(join(destination,'clave.json'),JSON.stringify(key,null,2)+'\n',{flag:'wx'});
   writeFileSync(join(destination,'origen.json'),JSON.stringify({version,paths},null,2)+'\n',{flag:'wx'});
@@ -115,7 +129,7 @@ export function prepareReview(destination,version='0.9.0') {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  if(![3,4].includes(process.argv.length)) throw new Error('Indica una carpeta nueva y opcionalmente 0.9.0 o 0.9.1');
+  if(![3,4].includes(process.argv.length)) throw new Error('Indica una carpeta nueva y opcionalmente 0.9.0, 0.9.1 o 0.9.3');
   const ids=prepareReview(process.argv[2],process.argv[3]);
   console.log(ids.map(id=>join(realpathSync(process.argv[2]),id+'.html')).join('\n'));
 }
