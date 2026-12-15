@@ -54,6 +54,18 @@ test('La revisión local invierte el orden, mantiene las páginas operables y ex
   const browser=await chromium.launch({executablePath:process.env.WDI_BROWSER||undefined});
   t.after(()=>browser.close());
   for(const reviewId of [id,other]) await checkPage(browser,dest,reviewId);
+  const current=join(root,'current');
+  assert.throws(()=>prepareReview(current,'otra'),/desconocida/);
+  const ids=prepareReview(current,'0.9.1');
+  const key=JSON.parse(readFileSync(join(current,'clave.json')));
+  const {paths}=JSON.parse(readFileSync(join(current,'origen.json')));
+  assert.deepEqual(paths,['mimo-091b-tintas/retry','mimo-090-tintas/without-skill']);
+  for(const reviewId of ids) {
+    const html=readFileSync(join(current,reviewId+'.html'),'utf8');
+    const first=readFileSync(new URL('../evaluations/results/'+paths[Number(key[reviewId].A==='without-skill')]+'/index.html',import.meta.url),'utf8');
+    assert.ok(html.includes('title="Propuesta A" sandbox="allow-scripts" srcdoc="'+first.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')+'"'));
+    await checkPage(browser,current,reviewId);
+  }
 });
 
 async function checkPage(browser,dest,id) {
@@ -64,6 +76,8 @@ async function checkPage(browser,dest,id) {
   const file=join(dest,id+'.html');
   assert.doesNotMatch(readFileSync(file,'utf8'),/with-skill|without-skill/);
   await page.goto(pathToFileURL(file).href,{timeout:15000});
+  await page.selectOption('[name=preferencia]','B');
+  assert.equal(await page.locator('#quick').innerText(),'Ficha '+id.slice(0,8)+' · B');
   await page.click('button[type=submit]');
   assert.equal(await page.locator(':focus').getAttribute('name'),'A-s0');
   for(const i of [0,1]){

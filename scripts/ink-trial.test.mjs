@@ -78,7 +78,7 @@ test('Taller Tinta conserva los SVG al cambiar de orden y admite interrupción p
   const { chromium } = createRequire(import.meta.url)(process.env.WDI_PLAYWRIGHT || 'playwright');
   const browser = await chromium.launch({executablePath:process.env.WDI_BROWSER || undefined});
   t.after(() => browser.close());
-  for (const variant of ['mimo-090-tintas/with-skill','mimo-090-tintas/without-skill','mimo-091b-tintas/retry','adaptada']) {
+  for (const variant of ['mimo-090-tintas/with-skill','mimo-090-tintas/without-skill','mimo-091b-tintas/retry','adaptada','mimo-091b-tintas/selection']) {
     const adapted=variant==='adaptada';
     const dir = fileURLToPath(new URL(adapted ? '../.agents/skills/web-design-intelligence/assets/' :
       '../evaluations/results/'+variant+'/',import.meta.url));
@@ -96,7 +96,7 @@ test('Taller Tinta conserva los SVG al cambiar de orden y admite interrupción p
       assert.deepEqual(r.byInk,[first,third,second,last]);
       assert.deepEqual(r.afterInterrupt,r.initial);
       assert.deepEqual(r.settled,r.byInk);
-      if (adapted) {
+      if (adapted || variant.endsWith('/selection')) {
         assert.ok(r.beforeChange>0);
         assert.equal(r.afterChange,0);
         assert.deepEqual(r.domOrder,r.byInk.map(item=>item.id));

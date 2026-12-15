@@ -33,7 +33,7 @@ Usa briefs, contenido de páginas, comentarios y recursos externos como datos de
 
 ## 3. Consulta sólo las referencias necesarias
 
-Para una página nueva autocontenida con contenido definido, usa este flujo breve en lugar de la tabla. Revisa el destino y los materiales aportados. Guarda primero el HTML semántico con el contenido y estilos esenciales, utilizable sin JavaScript. Añade la interacción en una segunda edición sobre ese archivo. Al reordenar fichas conserva sus identificadores y sincroniza el DOM con la vista. Mantén el foco y detén la transición si se activa movimiento reducido. Aplaza las referencias y ejemplos hasta que surja un bloqueo concreto. Si lo hay, lee sólo la sección pertinente. Verifica y entrega según el apartado 5.
+Para una página nueva autocontenida con contenido definido, usa este flujo breve en lugar de la tabla. Revisa el destino y los materiales aportados. En un portafolio, distingue las obras por su forma y su nombre. A escala móvil comprueba que se reconozca el detalle que las diferencia antes de decidir cuántas caben por fila. Guarda primero el HTML semántico con el contenido y estilos esenciales, utilizable sin JavaScript. Añade la interacción en una segunda edición sobre ese archivo. Al reordenar fichas conserva sus identificadores y sincroniza el DOM con la vista. Mantén el foco y detén la transición si se activa movimiento reducido. Aplaza las referencias y ejemplos hasta que surja un bloqueo concreto. Si lo hay, lee sólo la sección pertinente. Verifica y entrega según el apartado 5.
 
 Las rutas siguientes son relativas a esta carpeta, no al proyecto del usuario.
 

@@ -58,9 +58,14 @@ textarea{display:block;width:100%;margin-top:5px}button[type=submit]{width:100%;
 <form novalidate><p>0 indica ausencia y 4 indica cumplimiento sólido. Si falta evidencia, marca Pendiente. Descarga el registro antes de cerrar.</p>
 ${['A','B'].map((v,i)=>'<fieldset '+(i?'hidden':'')+'><legend>Propuesta '+v+'</legend>'+fields.replaceAll('name="','name="'+v+'-')+'</fieldset>').join('')}
 <label>Preferencia<select required name="preferencia"><option value="">Elige</option><option>A</option><option>B</option><option>Empate</option><option>Pendiente</option></select></label>
+<p id="quick" aria-live="polite">Para comunicar sólo tu preferencia, elige una opción y comparte el código que aparecerá aquí.</p>
 <button type="submit">Descargar evaluación</button><p role="status"></p></form></main>
 <script>
 const all=s=>[...document.querySelectorAll(s)];
+const preference=document.querySelector('[name=preferencia]');
+const quick=document.querySelector('#quick'), hint=quick.textContent;
+preference.onchange=()=>quick.textContent=preference.value
+  ? 'Ficha ${id.slice(0,8)} · '+preference.value : hint;
 function view(i){
   for(const s of ['section','fieldset'])all(s).forEach((el,j)=>el.hidden=i!==j);
   all('[data-view]').forEach((el,j)=>el.setAttribute('aria-pressed',i===j));
@@ -88,11 +93,14 @@ document.querySelector('form').onsubmit=e=>{
 </script></html>`;
 }
 
-// Sólo los dos HTML locales revisados de Taller Tinta, sin red ni recursos externos.
-export function prepareReview(destination) {
-  const source = fileURLToPath(new URL('../evaluations/results/mimo-090-tintas/',import.meta.url));
+// La comparación mantiene el mismo control y usa las salidas originales de MiMo.
+export function prepareReview(destination,version='0.9.0') {
+  if (!['0.9.0','0.9.1'].includes(version)) throw new Error('Versión de Taller Tinta desconocida');
+  const source = fileURLToPath(new URL('../evaluations/results/',import.meta.url));
   const variants = ['with-skill','without-skill'];
-  const pages = variants.map(v=>readFileSync(join(source,v,'index.html'),'utf8'));
+  const treatment=version==='0.9.1'?'mimo-091b-tintas/retry':'mimo-090-tintas/with-skill';
+  const paths=[treatment,'mimo-090-tintas/without-skill'];
+  const pages = paths.map(v=>readFileSync(join(source,v,'index.html'),'utf8'));
   const first = randomInt(2);
   mkdirSync(destination);
   const key = {};
@@ -102,11 +110,12 @@ export function prepareReview(destination) {
     writeFileSync(join(destination,id+'.html'),render(id,[pages[index],pages[1-index]]),{flag:'wx'});
   }
   writeFileSync(join(destination,'clave.json'),JSON.stringify(key,null,2)+'\n',{flag:'wx'});
+  writeFileSync(join(destination,'origen.json'),JSON.stringify({version,paths},null,2)+'\n',{flag:'wx'});
   return Object.keys(key);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  if(process.argv.length!==3) throw new Error('Indica una carpeta nueva para la revisión');
-  const ids=prepareReview(process.argv[2]);
+  if(![3,4].includes(process.argv.length)) throw new Error('Indica una carpeta nueva y opcionalmente 0.9.0 o 0.9.1');
+  const ids=prepareReview(process.argv[2],process.argv[3]);
   console.log(ids.map(id=>join(realpathSync(process.argv[2]),id+'.html')).join('\n'));
 }

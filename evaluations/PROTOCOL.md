@@ -61,6 +61,8 @@ Etiqueta como revisión de código cualquier juicio obtenido leyendo fuentes. Re
 
 ### Revisión local de Taller Tinta
 
+Para reproducir el ensayo de 0.9.1 ejecuta `node scripts/prepare-review.mjs revision-tinta-091 0.9.1`. Conserva el control original y compara la salida de MiMo anterior a la adaptación manual. Guarda `origen.json` y `clave.json` aparte. Si sólo se comunica una preferencia, registra el código de ficha que aparece al seleccionarla y la letra elegida. Verifica que el prefijo identifica una sola ficha del ensayo. Una preferencia sin puntuaciones se documenta por separado y queda fuera de las medias.
+
 Desde la raíz, ejecuta `node scripts/prepare-review.mjs revision-tinta` con una carpeta de salida nueva. El generador utiliza los dos HTML originales de la comparación 0.9.0. Produce dos archivos HTML autónomos con identificadores aleatorios. Invierte las etiquetas A y B en el segundo. Conserva `clave.json` aparte y facilita un HTML distinto a cada revisor. El formulario no identifica la condición, aunque un revisor familiarizado con el material podría reconocerla.
 
 Cada persona puede alternar propuestas, probar ambos anchos y recorrer los controles con teclado. A 1280 px, desplaza horizontalmente el marco si el espacio disponible es menor. Puntúa cada dimensión, justifica la puntuación y elige una preferencia. Usa Pendiente para lo que no puedas comprobar. Descarga el JSON antes de salir. La página no almacena cambios al cerrarse.
