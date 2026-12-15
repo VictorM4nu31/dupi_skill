@@ -166,3 +166,7 @@ La [muestra de encuadernación](../.agents/skills/web-design-intelligence/assets
 ### 0.9.2 · Dirección artística
 
 Pasaron las 30 pruebas con Chrome sin omisiones, check-package, quick_validate y agentskills validate. Se comprobó la integridad de los dos ZIP y las sumas SHA-256 del evaluador. En [Umbral](results/mimo-092-umbral/README.md), MiMo activó la skill y leyó la guía en las dos sesiones con el paquete. La propuesta revisada separó la exploración de la apertura de la ficha. Persiste un supuesto sobre el encuadre de fotografías pendientes. El ensayo de texto no demuestra una mejora visual.
+
+### 0.9.3 · Originalidad y comparación de composiciones
+
+Pasaron 30 de 30 pruebas con Chrome, los dos validadores de la skill y la revisión de integridad. Se comprobaron los ZIP y las sumas SHA-256 del evaluador. La prueba de patrones distingue bloques apilados de columnas sin alterar la clasificación de la secuencia. En [Pausa](results/mimo-093-pausa/README.md) se inspeccionaron dos páginas de MiMo y una referencia propia a seis anchos. La comparación inicial funciona con la skill y falla en el control. El resultado se limita a este encargo.

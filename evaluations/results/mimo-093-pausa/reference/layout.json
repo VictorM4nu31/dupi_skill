@@ -1,0 +1,131 @@
+{
+  "browser": "159.0.8154.59",
+  "data": [
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "samples": [
+        [
+          3,
+          4,
+          3
+        ],
+        [
+          2,
+          3,
+          5
+        ]
+      ],
+      "matches": [
+        true,
+        true
+      ],
+      "note": true
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "samples": [
+        [
+          3,
+          4,
+          3
+        ],
+        [
+          2,
+          3,
+          5
+        ]
+      ],
+      "matches": [
+        true,
+        true
+      ],
+      "note": true
+    },
+    {
+      "width": 760,
+      "scrollWidth": 760,
+      "samples": [
+        [
+          3,
+          4,
+          3
+        ],
+        [
+          2,
+          3,
+          5
+        ]
+      ],
+      "matches": [
+        true,
+        true
+      ],
+      "note": true
+    },
+    {
+      "width": 761,
+      "scrollWidth": 761,
+      "samples": [
+        [
+          3,
+          4,
+          3
+        ],
+        [
+          2,
+          3,
+          5
+        ]
+      ],
+      "matches": [
+        true,
+        true
+      ],
+      "note": true
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "samples": [
+        [
+          3,
+          4,
+          3
+        ],
+        [
+          2,
+          3,
+          5
+        ]
+      ],
+      "matches": [
+        true,
+        true
+      ],
+      "note": true
+    },
+    {
+      "width": 1280,
+      "scrollWidth": 1280,
+      "samples": [
+        [
+          3,
+          4,
+          3
+        ],
+        [
+          2,
+          3,
+          5
+        ]
+      ],
+      "matches": [
+        true,
+        true
+      ],
+      "note": true
+    }
+  ]
+}

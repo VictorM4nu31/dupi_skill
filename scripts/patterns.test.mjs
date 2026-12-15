@@ -60,4 +60,17 @@ test('Dos páginas con textos distintos comparten estructura y el alcance cambia
   assert.deepEqual(measured.sequence,['title','heading+list+group-3','action']);
   assert.ok(!JSON.stringify(measured).includes('texto-uno'));
   assert.equal(compareReports(reports,'same-site').pairs[0].finding,'continuidad-estructural');
+  assert.deepEqual(measured.layout,['stack','stack']);
+  const path=join(dir,'columns.html');
+  writeFileSync(path,`<!doctype html><style>main{display:grid;grid-template-columns:1fr 1fr}
+    section:first-child{grid-column:1/-1}
+    @media(max-width:600px){main{display:block}}</style>
+    <main><section><h1>Otro</h1></section>
+    <section><h2>Fichas</h2><ul><li>A</li><li>B</li><li>C</li></ul></section>
+    <section><a href="#inicio">Inicio</a></section></main>`);
+  const columns=await audit(browser,'compare',path,{widths:'390,1440'});
+  const pair=compareReports([reports[0],columns],'cross-project').pairs[0];
+  assert.deepEqual(pair.widths.map(w=>w.sameLayout),[true,false]);
+  assert.equal(comparePatterns(measured,{...measured,layout:['overlap','stack']}).sameLayout,null);
+  assert.equal(comparePatterns(measured,{...measured,sequence:['title','list','action']}).sameLayout,null);
 });

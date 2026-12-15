@@ -56,6 +56,17 @@ Identifica las representaciones del proceso. Evita que números de piezas, área
 
 Para comparar dos formas de ordenar el mismo contenido, consulta [Archivo de semillas](../assets/seed-archive.html). Cada muestra conserva su identificador y su dibujo al cambiar de grupo. Adapta la regla al contenido real y comprueba si el visitante reconoce las relaciones sin ayuda del movimiento.
 
+## Detectar una idea intercambiable
+
+Aplica esta revisión cuando haya libertad creativa o el usuario señale que el resultado parece una plantilla. Mantén las convenciones de navegación y los controles familiares.
+
+1. Oculta mentalmente nombre, lema y adorno principal. ¿Qué relación entre las piezas sigue explicando este proyecto? Si sólo quedan bloques intercambiables, recupera una muestra concreta del material.
+2. Cambia la unidad de lectura. Para un archivo de vestuario, una entrada por prenda permite localizar una pieza. Una entrada por remiendo permite seguir la misma técnica entre prendas. Un recorrido por zonas desgastadas necesita fotografías con detalle suficiente. Elige según la pregunta que el visitante quiere resolver.
+3. Comprueba la restricción decisiva con el material disponible. Si faltan las fotos, usa las fichas documentadas y enlaza cada técnica a sus prendas. Aplaza el recorrido fotográfico hasta confirmar que los detalles se distinguen.
+4. Prueba la dirección elegida con una pieza atípica y en el ancho más estrecho. Si sólo funciona con el primer ejemplo, adapta la regla. Conserva la identidad sin forzar el contenido a caber en módulos idénticos.
+
+Si te piden varias propuestas, expresa qué ve primero el visitante, qué puede comparar y qué acción realiza en cada una. Descarta diferencias que se reduzcan a cambiar el nombre de la metáfora, el color o el tipo de letra, salvo que el encargo sea precisamente explorar estilos.
+
 ## Crítica concreta
 
 Observa la página a tamaño normal y móvil. Identifica primero qué se ve, qué se entiende y qué invita a actuar. Pregunta si las secciones tienen propósito, si el ritmo corresponde al contenido y si la identidad sobrevive al retirar un efecto decorativo.

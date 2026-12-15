@@ -1,6 +1,8 @@
 # Web Design Intelligence
 
-Versión 0.9.2 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
+Versión 0.9.3 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
+
+La 0.9.3 incorpora una [revisión de propuestas intercambiables](.agents/skills/web-design-intelligence/references/art-direction.md#detectar-una-idea-intercambiable). El evaluador distingue cambios en la distribución de bloques aunque coincidan el orden del contenido y el título.
 
 La 0.9.2 amplía la [guía de dirección artística](.agents/skills/web-design-intelligence/references/art-direction.md) con decisiones de escala, alternativas basadas en el sujeto y criterios para imágenes pendientes. El [ensayo Umbral](evaluations/results/mimo-092-umbral/README.md) recoge tres propuestas de MiMo y sus límites.
 
@@ -35,17 +37,17 @@ node --test scripts/*.test.mjs
 
 El comprobador valida el subconjunto de metadatos utilizado por este paquete, rutas relativas autocontenidas y la integridad del catálogo de evaluación. No es un parser YAML general, un validador completo de Agent Skills ni una prueba de calidad visual.
 
-La versión 0.9.2 pasó la validación de referencia con `agentskills validate .agents/skills/web-design-intelligence`. El [historial](evaluations/VALIDATION.md) identifica versiones y métodos.
+La versión 0.9.3 pasó la validación de referencia con `agentskills validate .agents/skills/web-design-intelligence`. El [historial](evaluations/VALIDATION.md) identifica versiones y métodos.
 
 ## Evaluador opcional para HTML local
 
-Desde la raíz, con Node 22 o posterior, instala las dependencias del evaluador. Para usarlo fuera del repositorio, genera una copia con `node scripts/build-cli.mjs`. El destino predeterminado es `dist/wdi-evaluator-0.9.2`. Puedes pasar otra carpeta nueva como argumento. La copia incluye el catálogo y los ejemplos necesarios para report, las versiones fijadas, un inventario SHA-256 y la [guía de instalación](scripts/README.md).
+Desde la raíz, con Node 22 o posterior, instala las dependencias del evaluador. Para usarlo fuera del repositorio, genera una copia con `node scripts/build-cli.mjs`. El destino predeterminado es `dist/wdi-evaluator-0.9.3`. Puedes pasar otra carpeta nueva como argumento. La copia incluye el catálogo y los ejemplos necesarios para report, las versiones fijadas, un inventario SHA-256 y la [guía de instalación](scripts/README.md).
 
 Para empaquetar ambas distribuciones por separado en Windows, ejecuta estos comandos después de generar la copia predeterminada en una carpeta dist limpia.
 
 ```powershell
-tar.exe -a -cf dist/wdi-evaluator-0.9.2.zip -C dist wdi-evaluator-0.9.2
-tar.exe -a -cf dist/web-design-intelligence-0.9.2.zip -C .agents/skills web-design-intelligence
+tar.exe -a -cf dist/wdi-evaluator-0.9.3.zip -C dist wdi-evaluator-0.9.3
+tar.exe -a -cf dist/web-design-intelligence-0.9.3.zip -C .agents/skills web-design-intelligence
 ```
 
 Para desarrollar y ejecutar las pruebas en el repositorio usa los siguientes comandos.
@@ -109,6 +111,8 @@ Cada bloque se describe por los tipos de contenido presentes y el tamaño del ma
 
 Las coincidencias se etiquetan como revisión de repetición o continuidad según el alcance declarado. El solapamiento de los doce colores de texto más frecuentes y la similitud de escala h1/p (tolerancia del 10 %) aportan contexto. Los umbrales son heurísticos. Contrasta la estructura con los renders, el brief y las [fichas de dirección artística](.agents/skills/web-design-intelligence/references/art-direction.md).
 
+En cada ancho, `sameLayout` compara las posiciones relativas de bloques consecutivos si la secuencia completa de funciones coincide y hay evidencia suficiente. `false` indica que al menos un par pasa de estar lado a lado a estar apilado o viceversa. `true` indica la misma distribución entre pares, aunque puedan cambiar márgenes, proporciones y detalles internos. Las cajas solapadas, sin área o sin correspondencia dejan el campo en `null`. Esta señal complementa el resultado estructural y no puntúa la creatividad.
+
 La salida 0 indica comparación informativa, incluso cuando hay patrones comunes. La salida 2 indica una medición pendiente o un error. Las secuencias de menos de tres bloques, de un solo tipo, truncadas a partir del bloque 65 o sin título medible requieren revisión manual.
 
 ## Autocorrección de desbordamientos
@@ -134,6 +138,8 @@ El modo `report` resume las dos condiciones de un caso preparado. La revisión d
 Para comparar modelos en el repositorio de desarrollo, usa `node scripts/prepare-pilot.mjs perfil-r1 --core`. El [protocolo de la matriz](evaluations/PROTOCOL.md#matriz-de-modelos) explica cómo registrar las tres condiciones y resumir los resultados. La preparación no consume llamadas a modelos.
 
 ## Ejemplos interactivos
+
+En [Pausa](evaluations/results/mimo-093-pausa/reference/index.html), alterna el marcado de cortes de verso. Es una referencia del repositorio para el [ensayo editorial con MiMo](evaluations/results/mimo-093-pausa/README.md). Los originales generados se conservan por separado.
 
 En [Pliegue](.agents/skills/web-design-intelligence/assets/pliegue.html), alterna entre «Comparar» y «Ver detalle». Identifica las tres costuras por el recorrido del hilo y cuenta los travesaños de Escalera. La escala y la distribución cambian mientras las ilustraciones y sus textos permanecen iguales.
 

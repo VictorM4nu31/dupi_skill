@@ -25,7 +25,22 @@ export function measurePatterns() {
     if (repeated >= 3) roles.push('group-' + repeated);
     return roles.join('+');
   }
-  const sequence = blocks.map(describe).filter(Boolean);
+  const sequence = [], layout = [];
+  let previous;
+  for (const block of blocks) {
+    const roles = describe(block);
+    if (!roles) continue;
+    sequence.push(roles);
+    if (sequence.length > 64) break;
+    const rect = block.getBoundingClientRect();
+    if (previous) {
+      const separateX = rect.left >= previous.right || previous.left >= rect.right;
+      const separateY = rect.top >= previous.bottom || previous.top >= rect.bottom;
+      layout.push(!previous.width || !previous.height || !rect.width || !rect.height ? null :
+        separateY ? 'stack' : separateX ? 'row' : 'overlap');
+    }
+    previous = rect;
+  }
   const heading = [...root.querySelectorAll('h1')].find(visible);
   let opening = null;
   if (heading) {
@@ -36,7 +51,7 @@ export function measurePatterns() {
       width:Math.round(box.width / innerWidth * 10), weight:style.fontWeight
     };
   }
-  return { sequence:sequence.slice(0,64), truncated:sequence.length > 64, opening };
+  return { sequence:sequence.slice(0,64), truncated:sequence.length > 64, opening, layout };
 }
 
 // Longitud de la subsecuencia común más larga. Una sección extra conserva las demás coincidencias.
@@ -63,8 +78,12 @@ export function comparePatterns(a,b) {
   const sharedColors = a.colors.filter(color => b.colors.includes(color));
   const union = new Set([...a.colors, ...b.colors]);
   const ratio = a.scale && b.scale ? Math.abs(a.scale - b.scale) / Math.max(a.scale,b.scale) : null;
+  // Sólo alinear pares contiguos si coinciden todas las funciones en orden.
+  const comparable = enough && common === longest && [a,b].every(item =>
+    item.layout?.length === longest - 1 && item.layout.every(value=>value==='row'||value==='stack'));
+  const sameLayout = comparable ? a.layout.every((value,i)=>value===b.layout[i]) : null;
   return {
-    common, longest, enough, similarOpening, sharedColors,
+    common, longest, enough, similarOpening, sharedColors, sameLayout,
     paletteOverlap:union.size ? sharedColors.length / union.size : null,
     similarScale:ratio === null ? null : ratio <= 0.1,
     repeated:enough && common / longest >= 0.8 && similarOpening === true
