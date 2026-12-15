@@ -4,7 +4,7 @@
 
 Se intentó generar una cartelera de cineclub con MiMo gratuito en OpenCode 2.5.1. Se crearon tres carpetas temporales separadas para el control, el paquete completo y el núcleo. El núcleo contenía sólo SKILL.md. Las tres solicitudes recibieron HTTP 429 antes de producir HTML. El [registro del encargo y los intentos](attempts.json) conserva las condiciones y los intervalos de espera comunicados por el proveedor. No hay resultados de diseño para esta versión.
 
-El 15 de diciembre de 2026, la solicitud de control volvió a recibir HTTP 429 a las 10:18 y a las 11:31, hora de Ciudad de México. La segunda se hizo después de la espera indicada y recibió un nuevo intervalo de 3631 segundos. En ambos reintentos se detuvo la serie al primer rechazo. No se programaron más solicitudes.
+El 15 de diciembre de 2026, la solicitud de control volvió a recibir HTTP 429 a las 10:18, 11:31 y 15:01, hora de Ciudad de México. El intento r4 se ejecutó sobre el commit `9c0f72c`, después de vencer la espera anterior. El proveedor pidió otros 4187 segundos. Ese intervalo no garantiza que la cuota se restablezca al finalizar. En cada reintento se detuvo la serie al primer rechazo. No se programaron más solicitudes.
 
 ### Ensayo manual
 

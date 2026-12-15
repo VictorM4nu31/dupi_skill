@@ -45,6 +45,15 @@
       "error": "provider.free-limit",
       "retryAfterMs": 3631000,
       "timestamp": 1797355881476
+    },
+    {
+      "condition": "without-skill",
+      "attempt": "r4",
+      "timestamp": 1797368481418,
+      "status": "blocked",
+      "http": 429,
+      "error": "provider.free-limit",
+      "retryAfterMs": 4187000
     }
   ]
 }
