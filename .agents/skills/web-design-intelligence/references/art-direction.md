@@ -11,6 +11,21 @@ Lee este archivo al elegir una identidad visual o revisar una composición compl
 
 Si la marca está definida, extrae su lógica antes de introducir cambios. Si no lo está y hay alternativas relevantes, compara dos conceptos con las mismas necesidades. Elige y explica; no generes una lista de estilos para que el usuario haga todo el trabajo de dirección.
 
+## De un detalle a una composición
+
+Para una identidad abierta, parte de una pieza real o de un ejemplo autorizado. Describe una acción visible, como seguir el hilo de un lomo, comparar dos versiones de un texto o localizar una parada. Prueba a organizar la página alrededor de esa acción.
+
+1. Elige qué debe poder reconocerse al primer vistazo. Si es un oficio, muestra una huella del proceso en la pieza principal. Si es una herramienta, muestra la transformación de un caso concreto.
+2. Fija una relación que dé coherencia a la serie y deja variar el rasgo que explica cada diferencia. En una edición anotada, mantén el párrafo en su sitio y cambia qué corrección se amplía. En móvil acerca la nota al pasaje.
+3. Cuando haya dos lecturas plausibles, ensáyalas con la misma pieza y el mismo texto. Cambia el punto de entrada, el encuadre o la escala. Escoge según lo que permita hacer cada composición. Basta un boceto para descartar una opción.
+4. Revisa el resultado a tamaño real. Si el detalle desaparece, cambia su escala o recorte. Si la pieza eclipsa la tarea, acerca el control o elimina una distracción. Comprueba otra vez el mismo detalle. Conserva la alternativa sólo si resuelve otra necesidad.
+
+### Ejercicio opcional de escala
+
+Abre [Pliegue](../assets/pliegue.html) sin conexión. En «Comparar», los lomos alineados y los orificios a la misma altura permiten contrastar la trayectoria del hilo. En «Ver detalle», sigue los seis travesaños de Escalera a 320 px. Las dos vistas usan los mismos dibujos y pies. Prueba a identificar la costura sin recurrir al color de la cubierta.
+
+Aplica el criterio a otro medio. En un archivo sonoro, por ejemplo, alinea fragmentos de igual duración para comparar y amplía un pasaje con su transcripción para estudiarlo. Usa datos del audio disponible y evita simular una señal como si fuera una medición.
+
 ## Fichas de decisión
 
 | Problema | Decisión candidata | Cuándo ayuda | Cómo puede fallar |

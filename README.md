@@ -133,6 +133,8 @@ Para comparar modelos en el repositorio de desarrollo, usa `node scripts/prepare
 
 ## Ejemplos interactivos
 
+En [Pliegue](.agents/skills/web-design-intelligence/assets/pliegue.html), alterna entre «Comparar» y «Ver detalle». Identifica las tres costuras por el recorrido del hilo y cuenta los travesaños de Escalera. La escala y la distribución cambian mientras las ilustraciones y sus textos permanecen iguales.
+
 Abre [Archivo de semillas](.agents/skills/web-design-intelligence/assets/seed-archive.html) en el navegador, incluso sin conexión. Alterna entre «Por forma» y «Por número» para seguir seis ilustraciones SVG generadas con semillas reproducibles. Los botones aceptan Tab, Enter y espacio. Sin JavaScript queda la explicación textual. La lámina es opcional y sirve para estudiar cómo representar una clasificación sin perder la identidad de cada elemento.
 
 En [Taller Tinta](.agents/skills/web-design-intelligence/assets/ink-order.html), alterna entre «Por número» y «Por tinta». Pulsa Escape durante el cambio o activa la reducción de movimiento del sistema. Las fichas deben quedar en el orden elegido, también en el DOM. La [prueba con MiMo](evaluations/results/mimo-091b-tintas/README.md) documenta las diferencias con la generación original.

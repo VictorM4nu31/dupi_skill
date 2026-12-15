@@ -158,3 +158,7 @@ La [comparación con MiMo](results/mimo-090-tintas/README.md) confirmó la lectu
 ### Taller Tinta · 0.9.1 · 14 de diciembre de 2026
 
 El [ensayo del flujo breve](results/mimo-091b-tintas/README.md) terminó en 585 s. Se preservó la salida de MiMo y se corrigieron el orden DOM y la interrupción por movimiento reducido en el ejemplo distribuido. Pasaron 29 de 29 pruebas con Chrome, incluidas las cuatro variantes a 320 y 1280 px y la exportación del formulario de revisión. La valoración humana independiente sigue pendiente. Pasaron también la comprobación del paquete y agentskills validate.
+
+### Dirección artística · Pliegue · 14 de diciembre de 2026
+
+La [muestra de encuadernación](../.agents/skills/web-design-intelligence/assets/pliegue.html) prueba un criterio de escala con tres ilustraciones propias. Revisé en Chrome la vista inicial a 1280 px y 320 px. Ajusté el salto del título móvil para agrupar «a la vista». La [prueba](../scripts/pliegue.test.mjs) verifica el cambio de escala, la conservación del SVG, el foco, el ancho y la presentación sin JavaScript. Pasaron 30 de 30 pruebas. El ejemplo fue creado directamente para la guía. Queda por evaluar si MiMo aplica el criterio en otro encargo y si los visitantes identifican mejor las diferencias.

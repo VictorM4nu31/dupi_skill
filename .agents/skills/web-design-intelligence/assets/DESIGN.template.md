@@ -13,6 +13,7 @@
 
 - Rasgos de identidad y relación con el contenido:
 - Concepto elegido y decisiones que lo expresan:
+- Detalle que identifica la pieza y cómo se conserva en móvil, si aplica:
 - Alternativas descartadas, sólo si se evaluaron:
 - Referencias realmente consultadas y principio adaptado:
 
