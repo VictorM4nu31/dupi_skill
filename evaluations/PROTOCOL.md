@@ -59,6 +59,22 @@ Usa dos revisores cuando sea posible. Preséntales páginas con etiquetas A/B co
 
 Etiqueta como revisión de código cualquier juicio obtenido leyendo fuentes. Registra pruebas de DOM simulado con su método. Publica denominadores por condición y conserva fallos y ejecuciones incompletas.
 
+### Revisión local de Taller Tinta
+
+Desde la raíz, ejecuta `node scripts/prepare-review.mjs revision-tinta` con una carpeta de salida nueva. El generador utiliza los dos HTML originales de la comparación 0.9.0. Produce dos archivos HTML autónomos con identificadores aleatorios. Invierte las etiquetas A y B en el segundo. Conserva `clave.json` aparte y facilita un HTML distinto a cada revisor. El formulario no identifica la condición, aunque un revisor familiarizado con el material podría reconocerla.
+
+Cada persona puede alternar propuestas, probar ambos anchos y recorrer los controles con teclado. A 1280 px, desplaza horizontalmente el marco si el espacio disponible es menor. Puntúa cada dimensión, justifica la puntuación y elige una preferencia. Usa Pendiente para lo que no puedas comprobar. Descarga el JSON antes de salir. La página no almacena cambios al cerrarse.
+
+Relaciona el identificador de cada respuesta con la clave sólo cuando se hayan entregado ambas. Los campos A-s0 a A-s5 contienen las puntuaciones en el orden de `rubrica`, y A-e0 a A-e5 sus evidencias. B sigue el mismo esquema. Conserva las discrepancias por dimensión y deja fuera del cálculo los pendientes. La prueba automatizada de descarga usa datos sintéticos que no cuentan como valoraciones.
+
+Una vez recibidas ambas fichas, usa el resumen local con las rutas reales de las descargas.
+
+```powershell
+node scripts/summarize-review.mjs revision-tinta/clave.json ficha1.json ficha2.json
+```
+
+El resumen exige dos identificadores distintos de la misma clave, la rúbrica original y evidencia para cada respuesta. Conserva los textos en `rows` y traduce las preferencias según el orden de cada ficha. En `summary`, `n` indica cuántas puntuaciones numéricas hay por condición y dimensión. `mean` es su media y `difference` es la diferencia absoluta entre revisores cuando puntuaron ambos. Una media con una sola puntuación requiere especial cautela. El comando valida la estructura. La independencia de los revisores y la pertinencia de las evidencias se comprueban aparte.
+
 ## Matriz de modelos
 
 Crea una iteración nueva por cliente, versión de modelo y repetición. Cada iteración de cuatro casos genera doce ejecuciones. Usa las mismas herramientas, límites y materiales en todos los perfiles. Alterna el orden de las condiciones entre repeticiones. Los comandos de preparación y análisis se ejecutan desde el repositorio de desarrollo.

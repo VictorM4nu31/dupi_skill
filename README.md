@@ -1,6 +1,6 @@
 # Web Design Intelligence
 
-Versión 0.9.0 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
+Versión 0.9.1 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
 
 La fuente distribuible está en [`.agents/skills/web-design-intelligence/`](.agents/skills/web-design-intelligence/SKILL.md). Incluye un núcleo, cinco referencias condicionales, una plantilla de registro y ejemplos opcionales de interacción e ilustración. No requiere dependencias de runtime, Python ni MCP propio.
 
@@ -33,17 +33,17 @@ node --test scripts/*.test.mjs
 
 El comprobador valida el subconjunto de metadatos utilizado por este paquete, rutas relativas autocontenidas y la integridad del catálogo de evaluación. No es un parser YAML general, un validador completo de Agent Skills ni una prueba de calidad visual.
 
-La versión 0.9.0 pasó la validación de referencia con `agentskills validate .agents/skills/web-design-intelligence`. El [historial](evaluations/VALIDATION.md) identifica versiones y métodos.
+La versión 0.9.1 pasó la validación de referencia con `agentskills validate .agents/skills/web-design-intelligence`. El [historial](evaluations/VALIDATION.md) identifica versiones y métodos.
 
 ## Evaluador opcional para HTML local
 
-Desde la raíz, con Node 22 o posterior, instala las dependencias del evaluador. Para usarlo fuera del repositorio, genera una copia con `node scripts/build-cli.mjs`. El destino predeterminado es `dist/wdi-evaluator-0.9.0`. Puedes pasar otra carpeta nueva como argumento. La copia incluye el catálogo y los ejemplos necesarios para report, las versiones fijadas, un inventario SHA-256 y la [guía de instalación](scripts/README.md).
+Desde la raíz, con Node 22 o posterior, instala las dependencias del evaluador. Para usarlo fuera del repositorio, genera una copia con `node scripts/build-cli.mjs`. El destino predeterminado es `dist/wdi-evaluator-0.9.1`. Puedes pasar otra carpeta nueva como argumento. La copia incluye el catálogo y los ejemplos necesarios para report, las versiones fijadas, un inventario SHA-256 y la [guía de instalación](scripts/README.md).
 
 Para empaquetar ambas distribuciones por separado en Windows, ejecuta estos comandos después de generar la copia predeterminada en una carpeta dist limpia.
 
 ```powershell
-tar.exe -a -cf dist/wdi-evaluator-0.9.0.zip -C dist wdi-evaluator-0.9.0
-tar.exe -a -cf dist/web-design-intelligence-0.9.0.zip -C .agents/skills web-design-intelligence
+tar.exe -a -cf dist/wdi-evaluator-0.9.1.zip -C dist wdi-evaluator-0.9.1
+tar.exe -a -cf dist/web-design-intelligence-0.9.1.zip -C .agents/skills web-design-intelligence
 ```
 
 Para desarrollar y ejecutar las pruebas en el repositorio usa los siguientes comandos.
@@ -131,11 +131,15 @@ El modo `report` resume las dos condiciones de un caso preparado. La revisión d
 
 Para comparar modelos en el repositorio de desarrollo, usa `node scripts/prepare-pilot.mjs perfil-r1 --core`. El [protocolo de la matriz](evaluations/PROTOCOL.md#matriz-de-modelos) explica cómo registrar las tres condiciones y resumir los resultados. La preparación no consume llamadas a modelos.
 
-## Ejemplo interactivo
+## Ejemplos interactivos
 
 Abre [Archivo de semillas](.agents/skills/web-design-intelligence/assets/seed-archive.html) en el navegador, incluso sin conexión. Alterna entre «Por forma» y «Por número» para seguir seis ilustraciones SVG generadas con semillas reproducibles. Los botones aceptan Tab, Enter y espacio. Sin JavaScript queda la explicación textual. La lámina es opcional y sirve para estudiar cómo representar una clasificación sin perder la identidad de cada elemento.
 
+En [Taller Tinta](.agents/skills/web-design-intelligence/assets/ink-order.html), alterna entre «Por número» y «Por tinta». Pulsa Escape durante el cambio o activa la reducción de movimiento del sistema. Las fichas deben quedar en el orden elegido, también en el DOM. La [prueba con MiMo](evaluations/results/mimo-091b-tintas/README.md) documenta las diferencias con la generación original.
+
 ## Desarrollo
+
+Para revisar Taller Tinta sin revelar cuál de las dos propuestas utilizó la skill, ejecuta `node scripts/prepare-review.mjs revision-tinta`. Las dos hojas interactivas funcionan sin conexión. El [protocolo](evaluations/PROTOCOL.md#revisión-local-de-taller-tinta) explica cómo separar la clave y recoger las respuestas.
 
 La [revisión de los cuatro libros](docs/revision-cuatro-libros.md) explica las decisiones de interacción, jerarquía, ilustración y movimiento. Las [pruebas de regresión](scripts/book-regressions.test.mjs) usan Chrome y los archivos históricos de MiMo sin modificarlos. El [ejemplo de copia](.agents/skills/web-design-intelligence/assets/copy-feedback.mjs) es opcional. Llama a `bindCopyFeedback(button, status, texto)` una vez al montar el control y ejecuta la función devuelta al desmontarlo.
 

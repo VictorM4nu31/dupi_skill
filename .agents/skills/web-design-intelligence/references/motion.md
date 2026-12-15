@@ -22,3 +22,5 @@ Con movimiento reducido muestra directamente la composición informativa. Si esa
 Comprueba interacción rápida, cancelación y cambio de tamaño. Evalúa el estado final y la operabilidad con movimiento reducido; una captura estática no verifica la secuencia completa. No prometas rendimiento basándote únicamente en usar transform u opacity.
 
 El [ejemplo de reclasificación](../assets/seed-archive.html) parte de la posición visible al interrumpir una transición. Prueba alternar el orden con teclado y activar movimiento reducido durante el cambio. El foco debe permanecer en el botón y la disposición final debe coincidir con el orden anunciado.
+
+Si reorganizas una lista con contenido legible, prueba que el orden de los elementos en el DOM coincida con el orden anunciado y visible. En [Taller Tinta](../assets/ink-order.html) los botones permanecen fuera de la lista, las fichas cambian de posición sin recrearse y Escape o un cambio de preferencia detienen los efectos. Prueba la preferencia antes de empezar y durante el movimiento.

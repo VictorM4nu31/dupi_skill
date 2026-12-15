@@ -154,3 +154,7 @@ Se revisaron capturas a 320 y 1160 px. El modo validate dejó pendiente la revis
 ### Taller Tinta · 14 de diciembre de 2026
 
 La [comparación con MiMo](results/mimo-090-tintas/README.md) confirmó la lectura espontánea del ejemplo 0.9.0. Ambos HTML conservaron los identificadores y dibujos al reorganizarlos. Sólo la variante con skill sincronizó el orden DOM con el visual. La generación con skill quedó sin informe final al alcanzar los 900 segundos. Pasaron las 27 pruebas con Chrome, incluida la comprobación de que Archivo de semillas reanuda las mismas animaciones al regresar a pantalla.
+
+### Taller Tinta · 0.9.1 · 14 de diciembre de 2026
+
+El [ensayo del flujo breve](results/mimo-091b-tintas/README.md) terminó en 585 s. Se preservó la salida de MiMo y se corrigieron el orden DOM y la interrupción por movimiento reducido en el ejemplo distribuido. Pasaron 29 de 29 pruebas con Chrome, incluidas las cuatro variantes a 320 y 1280 px y la exportación del formulario de revisión. La valoración humana independiente sigue pendiente. Pasaron también la comprobación del paquete y agentskills validate.

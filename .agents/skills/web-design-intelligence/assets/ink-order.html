@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taller Tinta · Lámina de cuatro impresiones</title>
+<meta name="description" content="Portafolio ficticio de Taller Tinta: cuatro impresiones con tramas SVG, ordenables por número o por tinta.">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--paper:#f6f2e9;--ink:#191713;--azul:#14409b;--rojo:#a81f18;--suave:#5c564b}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.wrap{width:min(100% - 2rem,62rem);margin-inline:auto}
+.barra{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:2px solid var(--ink)}
+.barra strong{font:bold 1.15rem Georgia,serif;letter-spacing:-.02em}
+.barra span,.kicker,.meta,.ayuda,footer{font:600 .7rem/1.5 'Courier New',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
+.intro{padding:clamp(20px,4vw,44px) 0 10px}
+.kicker{margin:0 0 10px}
+h1{font:normal clamp(2rem,6vw,3.4rem)/1.02 Georgia,serif;letter-spacing:-.03em;margin:0 0 .4em}
+.intro p{max-width:46ch;margin:.4em 0}
+.switch{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 8px}
+button{cursor:pointer;background:transparent;color:inherit;border:1px solid var(--ink);border-radius:99px;padding:11px 20px;font:600 .92rem system-ui}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+button:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
+#estado{margin:6px 0 0;min-height:3em;color:var(--suave)}
+.ayuda{display:block;margin:6px 0 0}
+.lamina{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(.8rem,2.4vw,1.6rem);margin:26px 0 0;padding:0}
+@media(min-width:760px){.lamina{grid-template-columns:repeat(4,1fr)}}
+.tile figure{margin:0}
+.azul{color:var(--azul)}.rojo{color:var(--rojo)}
+.art{aspect-ratio:1;border:1px solid #1917132e;display:grid;place-items:center;overflow:hidden}
+html:not(.js) .art{background:radial-gradient(currentColor 1.4px,transparent 1.6px) 0 0/10px 10px}
+.art svg{display:block;width:100%;height:100%}
+figcaption{display:flex;flex-direction:column;gap:2px;padding-top:.55rem;color:inherit}
+.num{font:bold clamp(1.5rem,4.5vw,2.1rem)/1 Georgia,serif}
+.desc{font-size:.86rem;line-height:1.4;color:var(--suave);max-width:30ch}
+.leyenda{border-top:1px solid #19171333;margin:30px 0 0;padding-top:14px;max-width:62ch;font-size:.95rem}
+.leyenda b{color:var(--ink)}
+noscript p{border-left:3px solid var(--rojo);padding-left:12px;max-width:52ch;color:var(--suave)}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:36px;padding:14px 0 30px;border-top:1px solid #19171333}
+@media(max-width:360px){.desc{font-size:.8rem}button{padding:11px 16px}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .18s,color .18s}}
+</style>
+</head>
+<body>
+<header class="barra wrap"><strong>Taller Tinta</strong><span>Portafolio ficticio · Lámina 01</span></header>
+
+<main class="wrap">
+  <section class="intro">
+    <p class="kicker">Cuatro impresiones · tramas SVG generadas por código</p>
+    <h1>Una lámina, dos maneras de leerla</h1>
+    <p>Cada muestra conserva su número y su dibujo cuando cambias el orden: la trama no se redibuja, sólo se reubica. Alterna entre el registro de taller y la clasificación por tinta.</p>
+    <div class="switch" role="group" aria-label="Orden de las impresiones" hidden>
+      <button type="button" aria-pressed="true">Por número</button>
+      <button type="button" aria-pressed="false">Por tinta</button>
+    </div>
+    <p id="estado" role="status">Orden por número: 01, 02, 03 y 04.</p>
+    <small class="ayuda" hidden>Con el teclado: Esc detiene el cambio en curso.</small>
+  </section>
+
+  <ol class="lamina" id="lamina">
+    <li class="tile azul">
+      <figure>
+        <div class="art"><svg viewBox="0 0 100 100" aria-hidden="true"></svg></div>
+        <figcaption>
+          <span class="num">01</span>
+          <span class="meta">Azul · semitono de puntos</span>
+          <span class="desc">Puntos que engrosan hacia el centro; abre la serie en azul.</span>
+        </figcaption>
+      </figure>
+    </li>
+    <li class="tile rojo">
+      <figure>
+        <div class="art"><svg viewBox="0 0 100 100" aria-hidden="true"></svg></div>
+        <figcaption>
+          <span class="num">02</span>
+          <span class="meta">Rojo · líneas quebradas</span>
+          <span class="desc">Trazos ondulados de grosor variable; primer rojo del registro.</span>
+        </figcaption>
+      </figure>
+    </li>
+    <li class="tile azul">
+      <figure>
+        <div class="art"><svg viewBox="0 0 100 100" aria-hidden="true"></svg></div>
+        <figcaption>
+          <span class="num">03</span>
+          <span class="meta">Azul · retícula cruzada</span>
+          <span class="desc">Dos familias de diagonales que se cruzan; segunda azul.</span>
+        </figcaption>
+      </figure>
+    </li>
+    <li class="tile rojo">
+      <figure>
+        <div class="art"><svg viewBox="0 0 100 100" aria-hidden="true"></svg></div>
+        <figcaption>
+          <span class="num">04</span>
+          <span class="meta">Rojo · ondas concéntricas</span>
+          <span class="desc">Anillos de peso alternado; cierra la lámina en rojo.</span>
+        </figcaption>
+      </figure>
+    </li>
+  </ol>
+
+  <p class="leyenda"><b>Por número:</b> 01 azul, 02 rojo, 03 azul, 04 rojo. <b>Por tinta:</b> primero las azules 01 y 03, después las rojas 02 y 04. En ambos órdenes cada ficha conserva su número, su color y su trama.</p>
+
+  <noscript><p>El conmutador de orden necesita JavaScript. Sin él la lámina se lee en orden numérico y el resumen anterior describe los dos agrupamientos con sus muestras.</p></noscript>
+</main>
+
+<footer class="wrap"><span>Tramas SVG generadas en el navegador</span><span>Estudio ficticio · sin recursos externos</span></footer>
+
+<script>
+(()=>{const g=document.getElementById('lamina'),tiles=[...g.children],
+ btns=[...document.querySelectorAll('.switch button')],estado=document.getElementById('estado'),
+ ayuda=document.querySelector('.ayuda'),reduce=matchMedia('(prefers-reduced-motion:reduce)'),
+ rank=[0,2,1,3],txt=['Orden por número: 01, 02, 03 y 04.','Orden por tinta: primero 01 y 03 en azul, después 02 y 04 en rojo.'];
+let order=0,run=new Set();
+
+// Tramas: una generadora por muestra, estable entre órdenes.
+const NS='http://www.w3.org/2000/svg';
+const add=(p,t,a)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);p.append(n)};
+let seed=9;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+tiles.forEach((tile,i)=>{
+ const s=tile.querySelector('svg');seed=7+i*13;
+ const A=(t,a)=>add(s,t,a);
+ if(!i)for(let y=7;y<100;y+=8)for(let x=7;x<100;x+=8)
+   A('circle',{cx:x,cy:y,r:(1+2.4*(0.5+0.5*Math.sin(x/15)*Math.cos(y/17))).toFixed(2),fill:'currentColor'});
+ else if(i===1)for(let y=5;y<100;y+=5){
+   let d='M0 '+y;for(let x=0;x<100;x+=10)d+=' Q'+(x+5)+' '+(y+(rnd()*2-1)*4)+' '+(x+10)+' '+y;
+   A('path',{d,fill:'none',stroke:'currentColor','stroke-width':(0.6+1.8*(0.5+0.5*Math.sin(y/8))).toFixed(2)});
+ }else if(i===2)for(let k=-100;k<100;k+=7){
+   A('line',{x1:k,y1:0,x2:k+100,y2:100,stroke:'currentColor','stroke-width':(0.4+0.9*(0.5+0.5*Math.sin(k/11))).toFixed(2)});
+   A('line',{x1:k+100,y1:0,x2:k,y2:100,stroke:'currentColor','stroke-width':.5});
+ }else for(let r=5;r<72;r+=4.5)
+   A('circle',{cx:50,cy:50,r:r.toFixed(1),fill:'none',stroke:'currentColor','stroke-width':(0.5+1.6*(0.5+0.5*Math.sin(r/6))).toFixed(2)});
+});
+
+// FLIP: se mide la posición visible (aunque haya animación en curso) y se cancela antes del nuevo orden.
+function arrange(next,animate){
+ const first=tiles.map(n=>n.getBoundingClientRect());
+ for(const a of run)a.cancel();run.clear();
+ order=next;
+ const ordered=order ? rank.map(i=>tiles[i]) : tiles;
+ ordered.forEach((node,i)=>{ if(g.children[i]!==node) g.insertBefore(node,g.children[i]); });
+ const last=tiles.map(n=>n.getBoundingClientRect());
+ if(animate&&!reduce.matches)tiles.forEach((n,i)=>{
+   const x=first[i].left-last[i].left,y=first[i].top-last[i].top;
+   if(!x&&!y)return;
+   const a=n.animate([{transform:'translate('+x+'px,'+y+'px)'},{transform:'none'}],
+     {duration:560,easing:'cubic-bezier(.2,.8,.2,1)'});
+   run.add(a);a.onfinish=a.oncancel=()=>run.delete(a);
+ });
+ btns.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===order)));
+ estado.textContent=txt[order];
+}
+btns.forEach((b,i)=>b.addEventListener('click',()=>{if(i!==order)arrange(i,true)}));
+function settle(){for(const a of run)a.cancel();run.clear()}
+reduce.addEventListener('change',()=>{if(reduce.matches)settle()});
+addEventListener('keydown',e=>{if(e.key==='Escape')settle()});
+addEventListener('resize',settle);
+document.querySelector('.switch').hidden=false;ayuda.hidden=false;
+arrange(0,false);
+document.documentElement.classList.add('js');
+})();
+</script>
+</body>
+</html>
