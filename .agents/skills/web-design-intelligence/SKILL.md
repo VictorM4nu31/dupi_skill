@@ -3,7 +3,7 @@ name: web-design-intelligence
 description: Planea, diseña e implementa sitios de marca, landing pages y portafolios. Úsala para propuestas de dirección artística, páginas integradas y ajustes visuales o de interacción como un menú móvil. Excluye backend aislado, ERP especializado y 3D.
 license: MIT
 metadata:
-  version: "0.9.3"
+  version: "0.9.4"
   language: "es"
 ---
 
@@ -63,7 +63,7 @@ Resuelve destinos de enlaces y estados de interacción. No presentes formularios
 
 ## 5. Comprueba y entrega
 
-Verifica el recorrido principal, teclado y ancho estrecho cuando correspondan. Consulta [validación](references/validation.md) si necesitas elegir un método o diagnosticar un fallo. Distingue defectos funcionales, problemas visuales y preferencias. Corrige los fallos reproducibles; si una corrección especulativa no produce nueva evidencia, cambia el método o reporta la limitación en vez de iterar indefinidamente.
+Verifica el recorrido principal, teclado y ancho estrecho cuando correspondan. Si los saltos de línea transmiten significado, conserva los cortes del autor y distingue las continuaciones al ampliar el texto. Consulta [validación](references/validation.md) si necesitas elegir un método o diagnosticar un fallo. Distingue defectos funcionales, problemas visuales y preferencias. Corrige los fallos reproducibles; si una corrección especulativa no produce nueva evidencia, cambia el método o reporta la limitación en vez de iterar indefinidamente.
 
 Si la entrega se limita a un archivo, resume las decisiones en la respuesta. En los demás diseños nuevos usa [esta plantilla](assets/DESIGN.template.md) en el registro existente o crea `DESIGN.md` en la raíz. En un ajuste, actualiza sólo decisiones que realmente cambiaron; no crees un registro completo por rutina.
 

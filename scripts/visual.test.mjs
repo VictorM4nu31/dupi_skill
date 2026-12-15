@@ -71,6 +71,12 @@ test('Visual separa geometría, jerarquía y contraste en dos tamaños', {
   assert.equal(mobile.typography.h1ToParagraph,1);
   assert.equal(desktop.typography.h1ToParagraph,2);
   assert.equal(mobile.typography.clipped[0].id,'corto');
+  assert.equal(mobile.typography.lines[1].measurement.count,1);
+  const verse=await run('<!doctype html><style>p{font:20px monospace;width:9ch}@media(min-width:800px){p{width:30ch}}</style><p>El <b>patio</b> guarda<br>lluvia</p>');
+  const counts=verse.checks.filter(c=>c.id==='composición').map(c=>c.observed.typography.lines[0].measurement);
+  assert.deepEqual(counts.map(m=>m.count),[3,2]);
+  assert.ok(counts[1].longestPx>counts[0].longestPx);
+  assert.equal(counts[0].lastPx,counts[1].lastPx);
   assert.equal(mobile.colors.distinct,1);
   assert.ok(mobile.observations.includes('h1-sin-mayor-escala'));
   assert.ok(!desktop.observations.includes('h1-sin-mayor-escala'));

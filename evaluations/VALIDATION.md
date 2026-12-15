@@ -170,3 +170,9 @@ Pasaron las 30 pruebas con Chrome sin omisiones, check-package, quick_validate y
 ### 0.9.3 · Originalidad y comparación de composiciones
 
 Pasaron 30 de 30 pruebas con Chrome, los dos validadores de la skill y la revisión de integridad. Se comprobaron los ZIP y las sumas SHA-256 del evaluador. La prueba de patrones distingue bloques apilados de columnas sin alterar la clasificación de la secuencia. En [Pausa](results/mimo-093-pausa/README.md) se inspeccionaron dos páginas de MiMo y una referencia propia a seis anchos. La comparación inicial funciona con la skill y falla en el control. El resultado se limita a este encargo.
+
+### 0.9.4 · Tipografía y composición
+
+El [ejemplo Pausa](../.agents/skills/web-design-intelligence/assets/pausa.html) conserva las dos versiones del poema de la referencia anterior. En Chrome se probaron 28 combinaciones de siete anchos (320, 390, 746, 747, 1280, 1493 y 1494 px), dos tamaños raíz (16 y 32 px) y dos familias (Georgia y Arial en el título y los versos). La [prueba](../scripts/pausa.test.mjs) verifica los inicios de verso, la sangría de las continuaciones, el cambio de columnas, el ancho y los indicios de recorte. A 320 px se revisaron las capturas con [raíz de 16 px](results/pausa-094/pausa-root-16.png) y [raíz de 32 px](results/pausa-094/pausa-root-32.png). Es una sustitución CSS controlada, distinta del zoom de página y de una comprobación con tecnologías de asistencia.
+
+El modo visual aprobó el contraste de Pausa a 320 y 1280 px. Pasaron las 31 pruebas de la suite, los validadores quick_validate y agentskills validate y la comprobación del paquete. Se verificaron los dos ZIP y el inventario SHA-256 del evaluador. El ensayo es local y no incluye nuevas generaciones de MiMo.

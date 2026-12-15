@@ -1,6 +1,8 @@
 # Web Design Intelligence
 
-Versión 0.9.3 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
+Versión 0.9.4 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
+
+La 0.9.4 incluye [Pausa con tipografía adaptable](.agents/skills/web-design-intelligence/assets/pausa.html) y una [guía para componer con texto real](.agents/skills/web-design-intelligence/references/composition-responsive.md#componer-con-el-texto-real). La retícula cambia según el ancho disponible y el tamaño raíz. Cuando un verso continúa en otra línea, la sangría permite identificar dónde empieza el siguiente.
 
 La 0.9.3 incorpora una [revisión de propuestas intercambiables](.agents/skills/web-design-intelligence/references/art-direction.md#detectar-una-idea-intercambiable). El evaluador distingue cambios en la distribución de bloques aunque coincidan el orden del contenido y el título.
 
@@ -37,17 +39,17 @@ node --test scripts/*.test.mjs
 
 El comprobador valida el subconjunto de metadatos utilizado por este paquete, rutas relativas autocontenidas y la integridad del catálogo de evaluación. No es un parser YAML general, un validador completo de Agent Skills ni una prueba de calidad visual.
 
-La versión 0.9.3 pasó la validación de referencia con `agentskills validate .agents/skills/web-design-intelligence`. El [historial](evaluations/VALIDATION.md) identifica versiones y métodos.
+La versión 0.9.4 pasó la validación de referencia con `agentskills validate .agents/skills/web-design-intelligence`. El [historial](evaluations/VALIDATION.md) identifica versiones y métodos.
 
 ## Evaluador opcional para HTML local
 
-Desde la raíz, con Node 22 o posterior, instala las dependencias del evaluador. Para usarlo fuera del repositorio, genera una copia con `node scripts/build-cli.mjs`. El destino predeterminado es `dist/wdi-evaluator-0.9.3`. Puedes pasar otra carpeta nueva como argumento. La copia incluye el catálogo y los ejemplos necesarios para report, las versiones fijadas, un inventario SHA-256 y la [guía de instalación](scripts/README.md).
+Desde la raíz, con Node 22 o posterior, instala las dependencias del evaluador. Para usarlo fuera del repositorio, genera una copia con `node scripts/build-cli.mjs`. El destino predeterminado es `dist/wdi-evaluator-0.9.4`. Puedes pasar otra carpeta nueva como argumento. La copia incluye el catálogo y los ejemplos necesarios para report, las versiones fijadas, un inventario SHA-256 y la [guía de instalación](scripts/README.md).
 
 Para empaquetar ambas distribuciones por separado en Windows, ejecuta estos comandos después de generar la copia predeterminada en una carpeta dist limpia.
 
 ```powershell
-tar.exe -a -cf dist/wdi-evaluator-0.9.3.zip -C dist wdi-evaluator-0.9.3
-tar.exe -a -cf dist/web-design-intelligence-0.9.3.zip -C .agents/skills web-design-intelligence
+tar.exe -a -cf dist/wdi-evaluator-0.9.4.zip -C dist wdi-evaluator-0.9.4
+tar.exe -a -cf dist/web-design-intelligence-0.9.4.zip -C .agents/skills web-design-intelligence
 ```
 
 Para desarrollar y ejecutar las pruebas en el repositorio usa los siguientes comandos.
@@ -97,6 +99,8 @@ El modo visual espera las fuentes disponibles y solicita movimiento reducido. Em
 Para colores hexadecimales opacos el evaluador prueba mezclas sRGB con blanco o negro en pasos de 1 %. Selecciona el primer paso que supera o iguala el umbral usando luminancia linealizada. `suggestion` considera el texto de un par. `sharedColors` busca una propuesta para un valor presente en varios pares fallidos o para un texto que falla repetidamente sobre el mismo fondo. Conserva los umbrales de los pares aprobados que usan ese valor en el ancho examinado. `affectedNodes` cuenta elementos y `affectedPairs` cuenta combinaciones. Confirma en el CSS que compartan la misma variable antes de modificarla. Omite propuestas conjuntas cuando hay más de 200 grupos aprobados o fallidos. El informe muestra hasta 12 ejemplos por grupo. Los casos incompletos quedan fuera del cálculo.
 
 Las propuestas son independientes. Confirma qué variable CSS controla cada uso, prueba un cambio a la vez y vuelve a medir. El comando visual sólo lee la página.
+
+En el registro de composición, `typography.lines` estima las líneas de los primeros doce títulos o párrafos visibles con caja de bloque horizontal y sin columnas CSS propias. Cada `measurement` incluye el número de líneas con texto (`count`), la anchura de la más larga (`longestPx`) y la de la última (`lastPx`), en píxeles CSS. El valor es `null` cuando faltan fragmentos medibles o se superan 512 fragmentos en un bloque. No se almacena el texto. Las métricas describen la disposición antes de aplicar recortes. Revisa también `clipped` y la captura. Los superíndices, columnas heredadas del entorno o transformaciones pueden alterar el agrupamiento.
 
 ## Comparar diseños con el mismo navegador
 

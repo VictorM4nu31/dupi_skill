@@ -76,9 +76,42 @@ export function measureLayout() {
   const styles = text.map(el => getComputedStyle(el));
   const roles = new Map();
   const clipped = [];
+  const lines = [];
+  // Agrupa fragmentos en una misma línea aunque cambie el estilo dentro del texto.
+  function measureLines(el) {
+    const walker = document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    const fragments = [];
+    for (let node; (node=walker.nextNode());) {
+      if (!node.data.trim() || !visible(node.parentElement)) continue;
+      range.selectNodeContents(node);
+      for (const rect of range.getClientRects()) {
+        if (rect.width && rect.height) fragments.push(rect);
+        if (fragments.length > 512) return null;
+      }
+    }
+    const rows = [];
+    for (const rect of fragments.sort((a,b)=>a.top-b.top)) {
+      const previous = rows.at(-1);
+      if (!previous || previous.bottom-rect.top < Math.min(previous.height,rect.height)/2) {
+        rows.push({left:rect.left,right:rect.right,bottom:rect.bottom,height:rect.height});
+      } else {
+        previous.left = Math.min(previous.left,rect.left);
+        previous.right = Math.max(previous.right,rect.right);
+      }
+    }
+    if (!rows.length) return null;
+    const widths = rows.map(row=>row.right-row.left);
+    return {count:rows.length, longestPx:Math.round(Math.max(...widths)), lastPx:Math.round(widths.at(-1))};
+  }
   for (const [i, el] of text.entries()) {
     const role = el.localName;
     const style = styles[i];
+    if (lines.length < limit && /^(h[1-6]|p)$/.test(role) &&
+        style.display==='block' && style.writingMode==='horizontal-tb' &&
+        style.columnCount==='auto' && style.columnWidth==='auto') {
+      lines.push({role,id:el.id,index:i,measurement:measureLines(el)});
+    }
     if (!roles.has(role)) roles.set(role, []);
     roles.get(role).push(parseFloat(style.fontSize));
     const clipX = ['hidden','clip'].includes(style.overflowX) && el.scrollWidth > el.clientWidth + 1;
@@ -118,7 +151,7 @@ export function measureLayout() {
       elements:text.length, sizes, families:frequencies(styles.map(s => s.fontFamily)),
       weights:frequencies(styles.map(s => s.fontWeight)),
       h1ToParagraph:sizes.p?.median && sizes.h1 ? Number((sizes.h1.median / sizes.p.median).toFixed(2)) : null,
-      clippedCount:clipped.length, clipped:clipped.slice(0, limit)
+      lines, clippedCount:clipped.length, clipped:clipped.slice(0, limit)
     },
     colors:frequencies(styles.map(s => s.color)),
     observations
