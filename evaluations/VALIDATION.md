@@ -162,3 +162,7 @@ El [ensayo del flujo breve](results/mimo-091b-tintas/README.md) terminó en 585 
 ### Dirección artística · Pliegue · 14 de diciembre de 2026
 
 La [muestra de encuadernación](../.agents/skills/web-design-intelligence/assets/pliegue.html) prueba un criterio de escala con tres ilustraciones propias. Revisé en Chrome la vista inicial a 1280 px y 320 px. Ajusté el salto del título móvil para agrupar «a la vista». La [prueba](../scripts/pliegue.test.mjs) verifica el cambio de escala, la conservación del SVG, el foco, el ancho y la presentación sin JavaScript. Pasaron 30 de 30 pruebas. El ejemplo fue creado directamente para la guía. Queda por evaluar si MiMo aplica el criterio en otro encargo y si los visitantes identifican mejor las diferencias.
+
+### 0.9.2 · Dirección artística
+
+Pasaron las 30 pruebas con Chrome sin omisiones, check-package, quick_validate y agentskills validate. Se comprobó la integridad de los dos ZIP y las sumas SHA-256 del evaluador. En [Umbral](results/mimo-092-umbral/README.md), MiMo activó la skill y leyó la guía en las dos sesiones con el paquete. La propuesta revisada separó la exploración de la apertura de la ficha. Persiste un supuesto sobre el encuadre de fotografías pendientes. El ensayo de texto no demuestra una mejora visual.

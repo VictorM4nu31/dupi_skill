@@ -3,7 +3,7 @@ name: web-design-intelligence
 description: Planea, diseña e implementa sitios de marca, landing pages y portafolios. Úsala para propuestas de dirección artística, páginas integradas y ajustes visuales o de interacción como un menú móvil. Excluye backend aislado, ERP especializado y 3D.
 license: MIT
 metadata:
-  version: "0.9.1"
+  version: "0.9.2"
   language: "es"
 ---
 
@@ -54,6 +54,8 @@ Para diseño nuevo, describe en pocas frases la dirección elegida: rasgo del co
 Define el orden de secciones por las preguntas del visitante, la acción principal y las pruebas disponibles. Elige retícula, tipografía, color e imágenes en conjunto. Si al sustituir la marca y los títulos la propuesta sirve igual para otro oficio, revisa la pieza principal con material específico del proyecto. Respeta los patrones compartidos de una identidad existente. Ninguna paleta, fuente, bento, hero o estilo minimalista es un resultado obligatorio.
 
 Para una propuesta, entrega la dirección y la estructura y termina antes de editar archivos. Para un ajuste, cambia y prueba el comportamiento solicitado. Para implementaciones de página o diseño, completa una ruta antes de multiplicar páginas. Reutiliza componentes donde su función lo justifique. Mantén la fuente de verdad de tokens en los estilos o sistema existente. Un registro de diseño explica decisiones y enlaza archivos; no replica el CSS.
+
+Antes de entregar un concepto, comprueba que el primer plano, la acción y la versión móvil describan una misma experiencia. Si depende de recursos pendientes, indica qué es provisional y cómo adaptarás la decisión al recibirlos.
 
 Resuelve destinos de enlaces y estados de interacción. No presentes formularios sin backend como envíos exitosos. Para prototipos, identifica la simulación y conserva una salida clara hacia la acción real cuando exista.
 

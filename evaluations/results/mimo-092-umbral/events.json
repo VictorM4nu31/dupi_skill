@@ -1,0 +1,39 @@
+{
+  "with-skill": {
+    "tools": [
+      {
+        "tool": "skill",
+        "status": "completed",
+        "target": "web-design-intelligence"
+      },
+      {
+        "tool": "read",
+        "status": "completed",
+        "target": "art-direction.md"
+      }
+    ],
+    "words": 146,
+    "finish": "stop"
+  },
+  "without-skill": {
+    "tools": [],
+    "words": 155,
+    "finish": "stop"
+  },
+  "revised": {
+    "tools": [
+      {
+        "tool": "skill",
+        "status": "completed",
+        "target": "web-design-intelligence"
+      },
+      {
+        "tool": "read",
+        "status": "completed",
+        "target": "art-direction.md"
+      }
+    ],
+    "words": 148,
+    "finish": "stop"
+  }
+}

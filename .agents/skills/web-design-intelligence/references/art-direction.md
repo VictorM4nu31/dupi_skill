@@ -20,6 +20,12 @@ Para una identidad abierta, parte de una pieza real o de un ejemplo autorizado. 
 3. Cuando haya dos lecturas plausibles, ensáyalas con la misma pieza y el mismo texto. Cambia el punto de entrada, el encuadre o la escala. Escoge según lo que permita hacer cada composición. Basta un boceto para descartar una opción.
 4. Revisa el resultado a tamaño real. Si el detalle desaparece, cambia su escala o recorte. Si la pieza eclipsa la tarea, acerca el control o elimina una distracción. Comprueba otra vez el mismo detalle. Conserva la alternativa sólo si resuelve otra necesidad.
 
+Si falta el material que sostiene la idea, separa el recurso provisional de la obra final. Formula como hipótesis el encuadre, la luz o la textura que necesitas. Explica qué revisarás al recibir los originales y qué harás si difieren. Para comparar tomas desde posiciones distintas, por ejemplo, conserva los encuadres completos y alinea los pies en lugar de superponer imágenes que no coinciden.
+
+Cuando la primera idea sea una asociación habitual, ensaya otra que nazca de un rasgo físico del sujeto. Por ejemplo, para una serie de cerámica, compara ordenar por fecha con alinear los perfiles a partir del borde de cada vasija. Elige la lectura que ayude a responder la pregunta del visitante y entrega sólo la opción elegida si pidió una dirección.
+
+En una pieza interactiva, distingue explorar de elegir. Un cambio de foco o de puntero puede anticipar un detalle. Reserva la apertura de una ficha para una activación deliberada mediante enlace o botón y conserva esa acción en pantallas táctiles.
+
 ### Ejercicio opcional de escala
 
 Abre [Pliegue](../assets/pliegue.html) sin conexión. En «Comparar», los lomos alineados y los orificios a la misma altura permiten contrastar la trayectoria del hilo. En «Ver detalle», sigue los seis travesaños de Escalera a 320 px. Las dos vistas usan los mismos dibujos y pies. Prueba a identificar la costura sin recurrir al color de la cubierta.
