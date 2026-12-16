@@ -1,6 +1,8 @@
 # Web Design Intelligence
 
-Versión 0.9.5 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
+Versión 0.9.6 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
+
+La 0.9.6 amplía la [guía de diversidad visual](.agents/skills/web-design-intelligence/references/art-direction.md#diversidad-visual-con-el-mismo-contenido). En [Ronda](.agents/skills/web-design-intelligence/assets/ronda.html) puedes comparar tres formas de organizar la misma cartelera. El [ensayo con MiMo](evaluations/results/mimo-096-ronda/README.md) se conserva aparte.
 
 La 0.9.5 permite comparar por tarea el paquete completo, el núcleo y el control en el evaluador independiente. El [informe de evaluación](evaluations/results/mimo-095-ronda/README.md) separa la repetición de mediciones históricas del ensayo nuevo. La nueva función de revisión de Pausa se usa desde el repositorio.
 
@@ -41,17 +43,17 @@ node --test scripts/*.test.mjs
 
 El comprobador valida el subconjunto de metadatos utilizado por este paquete, rutas relativas autocontenidas y la integridad del catálogo de evaluación. No es un parser YAML general, un validador completo de Agent Skills ni una prueba de calidad visual.
 
-La versión 0.9.5 pasó la validación de referencia con `agentskills validate .agents/skills/web-design-intelligence`. El [historial](evaluations/VALIDATION.md) identifica versiones y métodos.
+La versión 0.9.6 pasó la validación de referencia con `agentskills validate .agents/skills/web-design-intelligence`. El [historial](evaluations/VALIDATION.md) identifica versiones y métodos.
 
 ## Evaluador opcional para HTML local
 
-Desde la raíz, con Node 22 o posterior, instala las dependencias del evaluador. Para usarlo fuera del repositorio, genera una copia con `node scripts/build-cli.mjs`. El destino predeterminado es `dist/wdi-evaluator-0.9.5`. Puedes pasar otra carpeta nueva como argumento. La copia incluye el catálogo y los ejemplos necesarios para report, las versiones fijadas, un inventario SHA-256 y la [guía de instalación](scripts/README.md).
+Desde la raíz, con Node 22 o posterior, instala las dependencias del evaluador. Para usarlo fuera del repositorio, genera una copia con `node scripts/build-cli.mjs`. El destino predeterminado es `dist/wdi-evaluator-0.9.6`. Puedes pasar otra carpeta nueva como argumento. La copia incluye el catálogo y los ejemplos necesarios para report, las versiones fijadas, un inventario SHA-256 y la [guía de instalación](scripts/README.md).
 
 Para empaquetar ambas distribuciones por separado en Windows, ejecuta estos comandos después de generar la copia predeterminada en una carpeta dist limpia.
 
 ```powershell
-tar.exe -a -cf dist/wdi-evaluator-0.9.5.zip -C dist wdi-evaluator-0.9.5
-tar.exe -a -cf dist/web-design-intelligence-0.9.5.zip -C .agents/skills web-design-intelligence
+tar.exe -a -cf dist/wdi-evaluator-0.9.6.zip -C dist wdi-evaluator-0.9.6
+tar.exe -a -cf dist/web-design-intelligence-0.9.6.zip -C .agents/skills web-design-intelligence
 ```
 
 Para desarrollar y ejecutar las pruebas en el repositorio usa los siguientes comandos.
@@ -144,6 +146,8 @@ El modo `report` resume las dos condiciones de un caso preparado. La revisión d
 Para comparar modelos en el repositorio de desarrollo, usa `node scripts/prepare-pilot.mjs perfil-r1 --core`. El [protocolo de la matriz](evaluations/PROTOCOL.md#matriz-de-modelos) explica cómo registrar las tres condiciones y resumir los resultados. La preparación no consume llamadas a modelos.
 
 ## Ejemplos interactivos
+
+En [Ronda](.agents/skills/web-design-intelligence/assets/ronda.html), elige «Por hora» para localizar la primera función libre, «Por película» para recorrer títulos por orden alfabético y «Por sala» para ver la programación de cada espacio. Activa «Ver en gris» y comprueba qué diferencias de jerarquía y agrupación se mantienen. La versión sin JavaScript conserva los horarios y enlaces.
 
 En [Pausa](evaluations/results/mimo-093-pausa/reference/index.html), alterna el marcado de cortes de verso. Es una referencia del repositorio para el [ensayo editorial con MiMo](evaluations/results/mimo-093-pausa/README.md). Los originales generados se conservan por separado.
 

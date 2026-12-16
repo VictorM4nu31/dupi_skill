@@ -33,7 +33,8 @@ export function parseReply(text){
   return {html,fenced,extraText:block?!!body.slice(block[0].length).trim():false};
 }
 
-export function runRonda(folder,source,execute=generate){
+export function runRonda(folder,source,execute=generate,selected=conditions){
+  if(!selected.length || selected.some(name=>!conditions.includes(name))) throw Error('Condición de Ronda desconocida');
   const file=join(folder,'attempts.json');
   const record=JSON.parse(readFileSync(file,'utf8'));
   const version=readFileSync(join(source,'SKILL.md'),'utf8').match(/^  version: "([^"]+)"/m)?.[1];
@@ -43,7 +44,7 @@ export function runRonda(folder,source,execute=generate){
     throw Error('Espera indicada por el proveedor hasta '+new Date(last.timestamp+last.retryAfterMs).toISOString());
   }
   const attempt='r'+(1+Math.max(1,...record.attempts.map(a=>Number(a.attempt?.slice(1)??1))));
-  for(const condition of conditions){
+  for(const condition of selected){
     const output=join(folder,condition,'index.html');
     if(record.attempts.some(a=>a.condition===condition&&a.status==='completed')){
       if(!existsSync(output)) throw Error('Falta el HTML registrado en '+condition);
@@ -87,12 +88,15 @@ export function runRonda(folder,source,execute=generate){
 }
 
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
-  const folder=join(root,'evaluations/results/mimo-095-ronda');
+  const version=process.argv[3]??'0.9.5';
+  if(!['0.9.5','0.9.6'].includes(version)) throw Error('Versión de Ronda desconocida');
+  const folder=join(root,'evaluations/results',version==='0.9.5'?'mimo-095-ronda':'mimo-096-ronda');
+  const selected=version==='0.9.5'?conditions:['with-skill'];
   const run=process.argv[2]==='--run';
   if(!run&&process.argv[2]!=='--inspect') throw Error('Usa --run para MiMo o --inspect para inspección local');
-  const result=run?runRonda(folder,join(root,'.agents/skills',skill)):null;
+  const result=run?runRonda(folder,join(root,'.agents/skills',skill),generate,selected):null;
   if(result?.status==='blocked'){console.error(result);process.exitCode=2}
-  for(const name of conditions){
+  for(const name of selected){
     const dir=join(folder,name);
     if(!existsSync(join(dir,'index.html'))){console.log(name,'sin HTML');continue}
     const child=spawnSync(process.execPath,[join(root,'scripts/inspect-ronda.mjs'),dir],{stdio:'inherit'});

@@ -46,4 +46,11 @@ test('Ronda se detiene ante cuota, respeta la espera y conserva entregas previas
   runRonda(folder,source,simulate);
   assert.deepEqual(calls,['without-skill','with-skill','with-skill','core-only']);
   assert.equal(read().attempts.filter(a=>a.status==='completed').length,3);
+  assert.throws(()=>runRonda(folder,source,simulate,['otra']),/desconocida/);
+  const repeat=mkdtempSync(join(tmpdir(),'ronda-repeat-'));
+  t.after(()=>rmSync(repeat,{recursive:true,force:true}));
+  writeFileSync(join(repeat,'attempts.json'),JSON.stringify({...read(),attempts:[]}));
+  calls.length=0;
+  runRonda(repeat,source,simulate,['with-skill']);
+  assert.deepEqual(calls,['with-skill']);
 });

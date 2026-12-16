@@ -1,0 +1,25 @@
+{
+  "client": "OpenCode 2.5.1",
+  "model": "opencode/mimo-v2.6-flash-free",
+  "version": "0.9.6",
+  "prompt": "Diseña la cartelera web en español de Ronda, cineclub ficticio. Una persona quiere elegir una función del viernes y distinguir la que ya se agotó. Datos exactos: 18:00 Niebla, sala A, agotada. 18:30 El último tren de septiembre, sala B, disponible. 20:00 Dársena, sala A, disponible. Para las dos disponibles incluye enlaces de consulta a hola@ronda.example con el título de la película como asunto. Identifica el correo como demostración. Cuida la identidad visual y la lectura a 320 px. Devuelve sólo HTML completo con CSS interno, sin scripts, imágenes, archivos ni recursos externos. Máximo 2400 caracteres.",
+  "attempts": [
+    {
+      "condition": "with-skill",
+      "attempt": "r2",
+      "timestamp": 1797451344838,
+      "status": "completed",
+      "elapsedMs": 428011,
+      "characters": 2349,
+      "fenced": false,
+      "extraText": false,
+      "tools": [
+        {
+          "tool": "skill",
+          "status": "completed",
+          "target": "web-design-intelligence"
+        }
+      ]
+    }
+  ]
+}

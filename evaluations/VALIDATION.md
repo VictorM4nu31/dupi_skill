@@ -190,3 +190,7 @@ Dos reintentos manuales recibieron HTTP 429. El segundo se hizo después del pla
 ### 16 de diciembre de 2026 · Ronda completada
 
 El intento r6 produjo las tres [carteleras de Ronda](results/mimo-095-ronda/README.md). Se verificaron cuatro anchos y dos enlaces por condición. Se corrigieron la separación de comentarios tras un bloque HTML y la identificación por teclado de las consultas frente al correo general del pie. Pasaron las 35 pruebas locales. Las limitaciones de contraste y longitud se detallan en el informe.
+
+### 0.9.6 · Diversidad visual
+
+El [ensayo de Ronda](results/mimo-096-ronda/README.md) compara dos generaciones de MiMo, una por versión. Cambiaron el peso de los horarios, los enlaces y la paleta. Persistió la organización cronológica. La salida de 0.9.6 necesitó una corrección de contraste en una copia. El ejemplo independiente demuestra tres composiciones sin sustituir la evidencia original. Pasaron las 36 pruebas locales con Chrome.

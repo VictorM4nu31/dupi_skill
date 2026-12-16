@@ -75,6 +75,24 @@ No uses radios, degradados o tipografías populares como detectores de mala cali
 
 Cuando uses una referencia externa, registra URL, fecha, principio observado y adaptación. No afirmes haber visto el sitio si sólo leíste una descripción. La referencia visual no demuestra usabilidad.
 
+## Diversidad visual con el mismo contenido
+
+Antes de diseñar, distingue lo que pide el encargo de lo que asocias por costumbre al sector. Una marca puede exigir una paleta concreta. Una categoría de negocio por sí sola deja abiertas muchas decisiones.
+
+1. Mantén la misma información, disponibilidad, acciones y restricciones en las alternativas. Si hay propuestas anteriores, observa qué patrón se repite. Sin acceso a ellas, evita afirmar que la nueva es diferente de trabajos que no has visto.
+2. Cambia la pregunta de entrada. En una feria, buscar un oficio favorece un índice agrupado por técnica. Localizar el puesto más cercano favorece un plano con los accesos documentados. Sin ubicaciones fiables, descarta el plano.
+3. Transforma la estructura antes de decorar. Decide qué dato ocupa más espacio, qué elementos se leen juntos y qué ritmo establece su repetición. Lleva el criterio a la tipografía y al espacio entre grupos. Elige después un contraste cromático que refuerce la lectura.
+4. Compara en gris y a escala pequeña. Si las mismas cajas y el mismo titular siguen ocupando el mismo lugar, identifica qué aporta cada alternativa. Para encargos de diversidad estructural, reconsidera una de ellas si sólo cambia el acabado.
+5. Repite la tarea a ancho estrecho. Al apilar columnas conserva la diferencia mediante el orden, la agrupación o el énfasis. Descarta una variante que esconda el estado, pierda legibilidad o necesite datos inventados. Si se pidió una sola página, entrega únicamente la elegida.
+
+Si superpones texto a una trama, comprueba el contraste sobre cada tono que lo atraviesa. Cuando el verificador no resuelva el fondo, calcula los extremos conocidos o coloca una superficie uniforme bajo el texto. Revisa también si las acciones conservan proporción con su etiqueta al ensanchar la ventana.
+
+Cuando se comparen variaciones de una misma marca, mantén los rasgos aprobados y los controles conocidos. Registra la razón de las excepciones. Una vista operativa puede necesitar la misma estructura en todas sus rutas.
+
+### Ejercicio de comparación
+
+En [Ronda](../assets/ronda.html), busca la primera función disponible, luego una película por su título y por último las funciones de una sola sala. Alterna la vista para cada tarea y activa «Ver en gris». Observa qué información deja de competir por atención, qué distancia separa las alternativas y cuánto tienes que desplazarte en móvil. Usa las preguntas en tu proyecto sin copiar la identidad del ejemplo.
+
 ## Diferenciación entre propuestas
 
 Compara diseños sólo cuando el encargo requiera distinguir propuestas o mantener una identidad. Si está instalado el evaluador WDI 0.9 y tienes dos HTML locales de confianza, ejecuta `node scripts/design.mjs compare a.html b.html --scope cross-project --widths 390,1440`. Para rutas de una misma marca usa `--scope same-site`. Si las relaciones son distintas, separa las comparaciones.
