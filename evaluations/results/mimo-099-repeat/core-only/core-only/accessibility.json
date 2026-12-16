@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "mode": "accessibility",
+  "file": "evaluations/results/mimo-099-repeat/core-only/core-only/index.html",
+  "browser": "159.0.8154.107",
+  "widths": [
+    320,
+    1280
+  ],
+  "status": "pendiente",
+  "checks": [
+    {
+      "id": "axe",
+      "width": 320,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "engine": "4.10.3",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "impact": "serious",
+            "targets": [
+              [
+                ".kicker"
+              ],
+              [
+                "h1"
+              ],
+              [
+                ".lede"
+              ],
+              [
+                "h2"
+              ],
+              [
+                "article:nth-child(1) > .no"
+              ],
+              [
+                "article:nth-child(1) > h3"
+              ],
+              [
+                "article:nth-child(1) > .price"
+              ],
+              [
+                "article:nth-child(1) > .price > span"
+              ],
+              [
+                "article:nth-child(1) > dl > dt:nth-child(1)"
+              ],
+              [
+                "article:nth-child(1) > dl > dd:nth-child(2)"
+              ],
+              [
+                "article:nth-child(1) > dl > dt:nth-child(3)"
+              ],
+              [
+                "article:nth-child(1) > dl > dd:nth-child(4)"
+              ],
+              [
+                "article:nth-child(2) > .no"
+              ],
+              [
+                "article:nth-child(2) > h3"
+              ],
+              [
+                "article:nth-child(2) > .price"
+              ],
+              [
+                "article:nth-child(2) > .price > span"
+              ],
+              [
+                "article:nth-child(2) > dl > dt:nth-child(1)"
+              ],
+              [
+                "article:nth-child(2) > dl > dd:nth-child(2)"
+              ],
+              [
+                "article:nth-child(2) > dl > dt:nth-child(3)"
+              ],
+              [
+                "article:nth-child(2) > dl > dd:nth-child(4)"
+              ],
+              [
+                "article:nth-child(3) > .no"
+              ],
+              [
+                "article:nth-child(3) > h3"
+              ],
+              [
+                "article:nth-child(3) > .price"
+              ],
+              [
+                "article:nth-child(3) > .price > span"
+              ],
+              [
+                "article:nth-child(3) > dl > dt:nth-child(1)"
+              ],
+              [
+                "article:nth-child(3) > dl > dd:nth-child(2)"
+              ],
+              [
+                "article:nth-child(3) > dl > dt:nth-child(3)"
+              ],
+              [
+                "article:nth-child(3) > dl > dd:nth-child(4)"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "revisión-manual",
+      "width": 320,
+      "method": "axe",
+      "status": "pendiente",
+      "observed": [
+        "color-contrast"
+      ]
+    },
+    {
+      "id": "axe",
+      "width": 1280,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "engine": "4.10.3",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "impact": "serious",
+            "targets": [
+              [
+                ".kicker"
+              ],
+              [
+                "h1"
+              ],
+              [
+                ".lede"
+              ],
+              [
+                "h2"
+              ],
+              [
+                "article:nth-child(1) > .no"
+              ],
+              [
+                "article:nth-child(1) > h3"
+              ],
+              [
+                "article:nth-child(1) > .price"
+              ],
+              [
+                "article:nth-child(1) > .price > span"
+              ],
+              [
+                "article:nth-child(1) > dl > dt:nth-child(1)"
+              ],
+              [
+                "article:nth-child(1) > dl > dd:nth-child(2)"
+              ],
+              [
+                "article:nth-child(1) > dl > dt:nth-child(3)"
+              ],
+              [
+                "article:nth-child(1) > dl > dd:nth-child(4)"
+              ],
+              [
+                "article:nth-child(2) > .no"
+              ],
+              [
+                "article:nth-child(2) > h3"
+              ],
+              [
+                "article:nth-child(2) > .price"
+              ],
+              [
+                "article:nth-child(2) > .price > span"
+              ],
+              [
+                "article:nth-child(2) > dl > dt:nth-child(1)"
+              ],
+              [
+                "article:nth-child(2) > dl > dd:nth-child(2)"
+              ],
+              [
+                "article:nth-child(2) > dl > dt:nth-child(3)"
+              ],
+              [
+                "article:nth-child(2) > dl > dd:nth-child(4)"
+              ],
+              [
+                "article:nth-child(3) > .no"
+              ],
+              [
+                "article:nth-child(3) > h3"
+              ],
+              [
+                "article:nth-child(3) > .price"
+              ],
+              [
+                "article:nth-child(3) > .price > span"
+              ],
+              [
+                "article:nth-child(3) > dl > dt:nth-child(1)"
+              ],
+              [
+                "article:nth-child(3) > dl > dd:nth-child(2)"
+              ],
+              [
+                "article:nth-child(3) > dl > dt:nth-child(3)"
+              ],
+              [
+                "article:nth-child(3) > dl > dd:nth-child(4)"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "revisión-manual",
+      "width": 1280,
+      "method": "axe",
+      "status": "pendiente",
+      "observed": [
+        "color-contrast"
+      ]
+    }
+  ]
+}

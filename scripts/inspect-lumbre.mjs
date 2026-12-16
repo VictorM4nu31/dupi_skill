@@ -62,10 +62,12 @@ export async function checkPage(page){
 
 async function main(){
   const destination=process.argv[2]?resolve(process.argv[2]):base;
+  const selected=process.argv[3]?[process.argv[3]]:conditions;
+  if(!selected.every(c=>conditions.includes(c)))throw Error('Condición desconocida');
   const {chromium}=await import('playwright');
   const browser=await chromium.launch({executablePath:process.env.WDI_BROWSER||undefined});
   try{
-    for(const condition of conditions){
+    for(const condition of selected){
       const dir=join(destination,condition,condition);
       const file=join(dir,'index.html');
       if(!existsSync(file)){console.log(condition,'pendiente');process.exitCode=2;continue}

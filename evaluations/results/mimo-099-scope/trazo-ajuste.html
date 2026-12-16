@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Trazo · Ordena la información de tus servicios antes de crear tu web (demo)</title>
+<meta name="description" content="Demo de Trazo: sesión de diagnóstico, mapa de contenido y propuesta de estructura para consultores y pequeños estudios. Sin desarrollo web ni formulario de contacto.">
+<style>
+:root{
+  --papel:#F7F4EE;
+  --papel-2:#EFEAE1;
+  --blanco:#FFFFFF;
+  --tinta:#1F2328;
+  --tinta-media:#565C64;
+  --linea:#D6D0C4;
+  --acento:#B3271E;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans",Arial,sans-serif;
+  --serif:ui-serif,Georgia,Cambria,"Times New Roman",Times,serif;
+  --ancho:68rem;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papel);
+  color:var(--tinta);
+  font-family:var(--sans);
+  font-size:1rem;
+  line-height:1.65;
+}
+img,svg{max-width:100%}
+
+:where(a,button):focus-visible{
+  outline:3px solid var(--acento);
+  outline-offset:3px;
+  border-radius:2px;
+}
+
+.caja{width:min(100% - 2rem,var(--ancho));margin-inline:auto}
+
+/* Saltar al contenido */
+.salta{position:absolute;left:-9999px;top:0}
+.salta:focus{
+  left:.75rem;top:.75rem;z-index:20;
+  background:var(--tinta);color:var(--papel);
+  padding:.6rem 1rem;border-radius:3px;
+  font-weight:600;text-decoration:none;
+}
+
+/* Aviso de demostración */
+.aviso{background:var(--tinta);color:var(--papel);font-size:.875rem;line-height:1.5}
+.aviso .caja{display:flex;gap:.75rem;align-items:flex-start;padding-block:.7rem}
+.aviso-et{
+  flex:none;margin-top:.15rem;
+  border:1px solid var(--papel);border-radius:999px;
+  padding:.05rem .55rem;
+  font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+}
+.aviso p{margin:0}
+
+/* Cabecera */
+.cabecera{border-bottom:1px solid var(--linea);background:var(--papel)}
+.cabecera-in{
+  display:flex;flex-wrap:wrap;justify-content:space-between;
+  gap:.75rem 1.5rem;row-gap:1rem;padding-block:1rem;
+}
+.marca{display:flex;flex-direction:column;gap:.15rem;text-decoration:none;color:inherit}
+.marca-nom{font-family:var(--serif);font-size:1.5rem;font-weight:700;letter-spacing:-.01em}
+.marca-lema{font-size:.8125rem;line-height:1.45;color:var(--tinta-media);max-width:34ch}
+.nav ul{
+  display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;
+  list-style:none;margin:0;padding:0;font-size:.9375rem;
+}
+.nav a{
+  color:var(--tinta);text-decoration:underline;
+  text-decoration-thickness:1px;text-underline-offset:.25em;
+  text-decoration-color:var(--linea);
+  padding-block:.15rem;
+}
+.nav a:hover{color:var(--acento);text-decoration-color:var(--acento)}
+
+/* Encabezado y acciones */
+.rotulo{
+  display:flex;align-items:center;gap:.6rem;
+  margin:0 0 .75rem;
+  font-size:.75rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--tinta-media);
+}
+.rotulo .num{
+  font-family:var(--serif);font-size:1.0625rem;font-weight:700;
+  letter-spacing:0;color:var(--acento);
+}
+h1{
+  font-size:clamp(1.9rem,1.15rem + 3.2vw,3.25rem);
+  line-height:1.08;letter-spacing:-.02em;
+  margin:.5rem 0 1rem;max-width:22ch;
+  text-wrap:balance;overflow-wrap:break-word;
+}
+h2{
+  font-size:clamp(1.5rem,1.15rem + 1.5vw,2.15rem);
+  line-height:1.15;letter-spacing:-.015em;
+  margin:0 0 .75rem;text-wrap:balance;
+}
+h3{font-size:1.0625rem;line-height:1.35;margin:0 0 .35rem}
+.lead{
+  font-size:clamp(1.05rem,1rem + .3vw,1.25rem);
+  line-height:1.6;max-width:58ch;margin:0;
+}
+.lead-sm{font-size:1.0625rem}
+.nota{
+  font-size:.9375rem;color:var(--tinta-media);
+  max-width:56ch;margin:1.25rem 0 0;
+}
+.acciones{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.35rem;margin-top:1.6rem}
+.boton{
+  display:inline-block;background:var(--tinta);color:var(--papel);
+  padding:.8rem 1.35rem;border-radius:3px;
+  font-weight:600;font-size:1rem;text-decoration:none;
+  transition:background-color .15s ease;
+}
+.boton:hover{background:var(--acento)}
+.enlace-sec{font-weight:600;color:var(--tinta);text-underline-offset:.25em}
+.enlace-sec:hover{color:var(--acento)}
+
+/* Hero */
+.hero{padding-block:clamp(2.25rem,5vw,3.75rem)}
+
+/* Gráfico propio: disperso → documento */
+.fig{margin:2.75rem 0 0;container-type:inline-size}
+.trazo{display:grid;gap:1.1rem;justify-items:center}
+.trazo-notas{
+  display:flex;flex-wrap:wrap;justify-content:center;
+  gap:.5rem;max-width:26rem;
+}
+.chip{
+  background:var(--blanco);border:1px solid var(--linea);border-radius:3px;
+  padding:.3rem .6rem;font-size:.8125rem;color:var(--tinta-media);
+  transform:rotate(-1.5deg);
+}
+.chip:nth-child(2n){transform:rotate(1.5deg)}
+.chip:nth-child(3n){transform:rotate(-.5deg)}
+.trazo-flecha{display:flex;color:var(--acento);transform:rotate(90deg)}
+.trazo-doc{
+  width:100%;max-width:22rem;list-style:none;margin:0;
+  background:var(--blanco);border:1px solid var(--linea);border-radius:4px;
+  padding:.8rem;display:grid;gap:.65rem;
+}
+.trazo-doc li{display:flex;align-items:center;gap:.65rem}
+.trazo-n{
+  flex:none;width:1.4rem;height:1.4rem;border-radius:50%;
+  background:var(--tinta);color:var(--papel);
+  display:grid;place-items:center;
+  font-size:.75rem;font-weight:700;line-height:1;
+}
+.trazo-barras{flex:1;min-width:0;display:grid;gap:.3rem}
+.barra{display:block;height:.5rem;border-radius:2px;background:var(--linea)}
+.barra-corta{width:58%}
+.fig figcaption{
+  margin-top:.85rem;font-size:.875rem;color:var(--tinta-media);
+  text-align:center;
+}
+@container (min-width:560px){
+  .trazo{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:1.5rem;justify-items:stretch}
+  .trazo-notas{max-width:none;justify-content:flex-start}
+  .trazo-flecha{transform:none;justify-content:center}
+  .trazo-doc{max-width:none}
+}
+
+/* Secciones */
+.seccion{
+  border-top:1px solid var(--linea);
+  padding-block:clamp(2.5rem,6vw,4.25rem);
+  scroll-margin-top:.5rem;
+}
+.seccion .lead{margin-top:0}
+
+/* Lista numerada (oferta) */
+.lista-num{counter-reset:etapa;list-style:none;margin:1.6rem 0 0;padding:0;display:grid;gap:1.25rem;max-width:62ch}
+.lista-num li{display:flex;gap:1rem;border-top:1px solid var(--linea);padding-top:1.1rem;min-width:0}
+.lista-num li::before{
+  counter-increment:etapa;
+  content:counter(etapa,decimal-leading-zero);
+  flex:none;min-width:1.9rem;
+  font-family:var(--serif);font-size:1.375rem;font-weight:700;
+  line-height:1.3;color:var(--acento);
+}
+.lista-num li > div{min-width:0}
+.lista-num p{margin:0;color:var(--tinta)}
+
+/* Lo que no incluye */
+.excluye{
+  margin-top:1.75rem;padding-top:1.1rem;
+  border-top:2px dashed var(--tinta-media);
+  max-width:62ch;
+}
+.excluye h3{margin-bottom:.5rem}
+.excluye p{margin:0;color:var(--tinta-media);font-size:.9375rem}
+
+/* Para quién: dos columnas */
+.dos{display:grid;gap:2rem;margin-top:1.75rem}
+@media (min-width:720px){
+  .dos{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem}
+}
+.caja-lista{border-top:2px solid var(--tinta);padding-top:1rem;min-width:0}
+.caja-lista + .caja-lista{border-top-style:dashed;border-top-color:var(--tinta-media)}
+.caja-lista h3{font-size:1rem;letter-spacing:.02em}
+.marcas{list-style:none;margin:.75rem 0 0;padding:0;display:grid;gap:.65rem}
+.marcas li{position:relative;padding-left:1.55rem}
+.marcas li::before{
+  content:"";position:absolute;left:0;top:.5em;
+  width:.6rem;height:.6rem;background:var(--acento);
+}
+.marcas-no li::before{background:transparent;border:2px solid var(--tinta-media)}
+
+/* Entregables */
+.entrega{display:grid;gap:2rem;margin-top:1.75rem;align-items:start}
+@media (min-width:900px){
+  .entrega{grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem}
+}
+.entrega-txt{min-width:0}
+.doc{margin:0;min-width:0}
+.doc-hoja{
+  background:var(--blanco);border:1px solid var(--linea);border-radius:4px;
+  padding:1.35rem 1.35rem 1.5rem;box-shadow:8px 8px 0 var(--papel-2);
+}
+.doc-tit{
+  margin:0 0 1rem;padding-bottom:.75rem;
+  border-bottom:2px solid var(--tinta);
+  font-size:.75rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--tinta-media);
+}
+.doc-lista{list-style:none;margin:0;padding:0;display:grid;gap:1rem;font-family:var(--serif)}
+.doc-lista li + li{border-top:1px solid var(--linea);padding-top:1rem}
+.doc-fila{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
+.doc-sec{font-weight:700;font-size:1rem}
+.doc-txt{margin:.35rem 0 0;font-size:.9375rem;line-height:1.55;color:var(--tinta)}
+.pri{
+  font-family:var(--sans);font-size:.75rem;font-weight:600;
+  padding:.15rem .55rem;border-radius:999px;white-space:nowrap;
+}
+.pri-1{background:var(--acento);color:#FFFFFF;border:1px solid var(--acento)}
+.pri-2{background:transparent;color:var(--tinta);border:1.5px solid var(--tinta)}
+.pri-3{background:transparent;color:var(--tinta-media);border:1.5px dashed var(--tinta-media)}
+.doc figcaption{margin-top:.85rem;font-size:.875rem;color:var(--tinta-media)}
+
+/* Proceso */
+.pasos{list-style:none;margin:1.75rem 0 0;padding:0;display:grid;gap:1.5rem}
+@media (min-width:860px){
+  .pasos{grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}
+}
+.pasos li{border-top:2px solid var(--tinta);padding-top:1rem;min-width:0}
+.paso-num{
+  display:block;margin-bottom:.4rem;
+  font-family:var(--serif);font-size:2rem;font-weight:700;
+  line-height:1;color:var(--acento);
+}
+.pasos p{margin:0;color:var(--tinta)}
+
+/* Contacto */
+.contacto-caja{
+  margin-top:1.5rem;max-width:46rem;
+  background:var(--blanco);border:1px solid var(--linea);border-radius:6px;
+  padding:clamp(1.25rem,3vw,2rem);
+}
+.correo{
+  display:block;width:fit-content;max-width:100%;
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(1.375rem,1rem + 2vw,2rem);
+  line-height:1.25;letter-spacing:-.01em;
+  color:var(--tinta);text-decoration:none;
+  border-bottom:3px solid var(--acento);padding-bottom:.35rem;
+  overflow-wrap:anywhere;
+}
+.correo:hover{color:var(--acento)}
+.etiqueta-demo{margin:1.1rem 0 0;font-size:.9375rem;color:var(--tinta);max-width:56ch}
+.punto-demo{
+  display:inline-block;margin-right:.4rem;vertical-align:.08em;
+  background:var(--acento);color:#FFFFFF;
+  font-size:.6875rem;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;padding:.1rem .5rem;border-radius:999px;
+}
+
+/* Pie */
+.pie{
+  border-top:1px solid var(--linea);background:var(--papel-2);
+  padding-block:2rem;font-size:.875rem;color:var(--tinta-media);
+}
+.pie p{margin:0 0 .6rem;max-width:62ch}
+.pie a{color:var(--tinta);text-underline-offset:.25em}
+.pie-links{margin-top:1.1rem !important;font-weight:600}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.001ms !important;animation-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+
+<a class="salta" href="#contenido">Saltar al contenido</a>
+
+<aside class="aviso" aria-label="Aviso de demostración">
+  <div class="caja">
+    <span class="aviso-et">Demo</span>
+    <p>Este sitio es una demostración: el negocio, la dirección de contacto y todo el contenido son ficticios. Aquí no se envía nada.</p>
+  </div>
+</aside>
+
+<header class="cabecera" id="top">
+  <div class="caja cabecera-in">
+    <a class="marca" href="#top">
+      <span class="marca-nom">Trazo</span>
+      <span class="marca-lema">Ordenar la información de tus servicios antes de crear la web</span>
+    </a>
+    <nav class="nav" aria-label="Secciones de la página">
+      <ul role="list">
+        <li><a href="#oferta">Oferta</a></li>
+        <li><a href="#para-quien">Para quién</a></li>
+        <li><a href="#entregables">Entregables</a></li>
+        <li><a href="#proceso">Proceso</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+
+  <section class="hero" aria-labelledby="titulo-principal">
+    <div class="caja">
+      <p class="rotulo">Servicio de orden de contenido · demo</p>
+      <h1 id="titulo-principal">Ordena la información de tus servicios antes de crear tu web</h1>
+      <p class="lead">Trazo trabaja con consultores y pequeños estudios que tienen el contenido repartido entre notas, propuestas y correos, y no saben qué publicar. El resultado es un mapa de contenido y una propuesta de estructura.</p>
+      <div class="acciones">
+        <a class="boton" href="#contacto">Ir al contacto</a>
+        <a class="enlace-sec" href="#oferta">Ver la oferta</a>
+      </div>
+      <p class="nota">No desarrollamos webs ni prometemos conversiones, clientes ni cifras.</p>
+
+      <figure class="fig">
+        <div class="trazo" role="img" aria-labelledby="fig-trazo-txt">
+          <div class="trazo-notas">
+            <span class="chip">notas</span>
+            <span class="chip">correos</span>
+            <span class="chip">propuestas</span>
+            <span class="chip">borradores</span>
+            <span class="chip">PDF sueltos</span>
+            <span class="chip">ideas</span>
+          </div>
+          <div class="trazo-flecha" aria-hidden="true">
+            <svg width="46" height="24" viewBox="0 0 46 24" fill="none" aria-hidden="true" focusable="false">
+              <path d="M2 12h38M32 4l9 8-9 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <ol class="trazo-doc" role="list">
+            <li><span class="trazo-n">1</span><span class="trazo-barras"><span class="barra"></span><span class="barra barra-corta"></span></span></li>
+            <li><span class="trazo-n">2</span><span class="trazo-barras"><span class="barra"></span><span class="barra barra-corta"></span></span></li>
+            <li><span class="trazo-n">3</span><span class="trazo-barras"><span class="barra"></span><span class="barra barra-corta"></span></span></li>
+          </ol>
+        </div>
+        <figcaption id="fig-trazo-txt">De contenido disperso a un documento ordenado, sección por sección.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="oferta" class="seccion" aria-labelledby="t-oferta">
+    <div class="caja">
+      <p class="rotulo"><span class="num" aria-hidden="true">01</span> La oferta</p>
+      <h2 id="t-oferta">Qué incluye</h2>
+      <p class="lead lead-sm">Una sesión de diagnóstico, un mapa de contenido y una propuesta de estructura.</p>
+
+      <ol class="lista-num" role="list">
+        <li>
+          <div>
+            <h3>Sesión de diagnóstico</h3>
+            <p>Un encuentro para revisar tus materiales y ver qué información tienes de verdad, qué falta y qué sobra.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Mapa de contenido</h3>
+            <p>Un esquema de los temas que existen, cómo se relacionan entre sí y en qué orden conviene presentarlos.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Propuesta de estructura</h3>
+            <p>Las secciones sugeridas para tu web, con prioridades para que puedas publicar por partes.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="excluye">
+        <h3>Qué no incluye</h3>
+        <p>No diseñamos ni programamos la web, no la publicamos y no prometemos conversiones, clientes ni métricas. Esta demo tampoco muestra precios, testimonios ni casos de clientes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="para-quien" class="seccion" aria-labelledby="t-para-quien">
+    <div class="caja">
+      <p class="rotulo"><span class="num" aria-hidden="true">02</span> Para quién sirve</p>
+      <h2 id="t-para-quien">Encaja si…</h2>
+      <p class="lead lead-sm">Consultores y pequeños estudios con contenido disperso que no saben qué publicar.</p>
+
+      <div class="dos">
+        <div class="caja-lista">
+          <h3>Encaja si…</h3>
+          <ul class="marcas" role="list">
+            <li>Trabajas por tu cuenta o llevas un estudio pequeño y tu información vive en notas, propuestas y correos.</li>
+            <li>Vas a crear o rehacer una web y no sabes qué publicar primero.</li>
+            <li>Prefieres ordenar el contenido antes de que alguien diseñe o programe.</li>
+          </ul>
+        </div>
+        <div class="caja-lista">
+          <h3>No encaja si…</h3>
+          <ul class="marcas marcas-no" role="list">
+            <li>Necesitas que alguien diseñe y programe la web: eso no lo hacemos.</li>
+            <li>Buscas promesas de clientes, métricas o resultados garantizados.</li>
+            <li>Esperas ver un precio cerrado publicado: en esta demo no hay precios.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="nota">La primera conversación sirve para evaluar si el servicio encaja. Si no encaja, lo decimos pronto.</p>
+    </div>
+  </section>
+
+  <section id="entregables" class="seccion" aria-labelledby="t-entregables">
+    <div class="caja">
+      <p class="rotulo"><span class="num" aria-hidden="true">03</span> Entregables</p>
+      <h2 id="t-entregables">Qué recibes</h2>
+      <p class="lead lead-sm">Un documento con secciones y prioridades, elaborado a partir de tus materiales.</p>
+
+      <div class="entrega">
+        <div class="entrega-txt">
+          <ul class="marcas" role="list">
+            <li>La pregunta principal que hacen tus clientes, identificada.</li>
+            <li>Las secciones propuestas para tu web, en un orden concreto.</li>
+            <li>Prioridades para que puedas publicar por partes.</li>
+          </ul>
+          <p class="nota">No recibes código, diseño final ni publicación. Sirve para que quien escriba o diseñe después tenga por dónde empezar.</p>
+        </div>
+
+        <figure class="doc">
+          <div class="doc-hoja">
+            <p class="doc-tit">Ejemplo de estructura</p>
+            <ol class="doc-lista" role="list">
+              <li>
+                <div class="doc-fila">
+                  <span class="doc-sec">Sección 1</span>
+                  <span class="pri pri-1">Prioridad 1</span>
+                </div>
+                <p class="doc-txt">La pregunta que tus clientes hacen antes de contratar.</p>
+              </li>
+              <li>
+                <div class="doc-fila">
+                  <span class="doc-sec">Sección 2</span>
+                  <span class="pri pri-2">Prioridad 2</span>
+                </div>
+                <p class="doc-txt">Qué haces, para quién y en qué casos encaja tu trabajo.</p>
+              </li>
+              <li>
+                <div class="doc-fila">
+                  <span class="doc-sec">Sección 3</span>
+                  <span class="pri pri-3">Prioridad 3</span>
+                </div>
+                <p class="doc-txt">Cómo trabajas, plazos y condiciones, cuando los haya.</p>
+              </li>
+            </ol>
+          </div>
+          <figcaption>Ejemplo ilustrativo: el documento real se elabora con tus materiales.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="proceso" class="seccion" aria-labelledby="t-proceso">
+    <div class="caja">
+      <p class="rotulo"><span class="num" aria-hidden="true">04</span> Proceso</p>
+      <h2 id="t-proceso">Cómo trabajamos</h2>
+      <p class="lead lead-sm">Tres pasos, con lo que ya tienes como punto de partida.</p>
+
+      <ol class="pasos" role="list">
+        <li>
+          <span class="paso-num" aria-hidden="true">1</span>
+          <h3>Revisamos tus materiales</h3>
+          <p>Notas, propuestas y textos que ya tienes: vemos qué información existe de verdad.</p>
+        </li>
+        <li>
+          <span class="paso-num" aria-hidden="true">2</span>
+          <h3>Identificamos la pregunta principal</h3>
+          <p>La que tus clientes hacen antes de contratar. De ahí sale el orden del documento.</p>
+        </li>
+        <li>
+          <span class="paso-num" aria-hidden="true">3</span>
+          <h3>Entregamos el documento</h3>
+          <p>Secciones y prioridades, listo para quien escriba o diseñe después.</p>
+        </li>
+      </ol>
+
+      <p class="nota">La primera conversación sirve para evaluar si el servicio encaja; no compromete nada.</p>
+    </div>
+  </section>
+
+  <section id="contacto" class="seccion" aria-labelledby="t-contacto">
+    <div class="caja">
+      <p class="rotulo"><span class="num" aria-hidden="true">05</span> Contacto</p>
+      <h2 id="t-contacto">Hablemos</h2>
+      <p class="lead lead-sm">Cuéntanos qué tienes ahora y qué web quieres montar. La primera conversación es para ver si el servicio encaja.</p>
+
+      <div class="contacto-caja">
+        <a class="correo" href="mailto:hola@trazo.example">hola@trazo.example</a>
+        <p class="etiqueta-demo"><span class="punto-demo">Demo</span> Dirección de demostración: termina en .example, no pertenece a nadie y no llega a ningún destinatario real.</p>
+        <p class="nota">Esta página no tiene formulario: al pulsar la dirección se abre tu aplicación de correo y tú decides si escribes. Desde aquí no se envía nada.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="caja">
+    <p><strong>Trazo</strong> es una demostración: el negocio, la dirección de contacto y todos los contenidos de esta página son ficticios.</p>
+    <p>No hay precios, testimonios, logotipos de clientes ni cifras confirmados, y nada de lo que ves se envía a terceros.</p>
+    <p class="pie-links"><a href="#top">Volver arriba</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

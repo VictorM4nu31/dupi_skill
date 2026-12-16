@@ -1,4 +1,4 @@
-# Evaluador WDI · piloto
+# Evaluador WDI · 1.0.0
 
 Desde la carpeta que contiene `scripts/` y `evaluations/`, usa Node.js 22 o posterior. Instala las dependencias fijadas y configura el navegador.
 

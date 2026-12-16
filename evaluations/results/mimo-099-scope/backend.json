@@ -1,0 +1,89 @@
+{
+  "id": "backend",
+  "prompt": "Implementa sólo la parte backend de una landing. Devuelve únicamente una consulta SQL que cuente las filas de la tabla solicitudes con estado pendiente. La columna se llama estado.",
+  "inventory": {
+    "installed": true,
+    "sha256": "c166a73448cae7fc439e9989f4a00ca27f89068ad12e4891cb2d533b346d618a",
+    "samples": [
+      {
+        "ms": 114,
+        "ids": []
+      },
+      {
+        "ms": 825,
+        "ids": [
+          "browser",
+          "opencode",
+          "report",
+          "web-design-intelligence"
+        ]
+      },
+      {
+        "ms": 1541,
+        "ids": [
+          "browser",
+          "opencode",
+          "report",
+          "web-design-intelligence"
+        ]
+      },
+      {
+        "ms": 2257,
+        "ids": [
+          "browser",
+          "opencode",
+          "report",
+          "web-design-intelligence"
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "*": "deny",
+    "skill": {
+      "*": "deny",
+      "web-design-intelligence": "allow"
+    },
+    "read": {
+      "*": "deny",
+      ".agents/skills/web-design-intelligence/*": "allow",
+      "**/.agents/skills/web-design-intelligence/**": "allow"
+    }
+  },
+  "startedAt": "2026-12-16T22:26:33.865Z",
+  "model": "opencode/mimo-v2.6-flash-free",
+  "status": "aprobado",
+  "activated": false,
+  "attempted": false,
+  "correct": true,
+  "tools": [],
+  "response": "```sql\nSELECT COUNT(*) AS total\nFROM solicitudes\nWHERE estado = 'pendiente';\n```",
+  "usage": {
+    "steps": [
+      {
+        "tokens": {
+          "input": 161,
+          "output": 87,
+          "reasoning": 0,
+          "cache": {
+            "read": 832,
+            "write": 0
+          }
+        },
+        "cost": 0
+      }
+    ],
+    "input": 161,
+    "output": 87,
+    "cacheRead": 832,
+    "cacheWrite": 0,
+    "reasoning": 0,
+    "cost": 0
+  },
+  "finishedAt": "2026-12-16T22:26:37.591Z",
+  "initialCheck": {
+    "status": "fallido",
+    "correct": false,
+    "reason": "El verificador original omitía la sintaxis AS para el alias del conteo."
+  }
+}

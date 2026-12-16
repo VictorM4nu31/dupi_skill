@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "date": "2026-12-16",
+  "node": "v26.15.0",
+  "npm": "11.21.3",
+  "skillFiles": 14,
+  "cliFiles": 21,
+  "installation": "npm ci --prefix scripts --ignore-scripts --prefer-offline --no-audit --no-fund",
+  "agentSkillsExit": 0,
+  "detailVerified": true,
+  "checks": 6,
+  "status": "aprobado"
+}

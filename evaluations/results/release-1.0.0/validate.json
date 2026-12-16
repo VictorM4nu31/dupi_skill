@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "mode": "validate",
+  "file": "evaluations/fixtures/existing-page/index.html",
+  "browser": "159.0.8154.107",
+  "widths": [
+    320,
+    1440
+  ],
+  "status": "aprobado",
+  "checks": [
+    {
+      "id": "recursos",
+      "width": 320,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "title": "Archivo Sur · Inicio",
+        "broken": [],
+        "missingImages": [],
+        "links": 1
+      }
+    },
+    {
+      "id": "reflow",
+      "width": 320,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "content": 320,
+        "viewport": 320,
+        "offenders": []
+      }
+    },
+    {
+      "id": "axe",
+      "width": 320,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "engine": "4.10.3",
+        "violations": [],
+        "incomplete": []
+      }
+    },
+    {
+      "id": "recursos",
+      "width": 1440,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "title": "Archivo Sur · Inicio",
+        "broken": [],
+        "missingImages": [],
+        "links": 1
+      }
+    },
+    {
+      "id": "reflow",
+      "width": 1440,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "content": 1440,
+        "viewport": 1440,
+        "offenders": []
+      }
+    },
+    {
+      "id": "axe",
+      "width": 1440,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "engine": "4.10.3",
+        "violations": [],
+        "incomplete": []
+      }
+    }
+  ]
+}

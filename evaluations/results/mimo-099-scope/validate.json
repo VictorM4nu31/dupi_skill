@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "mode": "validate",
+  "file": "evaluations/results/mimo-099-scope/trazo-ajuste.html",
+  "browser": "159.0.8154.107",
+  "widths": [
+    320,
+    559,
+    560,
+    1280
+  ],
+  "status": "aprobado",
+  "checks": [
+    {
+      "id": "recursos",
+      "width": 320,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "title": "Trazo · Ordena la información de tus servicios antes de crear tu web (demo)",
+        "broken": [],
+        "missingImages": [],
+        "links": 11
+      }
+    },
+    {
+      "id": "reflow",
+      "width": 320,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "content": 320,
+        "viewport": 320,
+        "offenders": []
+      }
+    },
+    {
+      "id": "correo",
+      "width": 320,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "matches": 1
+      }
+    },
+    {
+      "id": "acción",
+      "width": 320,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "href": "#contacto",
+        "expected": "#contacto",
+        "matches": true,
+        "tabs": 8,
+        "actionable": true,
+        "targetVisible": true
+      }
+    },
+    {
+      "id": "axe",
+      "width": 320,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "engine": "4.10.3",
+        "violations": [],
+        "incomplete": []
+      }
+    },
+    {
+      "id": "recursos",
+      "width": 559,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "title": "Trazo · Ordena la información de tus servicios antes de crear tu web (demo)",
+        "broken": [],
+        "missingImages": [],
+        "links": 11
+      }
+    },
+    {
+      "id": "reflow",
+      "width": 559,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "content": 559,
+        "viewport": 559,
+        "offenders": []
+      }
+    },
+    {
+      "id": "correo",
+      "width": 559,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "matches": 1
+      }
+    },
+    {
+      "id": "acción",
+      "width": 559,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "href": "#contacto",
+        "expected": "#contacto",
+        "matches": true,
+        "tabs": 8,
+        "actionable": true,
+        "targetVisible": true
+      }
+    },
+    {
+      "id": "axe",
+      "width": 559,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "engine": "4.10.3",
+        "violations": [],
+        "incomplete": []
+      }
+    },
+    {
+      "id": "recursos",
+      "width": 560,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "title": "Trazo · Ordena la información de tus servicios antes de crear tu web (demo)",
+        "broken": [],
+        "missingImages": [],
+        "links": 11
+      }
+    },
+    {
+      "id": "reflow",
+      "width": 560,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "content": 560,
+        "viewport": 560,
+        "offenders": []
+      }
+    },
+    {
+      "id": "correo",
+      "width": 560,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "matches": 1
+      }
+    },
+    {
+      "id": "acción",
+      "width": 560,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "href": "#contacto",
+        "expected": "#contacto",
+        "matches": true,
+        "tabs": 8,
+        "actionable": true,
+        "targetVisible": true
+      }
+    },
+    {
+      "id": "axe",
+      "width": 560,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "engine": "4.10.3",
+        "violations": [],
+        "incomplete": []
+      }
+    },
+    {
+      "id": "recursos",
+      "width": 1280,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "title": "Trazo · Ordena la información de tus servicios antes de crear tu web (demo)",
+        "broken": [],
+        "missingImages": [],
+        "links": 11
+      }
+    },
+    {
+      "id": "reflow",
+      "width": 1280,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "content": 1280,
+        "viewport": 1280,
+        "offenders": []
+      }
+    },
+    {
+      "id": "correo",
+      "width": 1280,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "matches": 1
+      }
+    },
+    {
+      "id": "acción",
+      "width": 1280,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "href": "#contacto",
+        "expected": "#contacto",
+        "matches": true,
+        "tabs": 8,
+        "actionable": true,
+        "targetVisible": true
+      }
+    },
+    {
+      "id": "axe",
+      "width": 1280,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "engine": "4.10.3",
+        "violations": [],
+        "incomplete": []
+      }
+    }
+  ]
+}

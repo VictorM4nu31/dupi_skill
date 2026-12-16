@@ -1,6 +1,6 @@
 # Compatibilidad y estado de verificación
 
-Actualizado el 16 de diciembre de 2026. Paquete vigente 0.9.9. Los pilotos históricos corresponden a 0.1.0.
+Actualizado el 16 de diciembre de 2026. Paquete vigente 1.0.0. Los pilotos históricos corresponden a 0.1.0.
 
 ## Contrato compartido
 
@@ -13,13 +13,13 @@ Se utiliza `.agents/skills/` como fuente única de este proyecto según la docum
 | Codex CLI accesible | 0.178.0-alpha.5 |
 | OpenCode CLI | 2.5.1 con MiMo gratuito. El [ensayo de Lumbre](../evaluations/results/mimo-099-lumbre/README.md) registra cada inventario. |
 | Python utilizable | Sí en la sesión de auditoría del 2026-12-12 (Python 3.14.11; `skills-ref` instalado solo en ese entorno) |
-| Validador de referencia Agent Skills | 0.9.9 aprobada con la biblioteca instalada skills_ref 0.1.1, comando agentskills validate, salida 0. |
-| Evaluador opcional 0.9.9 | Probado en Windows con Node 26.15.0, Chrome 159.0.8154.107, Playwright 1.66.0 y axe-core 4.10.3. Repair requiere permiso para crear archivos junto al HTML. Visual y compare miden el DOM con movimiento reducido. |
+| Validador de referencia Agent Skills | 1.0.0 aprobada con la biblioteca instalada skills_ref 0.1.1, comando agentskills validate, salida 0. |
+| Evaluador opcional 1.0.0 | Probado en Windows con Node 26.15.0, Chrome 159.0.8154.107, Playwright 1.66.0 y axe-core 4.10.3. Repair requiere permiso para crear archivos junto al HTML. Visual y compare miden el DOM con movimiento reducido. |
 | Integridad del paquete y enlaces internos | Aprobado: `node scripts/check-package.mjs`, salida 0 |
 | Copia aislada y contrato del catálogo | La suite local cubre una ruta temporal con espacios, entradas inválidas y preparación recuperable. |
-| Descubrimiento real en Codex | Codex CLI detectó una copia habilitada de 0.9.9 en el repositorio con la skill y ninguna en el control. Ambos usaron el mismo perfil temporal. [Inventario de Lumbre](../evaluations/results/mimo-099-lumbre/codex.json) e [inventario anterior](../evaluations/results/mimo-098-inventory/codex.json). Activación por prompt pendiente. |
-| Descubrimiento real en OpenCode | El [inventario pareado](../evaluations/results/mimo-098-inventory/inventory.json) en OpenCode CLI 2.5.1 confirma una sola copia local en tratamiento y ninguna en control. La [sesión espontánea](../evaluations/results/mimo-098-inventory/attempts.json) y la [sesión con AGENTS.md](../evaluations/results/mimo-098-inventory/guided/attempts.json) terminaron sin llamadas registradas. |
-| Activación y resultados | La activación implícita histórica se infirió del comportamiento. El [historial](../evaluations/VALIDATION.md) reúne métodos y resultados. Siguen pendientes el control con aislamiento acreditado, la evaluación ciega de renders y el perfil limitado. |
+| Descubrimiento real en Codex | Codex CLI detectó una copia habilitada de 1.0.0 en el repositorio con la skill y ninguna en el control. Ambos usaron el mismo perfil temporal. [Inventario del ZIP](../evaluations/results/release-1.0.0/codex.json) e [inventario de Lumbre](../evaluations/results/mimo-099-lumbre/codex.json). Activación por prompt pendiente. |
+| Descubrimiento real en OpenCode | El [inventario de 1.0.0](../evaluations/results/release-1.0.0/opencode.json) en OpenCode CLI 2.5.1 confirma una sola copia local en tratamiento y ninguna en control. En 0.9.8, la [sesión espontánea](../evaluations/results/mimo-098-inventory/attempts.json) y la [sesión con AGENTS.md](../evaluations/results/mimo-098-inventory/guided/attempts.json) terminaron sin llamadas registradas. |
+| Activación y resultados | La activación implícita histórica se infirió del comportamiento. El [historial](../evaluations/VALIDATION.md) reúne métodos y resultados. La [prueba con 1.0.0](../evaluations/results/release-1.0.0/attempts.json) confirmó activación asistida. Lumbre tiene una preferencia individual. No se han demostrado resultados generalizables entre modelos. |
 
 ## Prueba manual de descubrimiento
 

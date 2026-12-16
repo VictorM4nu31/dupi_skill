@@ -1,6 +1,6 @@
 # Estado del plan al 16 de diciembre de 2026
 
-Versión 0.9.9. La [hoja de ruta revisada](../INVESTIGACION_WEB_DESIGN_INTELLIGENCE.md#10-hoja-de-ruta-revisada) limita el primer producto a sitios de marca, páginas de presentación y portafolios. La numeración de versiones no representa un porcentaje de avance.
+Versión 1.0.0 de distribución local. La [hoja de ruta revisada](../INVESTIGACION_WEB_DESIGN_INTELLIGENCE.md#10-hoja-de-ruta-revisada) limita el primer producto a sitios de marca, páginas de presentación y portafolios. La numeración de versiones no representa un porcentaje de avance.
 
 ## Qué está comprobado
 
@@ -12,17 +12,18 @@ Versión 0.9.9. La [hoja de ruta revisada](../INVESTIGACION_WEB_DESIGN_INTELLIGE
 - **Distribución responsive.** El [control de columnas](../evaluations/results/mimo-098-telar/README.md) detecta ahora el fallo de escritorio de Telar aunque no haya desbordamiento. Requiere especificar qué grupo debería cambiar y en qué anchos.
 - **Activación en OpenCode.** [MiMo r3](../evaluations/results/mimo-097-telar/solicitada/attempts.json) cargó la skill y leyó la guía al pedirlo explícitamente. Entregó dos organizaciones distintas en 3721 caracteres. Se conservó el original y se corrigió la cuadrícula de escritorio en una copia.
 
-## Qué falta para evaluar el MVP
+## Cierre de 0.9.9 y alcance de 1.0.0
 
-Tras el [ensayo inicial de 0.9.8](../evaluations/results/mimo-098-telar/README.md), se [verificó el inventario efectivo de OpenCode](../evaluations/results/mimo-098-inventory/README.md). La primera consulta puede ser incompleta. Las siguientes mediciones confirmaron una copia local del paquete y ninguna en el control. La [activación asistida](../evaluations/results/mimo-098-inventory/assisted/attempts.json) produjo una comparación por fibra a 320 px. Queda replicar la agrupación con alternativas de un caso nuevo.
-
-| Orden recomendado | Criterio de cierre | Evidencia pendiente |
+| Trabajo | Resultado | Límite |
 |---|---|---|
-| 1 | Separar presencia, activación y lectura | Ampliar [T-02](../evaluations/PROTOCOL.md#t-02--descubrimiento-y-aislamiento) con encargos fuera de alcance y trazas por cliente. En Telar, ni la espera del catálogo ni AGENTS.md produjeron una llamada registrada. |
-| 2 | Medir diversidad útil | Replicar con otro caso inédito que pida alternativas dentro de una misma entrega. Lumbre mide la transferencia a una tarea nueva con una página por condición. |
-| 3 | Recoger revisión humana independiente | Ocultar versión y condición, alternar el orden y registrar aciertos de tarea, preferencia y motivo. La elección anterior de Taller Tinta aporta una observación. Falta replicarla y evaluar las [ilustraciones](revision-cuatro-libros.md#cómo-validar-la-mejora). |
-| 4 | Delimitar capacidades y coste | Repetir la medición del núcleo por el paso atípico de 32 000 tokens. Faltan el perfil específico sin navegador ni visión y, si se autoriza, el contraste con otro modelo. |
-| 5 | Definir qué se puede distribuir | Repetir la instalación aislada de la versión candidata en los clientes objetivo, revisar accesibilidad manual y documentar perfiles reproducidos, licencias y fallos conocidos antes de una publicación pública. |
+| Preferencia humana | [A en la ficha 53172047](../evaluations/results/mimo-099-lumbre/review/preferencia-53172047.json), correspondiente al paquete completo | Una elección, sin puntuaciones ni segundo revisor |
+| Consumo | [La repetición](../evaluations/results/mimo-099-repeat/README.md) bajó de 32 542 a 19 647 tokens de salida | Dos muestras no establecen el coste típico |
+| Encargos ajenos | [Backend, ERP y 3D](../evaluations/results/mimo-099-scope/README.md) sin llamadas a la skill | MiMo gratuito y tres encargos breves |
+| Perfil limitado | [Trazo](../evaluations/results/mimo-099-scope/README.md) declaró las verificaciones pendientes sin navegador ni imágenes | La entrega tuvo un corte de HTML. Se validó una copia ensamblada |
+| Diversidad móvil | [Umbría](../evaluations/results/release-1.0.0/with-skill/index.html) conserva dos recorridos en cuatro anchos | Activación asistida |
+| Distribución | [ZIP de la skill y CLI verificados](../evaluations/results/release-1.0.0/README.md) en una instalación temporal | Windows y versiones identificadas |
+
+Para ampliar la evidencia conviene recoger una segunda revisión independiente, contrastar más modelos sólo si se autoriza y probar con tecnologías de asistencia. La selección espontánea sigue siendo variable. El alcance de esta entrega es local y no incluye publicación ni instalación global.
 
 ## Alcance del plan original
 

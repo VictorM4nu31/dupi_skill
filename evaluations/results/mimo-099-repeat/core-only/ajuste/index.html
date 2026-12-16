@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumbre · laboratorio de fotografía analógica</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px 14px 56px;background:#efe8dc;color:#181310;font:16px/1.55 Georgia,serif}
+main{max-width:780px;margin:0 auto}
+header{border-bottom:3px solid #181310;padding-bottom:16px}
+.kicker,h2,.no,dt{font:700 11px/1.4 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.kicker{margin:0 0 8px}
+h1{font-size:clamp(44px,15vw,86px);line-height:.9;letter-spacing:-.03em;margin:0 0 10px}
+.lede{margin:0;max-width:34ch}
+h2{margin:26px 0 12px}
+.film{background:#12100e;padding:32px 10px;position:relative;overflow:hidden}
+.film>i{position:absolute;left:0;right:0;height:13px;background:repeating-linear-gradient(90deg,#efe8dc 0 15px,#12100e 15px 34px)}
+.film>i:first-child{top:9px}.film>i:last-child{bottom:9px}
+.grid{display:grid;gap:12px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+.frame{background:#1c1916;color:#f5f0e7;border:1px solid #3b342e;padding:14px 13px 16px}
+
+.no{color:#e8a34a;margin:0 0 12px}
+.frame h3{font-size:25px;margin:0 0 2px}
+.price{font:700 40px/1 system-ui,sans-serif;margin:0 0 14px}
+.price span{font-size:14px;letter-spacing:.14em;font-weight:400}
+dl{margin:0;font-size:15px}
+dt{color:#b7ab99}
+dd{margin:0 0 10px;font-weight:700}
+dd:last-child{margin-bottom:0}
+details{margin-top:28px;border:3px solid #181310;background:#fbf7f0}
+summary{cursor:pointer;list-style:none;padding:16px 48px 16px 18px;font:700 20px/1.3 Georgia,serif;position:relative}
+summary:focus-visible{outline:3px solid #c8481f;outline-offset:-6px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:18px;top:14px;font:400 26px/1 system-ui,sans-serif}
+details[open] summary::after{content:"\2013"}
+ol{margin:0;padding:6px 18px 16px}
+li{list-style:none;padding:12px 0;border-bottom:1px dashed #a0968a;font-size:18px}
+li:last-child{border-bottom:0}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="kicker">Laboratorio de fotografía analógica · 35 mm</p>
+<h1>Lumbre</h1>
+<p class="lede">Trae tu rollo de 35 mm, elige un servicio y revisa cómo entregarlo.</p>
+</header>
+<h2>Servicios</h2>
+<section class="film">
+<i aria-hidden="true"></i><div class="grid">
+<article class="frame">
+<p class="no">01 · 35 mm</p>
+<h3>Revelado</h3>
+<p class="price">90 <span>MXN</span></p>
+<dl><dt>Tiempo</dt><dd>4 días</dd><dt>Incluye</dt><dd>sólo negativos</dd></dl>
+</article>
+<article class="frame">
+<p class="no">02 · 35 mm</p>
+<h3>Digital</h3>
+<p class="price">160 <span>MXN</span></p>
+<dl><dt>Tiempo</dt><dd>3 días</dd><dt>Incluye</dt><dd>negativos y JPG</dd></dl>
+</article>
+<article class="frame">
+<p class="no">03 · 35 mm</p>
+<h3>Exprés</h3>
+<p class="price">230 <span>MXN</span></p>
+<dl><dt>Tiempo</dt><dd>1 día</dd><dt>Incluye</dt><dd>negativos y JPG</dd></dl>
+</article>
+</div>
+<i aria-hidden="true"></i></section>
+<details>
+<summary>Cómo entregar</summary>
+<ol>
+<li>Anota tu nombre en el sobre</li>
+<li>Entrega en mesa 2</li>
+</ol>
+</details>
+</main>
+</body>
+</html>

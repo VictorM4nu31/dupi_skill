@@ -3,7 +3,7 @@ name: web-design-intelligence
 description: Diseña e implementa páginas web responsive, landing pages, sitios de marca y portafolios. Úsala al crear una página de presentación en HTML y CSS, comparar propuestas visuales o corregir diseño e interacción móvil. Excluye backend aislado, ERP especializado y 3D.
 license: MIT
 metadata:
-  version: "0.9.9"
+  version: "1.0.0"
   language: "es"
 ---
 
@@ -65,7 +65,7 @@ Resuelve destinos de enlaces y estados de interacción. No presentes formularios
 
 ## 5. Comprueba y entrega
 
-Si una retícula debe cambiar de columnas, verifica cuántas piezas comparten fila justo antes y después del cambio. En CSS Grid usa `grid-template-columns` para definir columnas. Una página sin desbordamiento aún puede tener una sola columna por error.
+Si existe un límite de longitud, comprueba el archivo final y conserva primero el contenido y la tarea. Revisa cierres de etiquetas y contraste de rótulos pequeños sobre imágenes o degradados. Si una retícula debe cambiar de columnas, verifica cuántas piezas comparten fila justo antes y después del cambio. En CSS Grid usa `grid-template-columns` para definir columnas. Una página sin desbordamiento aún puede tener una sola columna por error.
 
 Verifica el recorrido principal, teclado y ancho estrecho cuando correspondan. Si los saltos de línea transmiten significado, conserva los cortes del autor y distingue las continuaciones al ampliar el texto. Consulta [validación](references/validation.md) si necesitas elegir un método o diagnosticar un fallo. Distingue defectos funcionales, problemas visuales y preferencias. Corrige los fallos reproducibles; si una corrección especulativa no produce nueva evidencia, cambia el método o reporta la limitación en vez de iterar indefinidamente.
 

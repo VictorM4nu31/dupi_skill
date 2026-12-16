@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "mode": "accessibility",
+  "file": "evaluations/results/release-1.0.0/with-skill/index.html",
+  "browser": "159.0.8154.107",
+  "widths": [
+    320,
+    1280
+  ],
+  "status": "aprobado",
+  "checks": [
+    {
+      "id": "axe",
+      "width": 320,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "engine": "4.10.3",
+        "violations": [],
+        "incomplete": []
+      }
+    },
+    {
+      "id": "axe",
+      "width": 1280,
+      "method": "navegador",
+      "status": "aprobado",
+      "observed": {
+        "engine": "4.10.3",
+        "violations": [],
+        "incomplete": []
+      }
+    }
+  ]
+}

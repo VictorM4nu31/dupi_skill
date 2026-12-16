@@ -212,3 +212,9 @@ Pasaron 45 pruebas con Chrome sin omisiones. Los [inventarios y capturas](result
 ### 0.9.9 · Caso reservado y evaluación ciega
 
 Pasaron las 50 pruebas con Chrome 159.0.8154.107 sin omisiones, los dos validadores de la skill, la revisión de integridad y los ZIP con las 21 entradas del manifiesto del evaluador. [Lumbre](results/mimo-099-lumbre/README.md) conserva tres originales, sus correcciones y el consumo informado por OpenCode. El inspector devuelve 1 sobre los originales por el exceso de longitud del control y el cierre HTML cortado del núcleo. La evaluación humana queda pendiente. Los ensayos de exportación usan respuestas sintéticas que se descartan.
+
+### Cierre de 0.9.9 y distribución 1.0.0 · 16 de diciembre de 2026
+
+La [preferencia breve](results/mimo-099-lumbre/review/preferencia-53172047.json) de la ficha 53172047 fue A, correspondiente al paquete completo. No se imputaron puntuaciones. Se [repitió el núcleo](results/mimo-099-repeat/README.md) y se comprobaron [tres encargos fuera de alcance y el perfil limitado](results/mimo-099-scope/README.md). La prueba limitada requirió corregir la unión de bloques de código.
+
+La [versión local 1.0.0](results/release-1.0.0/README.md) pasó las 55 pruebas con Chrome sin omisiones, quick_validate, agentskills validate y la revisión de integridad. Los ZIP se verificaron en una carpeta temporal independiente. La prueba de Umbría usó la skill extraída y el evaluador instalado desde el ZIP.

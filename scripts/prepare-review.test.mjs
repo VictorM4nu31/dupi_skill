@@ -6,7 +6,18 @@ import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createRequire} from 'node:module';
 import {prepareReview,dimensions} from './prepare-review.mjs';
-import {summarizeReview} from './summarize-review.mjs';
+import {summarizeReview,summarizePreference} from './summarize-review.mjs';
+
+test('La preferencia de Lumbre se resuelve por ficha sin inventar puntuaciones',()=>{
+  const read=name=>JSON.parse(readFileSync(new URL('../evaluations/results/mimo-099-lumbre/review/'+name,import.meta.url)));
+  const key=read('clave.json');
+  const response=read('preferencia-53172047.json');
+  assert.deepEqual(summarizePreference(key,response),{id:response.id,choice:'with-skill'});
+  const other=Object.keys(key).find(id=>id!==response.id);
+  assert.equal(summarizePreference(key,{...response,id:other}).choice,'without-skill');
+  assert.throws(()=>summarizePreference(key,{...response,id:'otra'}));
+  assert.throws(()=>summarizeReview(key,[response]));
+});
 
 test('El resumen respeta el orden invertido, incluye ceros y separa los pendientes',()=>{
   const key={uno:{A:'with-skill',B:'without-skill'},dos:{A:'without-skill',B:'with-skill'}};

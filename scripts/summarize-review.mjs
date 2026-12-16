@@ -7,11 +7,24 @@ const variants = ['with-skill','without-skill'];
 const choices = ['A','B','Empate','Pendiente'];
 const scores = ['0','1','2','3','4','Pendiente'];
 
-export function summarizeReview(key, reviews) {
+function validateKey(key) {
   const ids = Object.keys(key);
   if (ids.length !== 2 || !ids.every(id=>id && variants.includes(key[id]?.A) &&
       variants.includes(key[id]?.B) && key[id].A !== key[id].B) ||
       key[ids[0]].A !== key[ids[1]].B) throw new Error('La clave debe invertir las dos propuestas');
+  return ids;
+}
+
+// Una preferencia breve no constituye una rúbrica rellenada.
+export function summarizePreference(key, review) {
+  const ids=validateKey(key);
+  if(!ids.includes(review?.id)||!choices.includes(review.preferencia))throw new Error('Ficha o preferencia desconocida');
+  const {id,preferencia}=review;
+  return {id,choice:['A','B'].includes(preferencia)?key[id][preferencia]:preferencia};
+}
+
+export function summarizeReview(key, reviews) {
+  const ids=validateKey(key);
   if (reviews.length !== 2 || !ids.every(id=>reviews.some(r=>r?.id===id))) {
     throw new Error('Falta una ficha o hay identificadores ajenos o repetidos');
   }
@@ -22,7 +35,7 @@ export function summarizeReview(key, reviews) {
     if (JSON.stringify(rubrica)!==JSON.stringify(dimensions) || !choices.includes(datos?.preferencia)) {
       throw new Error('Rúbrica o preferencia inválida');
     }
-    preferences.push({id,choice:key[id][datos.preferencia] ?? datos.preferencia});
+    preferences.push(summarizePreference(key,{id,preferencia:datos.preferencia}));
     for (const label of ['A','B']) {
       dimensions.forEach((dimension,i)=>{
         const raw = datos[label+'-s'+i];
@@ -46,8 +59,9 @@ export function summarizeReview(key, reviews) {
 if (process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
   try {
     if (process.argv.length!==5) throw new Error('Uso: node scripts/summarize-review.mjs clave.json ficha1.json ficha2.json');
-    const [key,...reviews] = process.argv.slice(2).map(path=>JSON.parse(readFileSync(path,'utf8')));
-    console.log(JSON.stringify(summarizeReview(key,reviews),null,2));
+    const quick=process.argv[2]==='--preference';
+    const [key,...reviews] = process.argv.slice(quick?3:2).map(path=>JSON.parse(readFileSync(path,'utf8')));
+    console.log(JSON.stringify(quick?summarizePreference(key,reviews[0]):summarizeReview(key,reviews),null,2));
   } catch (e) {
     console.error(e.message);
     process.exitCode=1;

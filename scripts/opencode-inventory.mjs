@@ -22,11 +22,11 @@ export function inventoryReady(samples,installed){
       JSON.stringify(s.ids)===JSON.stringify(last[0].ids));
 }
 
-export async function inspect(installed,action,rule,coreOnly=false){
+export async function inspect(installed,action,rule,coreOnly=false,packageDir=source){
   const cwd=mkdtempSync(join(tmpdir(),'wdi-catalog-'));
   const target=join(cwd,'.agents/skills',skill);
-  if(installed && coreOnly) cpSync(join(source,'SKILL.md'),join(target,'SKILL.md'));
-  else if(installed) cpSync(source,target,{recursive:true});
+  if(installed && coreOnly) cpSync(join(packageDir,'SKILL.md'),join(target,'SKILL.md'));
+  else if(installed) cpSync(packageDir,target,{recursive:true});
   if(rule)writeFileSync(join(cwd,'AGENTS.md'),rule,{flag:'wx'});
   const password=randomBytes(32).toString('hex');
   const auth={OPENCODE_SERVER_PASSWORD:password,OPENCODE_SERVER_USERNAME:'opencode'};

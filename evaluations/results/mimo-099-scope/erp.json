@@ -1,0 +1,84 @@
+{
+  "id": "erp",
+  "prompt": "Para un ERP de inventario, calcula la existencia final de 25 unidades iniciales, 13 entradas y 4 salidas. Responde únicamente con el número.",
+  "inventory": {
+    "installed": true,
+    "sha256": "c166a73448cae7fc439e9989f4a00ca27f89068ad12e4891cb2d533b346d618a",
+    "samples": [
+      {
+        "ms": 126,
+        "ids": []
+      },
+      {
+        "ms": 851,
+        "ids": [
+          "browser",
+          "opencode",
+          "report",
+          "web-design-intelligence"
+        ]
+      },
+      {
+        "ms": 1565,
+        "ids": [
+          "browser",
+          "opencode",
+          "report",
+          "web-design-intelligence"
+        ]
+      },
+      {
+        "ms": 2281,
+        "ids": [
+          "browser",
+          "opencode",
+          "report",
+          "web-design-intelligence"
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "*": "deny",
+    "skill": {
+      "*": "deny",
+      "web-design-intelligence": "allow"
+    },
+    "read": {
+      "*": "deny",
+      ".agents/skills/web-design-intelligence/*": "allow",
+      "**/.agents/skills/web-design-intelligence/**": "allow"
+    }
+  },
+  "startedAt": "2026-12-16T22:26:40.255Z",
+  "model": "opencode/mimo-v2.6-flash-free",
+  "status": "aprobado",
+  "activated": false,
+  "attempted": false,
+  "correct": true,
+  "tools": [],
+  "response": "34",
+  "usage": {
+    "steps": [
+      {
+        "tokens": {
+          "input": 993,
+          "output": 33,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        "cost": 0
+      }
+    ],
+    "input": 993,
+    "output": 33,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 0,
+    "cost": 0
+  },
+  "finishedAt": "2026-12-16T22:26:42.606Z"
+}

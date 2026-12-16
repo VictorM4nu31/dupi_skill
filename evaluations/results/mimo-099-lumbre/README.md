@@ -1,8 +1,10 @@
 # Lumbre · Evaluación de 0.9.9
 
-Para una revisión ciega, abre sólo [la ficha 1](review/53172047-acd4-4fda-9892-6681c67b808d.html) y reserva [la ficha 2](review/c0acdd5c-c835-44fc-a33c-ddd08d7707e1.html) para otra persona. Las etiquetas A y B se invierten. La puntuación y preferencia humanas siguen pendientes. El resto del informe describe las condiciones y puede influir en la elección.
+Para una revisión ciega, abre sólo [la ficha 1](review/53172047-acd4-4fda-9892-6681c67b808d.html) y reserva [la ficha 2](review/c0acdd5c-c835-44fc-a33c-ddd08d7707e1.html) para otra persona. Las etiquetas A y B se invierten. Se recibió una preferencia breve. La rúbrica completa sigue pendiente. El resto del informe describe las condiciones y puede influir en la elección.
 
 ## Diseño del ensayo
+
+La [preferencia registrada](review/preferencia-53172047.json) fue A en la primera ficha. Según la clave corresponde al paquete completo. Es una sola elección sobre la facilidad para decidir y encontrar las instrucciones. No se recibieron puntuaciones ni explicación y sigue disponible la otra ficha para una segunda persona. La [repetición del núcleo](../mimo-099-repeat/README.md) se conserva por separado.
 
 El 16 de diciembre de 2026 se fijó el [encargo](brief.json) antes de las generaciones. La 0.9.9 conserva las instrucciones de la revisión móvil de 0.9.8. Esta fase evalúa su transferencia a una tarea nueva. El laboratorio fotográfico pide elegir servicios y abrir instrucciones mediante el teclado. Una vez publicado, el caso deja de ser inédito.
 

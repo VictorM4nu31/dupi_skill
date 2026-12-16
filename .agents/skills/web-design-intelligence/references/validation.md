@@ -2,13 +2,19 @@
 
 Adapta los checks a las rutas y comportamientos modificados. Usa las herramientas existentes del proyecto o del cliente. No inventes comandos `design audit` ni instales una suite completa para una corrección pequeña.
 
+## Antes de entregar un archivo autocontenido
+
+Contrasta la fuente final con el DOM. Si un rótulo se superpone a un patrón, revisa primero si una etiqueta quedó cortada y el navegador desplazó el texto a otro contenedor. Comprueba los números, las notas y las etiquetas sobre los tonos más claros y oscuros de la imagen. Cuando el fondo varíe, una superficie opaca bajo el texto puede conservar el dibujo sin perder legibilidad.
+
+Si el encargo impone un máximo de caracteres, mide la entrega completa, incluidos estilos y espacios. Para reducirla, retira adornos redundantes antes de sacrificar el foco visible, la semántica o los datos. Repite el recorrido con teclado sobre la copia final.
+
 ## Acciones con respuesta temporal
 
 Antes de activar un control, identifica qué acción promete y cómo reconocer el resultado. Prueba éxito, repetición rápida, fallo y recuperación con teclado. Comprueba que foco, etiqueta, anuncio y estado real coincidan. Para envíos irreversibles usa una simulación y comprueba que una segunda activación no duplique la operación.
 
 En acciones reversibles como copiar, repite antes de que caduque la confirmación. Espera a que se borre y simula un rechazo. Mantén la etiqueta estable, anuncia el resultado en una región de estado y ofrece una vía manual. Cancela temporizadores previos e ignora respuestas antiguas. Si necesitas JavaScript sin framework, adapta [este ejemplo](../assets/copy-feedback.mjs) con un botón de tipo button, un elemento con `role="status"` y el texto público que se va a copiar.
 
-## Evaluador opcional WDI 0.9
+## Evaluador opcional WDI 1.0
 
 En un proyecto que ya incluya el evaluador WDI, comprueba su disponibilidad con `node scripts/design.mjs --help` desde la raíz de ese proyecto. La carpeta distribuible de la skill también funciona sola. Si falta el evaluador o el proyecto se sirve por HTTP, usa las herramientas de prueba del proyecto.
 

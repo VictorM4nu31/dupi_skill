@@ -25,7 +25,10 @@ export function usage(events){
 
 async function run(condition,destination){
   if(!conditions.includes(condition))throw Error('Selecciona '+conditions.join(', '));
-  const {version,model,prompt}=JSON.parse(readFileSync(join(base,'brief.json')));
+  const brief=JSON.parse(readFileSync(join(base,'brief.json')));
+  const {model,prompt}=brief;
+  const version=readFileSync(join(source,'SKILL.md'),'utf8').match(/^  version: "([^"]+)"/m)?.[1];
+  if(!version||(!destination&&version!==brief.version))throw Error('Indica un destino nuevo para otra versión de la skill');
   const folder=join(destination?resolve(destination):base,condition);
   mkdirSync(folder,{recursive:true});
   const save=(name,data)=>writeFileSync(join(folder,name+'.json'),JSON.stringify(data,null,2)+'\n',{flag:'wx'});

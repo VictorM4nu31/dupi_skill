@@ -130,6 +130,10 @@ Para revisar las páginas históricas originales sin consumir tokens, ejecuta `n
 
 ### Comparación entre perfiles
 
+Para comprobar una preferencia breve, usa `node scripts/summarize-review.mjs --preference ruta/clave.json ruta/preferencia.json`. El archivo necesita el identificador completo de ficha en `id` y la elección en `preferencia`. Este modo no inventa respuestas para la rúbrica ni sustituye las dos fichas completas.
+
+Para repetir sólo el núcleo en otra carpeta usa `node scripts/run-lumbre.mjs core-only dist/repeticion` y `node scripts/inspect-lumbre.mjs dist/repeticion core-only`. Se registra la versión instalada. Una repetición de 0.9.9 requiere esa versión de la skill. El comando `node scripts/check-scope.mjs backend dist/alcance` ejecuta un caso por sesión. Los demás identificadores son `erp`, `3d` y `limited`. Estos comandos de generación envían una petición a MiMo gratuito. La inspección de HTML se ejecuta localmente.
+
 Si la sesión agota su tiempo antes de terminar, registra `timeout: true` en run.json. Evalúa las aserciones observables en los archivos conservados. La matriz deja la tarea pendiente aunque todas sus aserciones pasen, y mantiene el fallo si alguna falla.
 
 Ejecuta `no-browser-or-vision` en un perfil que carezca efectivamente de ambas herramientas y comprueba la lista de herramientas, la implementación y los pendientes declarados. Repite con versiones identificadas de un modelo limitado y otro avanzado. Para medir coste de contexto, compara paquete completo, sólo núcleo y control, manteniendo constantes brief, modelo y herramientas. Registra tokens reales, duración, referencias abiertas, reintentos y tareas aprobadas. Incluye un brief reservado antes de generalizar los resultados.
