@@ -12,11 +12,11 @@ Versión 0.9.8. La [hoja de ruta revisada](../INVESTIGACION_WEB_DESIGN_INTELLIGE
 
 ## Qué falta para evaluar el MVP
 
-El [ensayo de 0.9.8](../evaluations/results/mimo-098-telar/README.md) produjo dos diseños sin llamadas registradas. Conviene verificar el inventario efectivo de OpenCode antes de volver a modificar la descripción.
+Tras el [ensayo inicial de 0.9.8](../evaluations/results/mimo-098-telar/README.md), se [verificó el inventario efectivo de OpenCode](../evaluations/results/mimo-098-inventory/README.md). La primera consulta puede ser incompleta. Las siguientes mediciones confirmaron una copia local del paquete y ninguna en el control. La [activación asistida](../evaluations/results/mimo-098-inventory/assisted/attempts.json) produjo una comparación por fibra a 320 px. Falta replicar el resultado con un caso reservado.
 
 | Orden recomendado | Criterio de cierre | Evidencia pendiente |
 |---|---|---|
-| 1 | Separar presencia, activación y lectura | Completar [T-02](../evaluations/PROTOCOL.md#t-02--descubrimiento-y-aislamiento) con inventarios de OpenCode y trazas por cliente para encargos explícitos, espontáneos y fuera de alcance. Los ensayos previos se conservan por versión. |
+| 1 | Separar presencia, activación y lectura | Ampliar [T-02](../evaluations/PROTOCOL.md#t-02--descubrimiento-y-aislamiento) con encargos fuera de alcance y trazas por cliente. En Telar, ni la espera del catálogo ni AGENTS.md produjeron una llamada registrada. |
 | 2 | Medir diversidad útil | Repetir un encargo reservado con el mismo modelo y recursos en control, núcleo y paquete completo. Revisar el orden, la tarea y la legibilidad a 320 px y en escritorio. [Telar](../evaluations/results/mimo-097-telar/README.md) es exploratorio y ya se conoce su contenido. |
 | 3 | Recoger revisión humana independiente | Ocultar versión y condición, alternar el orden y registrar aciertos de tarea, preferencia y motivo. La elección anterior de Taller Tinta aporta una observación. Falta replicarla y evaluar las [ilustraciones](revision-cuatro-libros.md#cómo-validar-la-mejora). |
 | 4 | Delimitar capacidades y coste | Probar el perfil sin navegador ni visión, registrar tokens, duración y reintentos, y contrastar capacidades cuando se autorice un segundo modelo. Mientras se mantenga sólo MiMo gratuito, el alcance queda limitado a ese modelo. |

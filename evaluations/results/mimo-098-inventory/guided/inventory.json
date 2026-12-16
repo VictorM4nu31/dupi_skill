@@ -1,0 +1,84 @@
+{
+  "method": "GET /api/skill",
+  "timestamp": "2026-12-16T21:34:48.371Z",
+  "control": {
+    "installed": false,
+    "sha256": null,
+    "samples": [
+      {
+        "ms": 160,
+        "ids": [
+          "opencode",
+          "report"
+        ]
+      },
+      {
+        "ms": 884,
+        "ids": [
+          "browser",
+          "opencode",
+          "report"
+        ]
+      },
+      {
+        "ms": 1592,
+        "ids": [
+          "browser",
+          "opencode",
+          "report"
+        ]
+      },
+      {
+        "ms": 2308,
+        "ids": [
+          "browser",
+          "opencode",
+          "report"
+        ]
+      }
+    ]
+  },
+  "treatment": {
+    "installed": true,
+    "sha256": "633c3134aed5b678047f3baa123260500c8305dad082e5a7f0e3cd98ae109a89",
+    "samples": [
+      {
+        "ms": 125,
+        "ids": [
+          "opencode",
+          "report"
+        ]
+      },
+      {
+        "ms": 849,
+        "ids": [
+          "browser",
+          "opencode",
+          "report",
+          "web-design-intelligence"
+        ]
+      },
+      {
+        "ms": 1553,
+        "ids": [
+          "browser",
+          "opencode",
+          "report",
+          "web-design-intelligence"
+        ]
+      },
+      {
+        "ms": 2274,
+        "ids": [
+          "browser",
+          "opencode",
+          "report",
+          "web-design-intelligence"
+        ]
+      }
+    ]
+  },
+  "rule": "Cuando el encargo sea diseñar o implementar una página web de presentación, una landing o un portafolio, o comparar alternativas visuales de esas páginas, activa primero la skill web-design-intelligence si está disponible. Respeta el formato de salida solicitado. Omite esta regla en tareas aisladas de backend, ERP o 3D.\n",
+  "client": "opencode v2.5.1",
+  "version": "0.9.8"
+}

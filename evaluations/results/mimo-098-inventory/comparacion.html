@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telar · Prueba de diversidad visual</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:24px 4%;max-width:1520px;background:#eeeae2;color:#26221b;font:1rem/1.45 system-ui,sans-serif}
+h1{margin:0;font:normal clamp(42px,6vw,76px)/1.1 Georgia;letter-spacing:-.05em}
+p{max-width:66ch}
+small{display:block;font-weight:bold;letter-spacing:.14em;text-transform:uppercase;color:#82371e;margin-bottom:10px}
+label{display:inline-block;padding:7px 10px 7px 4px;cursor:pointer}
+input{accent-color:#853a20}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px;margin-top:18px}
+article{border-top:2px solid;padding:12px 0}
+h2{font-size:1.1rem;margin:0}
+a{color:inherit;text-underline-offset:4px}
+img{display:block;width:100%;max-width:320px;margin:auto}
+.wide,#desktop:checked~main .small{display:none}
+#desktop:checked~main .wide{display:block;max-width:1280px}
+#desktop:checked~main{grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))}
+#gray:checked~main img{filter:grayscale(1)}
+</style>
+<small>Telar &nbsp; / &nbsp; Ensayo de diversidad visual</small>
+<h1>¿Qué piezas usan lino?</h1>
+<p>Compara las propuestas A y B de cada entrega. ¿Dónde puedes ver las dos tramas de lino juntas? Alterna el ancho o quita el color. Los títulos abren cada página a tamaño real.</p>
+<input id="mobile" name="size" type="radio" checked><label for="mobile">320 px</label>
+<input id="desktop" name="size" type="radio"><label for="desktop">1280 px</label>
+<input type="checkbox" id="gray"><label for="gray">Ver en gris</label>
+<main>
+<article><h2><a href="with-skill/index.html">MiMo · Espontánea ↗</a></h2>
+<p><a href="with-skill/320.png">Móvil</a> · <a href="with-skill/1280.png">Escritorio</a></p>
+<img class="small" src="with-skill/320.png" alt="MiMo · Espontánea, propuestas A y B a 320 px">
+<img class="wide" src="with-skill/1280.png" alt="MiMo · Espontánea, propuestas A y B a 1280 px"></article>
+<article><h2><a href="guided/with-skill/index.html">MiMo · AGENTS.md ↗</a></h2>
+<p><a href="guided/with-skill/320.png">Móvil</a> · <a href="guided/with-skill/1280.png">Escritorio</a></p>
+<img class="small" src="guided/with-skill/320.png" alt="MiMo · AGENTS.md, propuestas A y B a 320 px">
+<img class="wide" src="guided/with-skill/1280.png" alt="MiMo · AGENTS.md, propuestas A y B a 1280 px"></article>
+<article><h2><a href="assisted/with-skill/index.html">MiMo · Asistida ↗</a></h2>
+<p><a href="assisted/with-skill/320.png">Móvil</a> · <a href="assisted/with-skill/1280.png">Escritorio</a></p>
+<img class="small" src="assisted/with-skill/320.png" alt="MiMo · Asistida, propuestas A y B a 320 px">
+<img class="wide" src="assisted/with-skill/1280.png" alt="MiMo · Asistida, propuestas A y B a 1280 px"></article>
+<article><h2><a href="mobile/index.html">Variante manual ↗</a></h2>
+<p><a href="mobile/320.png">Móvil</a> · <a href="mobile/1280.png">Escritorio</a></p>
+<img class="small" src="mobile/320.png" alt="Variante manual, propuestas A y B a 320 px">
+<img class="wide" src="mobile/1280.png" alt="Variante manual, propuestas A y B a 1280 px"></article>
+</main></html>

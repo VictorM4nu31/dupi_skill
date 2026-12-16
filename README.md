@@ -2,6 +2,10 @@
 
 Versión 0.9.8 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
 
+La [revisión móvil](evaluations/results/mimo-098-inventory/mobile/index.html) muestra cómo comparar dos piezas a 320 px sin perder la agrupación cuando aumenta el texto. El [ensayo de OpenCode](evaluations/results/mimo-098-inventory/README.md) distingue presencia en el catálogo, activación espontánea y uso de una regla del proyecto.
+
+En el [comparador de MiMo](evaluations/results/mimo-098-inventory/comparacion.html) sólo la petición asistida produjo una activación registrada. Para preparar un encargo directo en español desde PowerShell, usa `'Diseña una página web' | node scripts/web-prompt.mjs`. El adaptador del repositorio imprime el mensaje que se puede enviar a OpenCode. No instala reglas ni ejecuta un modelo.
+
 La 0.9.8 aclara cuándo generar alternativas en HTML y cómo distinguir sus agrupaciones en móvil. El [ensayo de activación espontánea](evaluations/results/mimo-098-telar/README.md) usa el encargo anterior sin nombrar la skill. El evaluador ahora permite [comprobar las columnas](scripts/README.md#comprobar-las-columnas-de-una-galería) de una galería aunque la página quepa en pantalla.
 
 ```powershell

@@ -204,3 +204,7 @@ El reintento explícito r3 de Telar confirmó activación y lectura de la guía.
 ### 0.9.8 · Selección espontánea y columnas
 
 Pasaron 42 pruebas con Chrome sin omisiones, ambos validadores de la skill y la revisión de integridad. Se comprobaron los ZIP y las 21 entradas del manifiesto de la CLI. El [inventario de Codex](results/discovery-0.9.8.json) distingue los dos repositorios. La [regresión de Telar](results/mimo-098-telar/README.md) reproduce el defecto de columnas sin confundirlo con desbordamiento. Tras un tiempo agotado, MiMo entregó las dos propuestas sin registrar llamadas a herramientas. La activación espontánea sigue pendiente.
+
+### 0.9.8 · Revisión de inventario y diversidad móvil
+
+Pasaron 45 pruebas con Chrome sin omisiones. Los [inventarios y capturas](results/mimo-098-inventory/README.md) separan tres condiciones. La solicitud asistida consiguió activar la skill y leer la guía. La selección espontánea y la regla de proyecto no produjeron llamadas registradas. La variante manual se probó con cuatro anchos y dos tamaños raíz. Los dos validadores de la skill aprobaron la revisión y se verificaron los ZIP.

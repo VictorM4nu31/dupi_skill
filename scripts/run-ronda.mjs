@@ -10,7 +10,7 @@ const model='opencode/mimo-v2.6-flash-free';
 const timeoutMs=900000;
 const conditions=['without-skill','with-skill','core-only'];
 const skill='web-design-intelligence';
-const permissions={'*':'deny',skill:{'*':'deny',[skill]:'allow'},
+export const permissions={'*':'deny',skill:{'*':'deny',[skill]:'allow'},
   read:{'*':'deny',['.agents/skills/'+skill+'/*']:'allow',['**/.agents/skills/'+skill+'/**']:'allow'}};
 
 function toolSummary(events){
@@ -28,12 +28,13 @@ export function partialToolSummary(stdout){
   }));
 }
 
-function generate({cwd,prompt}){
+export function generate({cwd,prompt,server}){
   const exe=process.env.WDI_OPENCODE || (process.platform==='win32'
     ? join(process.env.APPDATA,'npm/node_modules/@opencode/cli/bin/opencode.exe'):'opencode');
-  const result=spawnSync(exe,['run','--standalone','--archived','--format','json','-m',model,prompt],{
+  const connection=server ? ['--server',server.url] : ['--standalone'];
+  const result=spawnSync(exe,['run',...connection,'--archived','--format','json','-m',model,prompt],{
     cwd,windowsHide:true,encoding:'utf8',timeout:timeoutMs,maxBuffer:16*1024*1024,
-    env:{...process.env,OPENCODE_CONFIG_CONTENT:JSON.stringify({permission:permissions})}
+    env:{...process.env,...server?.auth,OPENCODE_CONFIG_CONTENT:JSON.stringify({permission:permissions})}
   });
   if(result.error) {
     if(result.error.code==='ETIMEDOUT'){

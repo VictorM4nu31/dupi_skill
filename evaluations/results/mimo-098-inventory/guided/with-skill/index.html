@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telar · archivo de textiles</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#efe9dd;color:#211d18;font:16px/1.55 Georgia,serif}
+.cab{max-width:1020px;margin:auto;padding:26px 18px 4px}
+.cab h1{font-size:42px;letter-spacing:.18em;text-transform:uppercase}
+.cab p{opacity:.7}
+section{max-width:1020px;margin:20px auto;padding:0 18px}
+h2{font-size:25px}
+h3{font-size:22px}
+.sub{margin:4px 0 14px;opacity:.78}
+.tr{font-size:15px;opacity:.7}
+.ln{margin-top:14px;font-size:15px}
+.mat{display:inline-block;font-size:14px;text-transform:uppercase;margin-top:5px}
+.m{display:grid;gap:14px}
+.s{position:relative}
+.a .grid{display:flex;flex-direction:column;gap:12px}
+.a .m{grid-template-columns:110px 1fr;background:#fbf7ef;border:1px solid #cdc1a9;padding:10px}
+.a .s{min-height:98px;border:1px solid #b6a88c}
+.a .mat{background:#24405e;color:#f3eee2;padding:2px 9px}
+.b{background:#0f1215;color:#e9e7e2;border:1px solid #262c33;border-radius:6px;padding:18px}
+.b h2,.b h3{font-family:Arial,Helvetica,sans-serif;text-transform:uppercase}
+.b .sub,.b .mat,.b .ln{font-family:Arial,Helvetica,sans-serif}
+.b .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.b .m{gap:0;background:#171b20;border:1px solid #2c333a}
+.b .s{min-height:130px}
+.b .t{padding:12px 13px 15px}
+.b .mat{background:#79d3bd;color:#0f1215;padding:3px 8px}
+.b .tr{font-family:monospace;color:#9db0bd}
+.b .ln{color:#79d3bd;border-top:1px solid #2c333a}
+:root{--m1:repeating-linear-gradient(90deg,#000 0 8px,transparent 8px 16px);--m2:repeating-linear-gradient(90deg,transparent 0 8px,#000 8px 16px)}
+.raya{background:repeating-linear-gradient(90deg,#24405e 0 9px,#f0e6d2 9px 18px)}
+.cua{background:repeating-conic-gradient(#b5454acc 0 25%,transparent 0 50%) 0 0/20px 20px,#f7f1e6}
+.espi{background:#eadcc0}
+.espi::before,.espi::after{content:"";position:absolute;inset:0}
+.espi::before{background:repeating-linear-gradient(45deg,#6d4a26 0 3px,transparent 3px 9px);mask:var(--m1);-webkit-mask:var(--m1)}
+.espi::after{background:repeating-linear-gradient(-45deg,#6d4a26 0 3px,transparent 3px 9px);mask:var(--m2);-webkit-mask:var(--m2)}
+</style>
+</head>
+<body>
+<header class="cab"><h1>Telar</h1><p>Archivo ficticio de textiles · tres muestras</p></header>
+<section class="a">
+<h2>Propuesta A · fichas de archivo</h2>
+<p class="sub">Papel claro, fichas en fila: la trama manda.</p>
+<div class="grid">
+<article class="m"><span class="s raya"></span><div class="t"><h3>Cala</h3><p class="mat">lino</p><p class="tr">trama: rayas</p></div></article>
+<article class="m"><span class="s cua"></span><div class="t"><h3>Bruma</h3><p class="mat">algodón</p><p class="tr">trama: cuadros</p></div></article>
+<article class="m"><span class="s espi"></span><div class="t"><h3>Delta</h3><p class="mat">lino</p><p class="tr">trama: espiga</p></div></article>
+</div>
+<p class="ln">Lino: Cala y Delta (Bruma, algodón)</p>
+</section>
+<section class="b">
+<h2>Propuesta B · muro nocturno</h2>
+<p class="sub">Bloques oscuros en rejilla, etiqueta destacada.</p>
+<div class="grid">
+<article class="m"><span class="s raya"></span><div class="t"><h3>Cala</h3><p class="mat">lino</p><p class="tr">trama: rayas</p></div></article>
+<article class="m"><span class="s cua"></span><div class="t"><h3>Bruma</h3><p class="mat">algodón</p><p class="tr">trama: cuadros</p></div></article>
+<article class="m"><span class="s espi"></span><div class="t"><h3>Delta</h3><p class="mat">lino</p><p class="tr">trama: espiga</p></div></article>
+</div>
+<p class="ln">Filtro lino: Cala · Delta — algodón: Bruma</p>
+</section>
+</body>
+</html>

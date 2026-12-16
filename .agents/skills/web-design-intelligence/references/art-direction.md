@@ -103,6 +103,14 @@ Para dos propuestas solicita evidencia de diferencias independientes. Revisa el 
 
 Con el evaluador, distingue una coincidencia en el orden general de otra dentro de una lista. Una galería puede pasar de retícula a filas sin alterar el orden de las secciones. Examina cada ancho y confirma el cambio en pantalla antes de valorar su utilidad.
 
+### Revisar la lectura en móvil
+
+A 320 px, oculta mentalmente las diferencias de estilo y sigue una tarea concreta. En un programa de talleres, una agenda responde «¿qué empieza ahora?». Para «¿qué puedo hacer sin reservar?», reúne los talleres de acceso libre con su horario bajo una cabecera visible. Comprueba que el visitante pueda encontrarlos sin recorrer de nuevo la agenda entera. Un resumen al pie de la misma lista añade información pero conserva el recorrido inicial.
+
+- Verifica que cada pieza tenga nombre y conserve sus datos y acciones. Comprueba el orden del DOM al cambiar de vista.
+- Revisa cuál es el primer dato útil, qué piezas quedan juntas y si el grupo se reconoce sin color. Si hay una secuencia obligatoria, consérvala y ofrece otra entrada, como un índice con enlaces a los grupos.
+- Prueba también con texto ampliado. Permite que los grupos se apilen con sus títulos cuando no quepan en paralelo.
+
 ### Ejercicio de comparación
 
 En [Ronda](../assets/ronda.html), busca la primera función disponible, luego una película por su título y por último las funciones de una sola sala. Alterna la vista para cada tarea y activa «Ver en gris». Observa qué información deja de competir por atención, qué distancia separa las alternativas y cuánto tienes que desplazarte en móvil. Usa las preguntas en tu proyecto sin copiar la identidad del ejemplo.

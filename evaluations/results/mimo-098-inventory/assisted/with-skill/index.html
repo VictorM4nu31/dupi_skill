@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telar · archivo de textiles</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#c9c1b0;color:#191713;font:16px/1.45 Georgia,serif}
+h1,h2,h3,p,ul,ol{margin:0}
+li{list-style:none}
+.bar{background:#191713;color:#f6f1e6;padding:9px 14px}
+.bar h1{font-size:1rem;font-weight:400;letter-spacing:.1em}
+.sw{display:block;border:1px solid currentColor}
+.r{background:repeating-linear-gradient(90deg,#26221c 0 6px,#f4efe3 6px 12px)}
+.c{background-color:#f4efe3;background-image:repeating-linear-gradient(90deg,rgba(38,34,28,.7) 0 7px,transparent 7px 14px),repeating-linear-gradient(0deg,rgba(38,34,28,.7) 0 7px,transparent 7px 14px)}
+.e{display:flex;background:#f4efe3}
+.e i{flex:1;background:repeating-linear-gradient(-45deg,#26221c 0 2px,#f4efe3 2px 6px)}
+.e i:nth-child(even){background-image:repeating-linear-gradient(45deg,#26221c 0 2px,#f4efe3 2px 6px)}
+.a{background:#f6f1e6;padding:16px 14px 22px}
+.lab{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase}
+.a h2{font-size:clamp(2.4rem,14vw,4.5rem);line-height:.9;letter-spacing:-.03em;margin-top:8px}
+.a ol{margin-top:16px;display:grid;gap:16px}
+.a li{border-top:3px solid #191713;padding-top:8px}
+.a .sw{width:100%;height:104px}
+.a h3{font-size:clamp(2rem,11vw,3.2rem);line-height:1;margin-top:8px}
+.m{margin-top:4px}
+.tag{display:inline-block;border:3px solid #191713;padding:0 7px;font-weight:700;font-style:normal}
+.cot{font-style:italic;border-bottom:3px dotted #191713}
+.a .note{margin-top:18px;background:#191713;color:#f6f1e6;padding:8px 10px}
+.b{background:#eef1f3;color:#0d1418;font-family:monospace;padding:16px 14px 24px;border-top:6px solid #0d1418}
+.b .lab{display:inline-block;border:1px solid #0d1418;padding:2px 6px}
+.b h2{font-size:clamp(1.5rem,9vw,2.4rem);margin-top:10px;letter-spacing:.06em}
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border:1px solid #0d1418;padding:6px;margin-top:12px;font-size:.85rem}
+.grp{margin-top:14px}
+.grp h3{background:#0d1418;color:#eef1f3;padding:4px 8px;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;display:flex;justify-content:space-between}
+.grp li{display:flex;align-items:center;gap:8px;border-bottom:1px solid #0d1418;padding:6px 0}
+.grp li b{flex:1;font-size:1.05rem}
+.s{width:58px;height:58px;flex:0 0 58px}
+</style>
+</head>
+<body>
+<header class="bar"><h1>Telar · archivo de textiles</h1></header>
+
+<section class="a">
+<p class="lab">Propuesta A · ficha por pieza</p>
+<h2>Telar</h2>
+<ol>
+<li><span class="sw r"></span><h3>Cala</h3><p class="m"><span class="tag">lino</span> rayas</p></li>
+<li><span class="sw c"></span><h3>Bruma</h3><p class="m"><span class="cot">algodón</span> cuadros</p></li>
+<li><span class="sw e"><i></i><i></i><i></i><i></i></span><h3>Delta</h3><p class="m"><span class="tag">lino</span> espiga</p></li>
+</ol>
+<p class="note">Piezas en lino: Cala y Delta</p>
+</section>
+
+<section class="b">
+<p class="lab">Propuesta B · agrupado por fibra</p>
+<h2>TELAR</h2>
+<p class="key">Tramas <span class="sw s r"></span>rayas <span class="sw s c"></span>cuadros <span class="sw s e"><i></i><i></i><i></i><i></i></span>espiga</p>
+<div class="grp">
+<h3>Lino<span>2 piezas</span></h3>
+<ul>
+<li><span class="sw s r"></span><b>Cala</b><span>rayas</span></li>
+<li><span class="sw s e"><i></i><i></i><i></i><i></i></span><b>Delta</b><span>espiga</span></li>
+</ul>
+</div>
+<div class="grp">
+<h3>Algodón<span>1 pieza</span></h3>
+<ul>
+<li><span class="sw s c"></span><b>Bruma</b><span>cuadros</span></li>
+</ul>
+</div>
+</section>
+</body>
+</html>
