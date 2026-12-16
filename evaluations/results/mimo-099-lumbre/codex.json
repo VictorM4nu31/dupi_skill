@@ -1,0 +1,40 @@
+{
+  "client": "codex-cli 0.178.0-alpha.5",
+  "timestamp": "2026-12-16T22:10:50.590Z",
+  "method": "app-server skills/list forceReload, perfil temporal compartido, dos repositorios Git temporales. SHA-256 sobre SKILL.md.",
+  "rows": [
+    {
+      "condition": "with-skill",
+      "errors": 0,
+      "inventory": [
+        "create-statusline",
+        "imagegen",
+        "openai-docs",
+        "review-agent",
+        "skill-creator",
+        "skill-installer",
+        "web-design-intelligence"
+      ],
+      "matches": [
+        {
+          "enabled": true,
+          "scope": "repo",
+          "hash": "c166a73448cae7fc439e9989f4a00ca27f89068ad12e4891cb2d533b346d618a"
+        }
+      ]
+    },
+    {
+      "condition": "without-skill",
+      "errors": 0,
+      "inventory": [
+        "create-statusline",
+        "imagegen",
+        "openai-docs",
+        "review-agent",
+        "skill-creator",
+        "skill-installer"
+      ],
+      "matches": []
+    }
+  ]
+}

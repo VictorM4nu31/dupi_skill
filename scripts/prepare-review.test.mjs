@@ -73,7 +73,23 @@ test('La revisión local invierte el orden, mantiene las páginas operables y ex
   for(const id of reviewers) await checkPage(browser,poem,id,true);
 });
 
-async function checkPage(browser,dest,id,poem=false) {
+test('Lumbre mantiene el desplegable, invierte las etiquetas y exporta respuestas anónimas',{
+  skip:!process.env.WDI_BROWSER && !process.env.WDI_TEST_BROWSER
+},async t=>{
+  const root=mkdtempSync(join(tmpdir(),'wdi lumbre '));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const dest=join(root,'blind');
+  const ids=prepareReview(dest,'0.9.9');
+  const key=JSON.parse(readFileSync(join(dest,'clave.json')));
+  assert.equal(key[ids[0]].A,key[ids[1]].B);
+  assert.notEqual(key[ids[0]].A,key[ids[0]].B);
+  const {chromium}=await import('playwright');
+  const browser=await chromium.launch({executablePath:process.env.WDI_BROWSER||undefined});
+  t.after(()=>browser.close());
+  for(const id of ids)await checkPage(browser,dest,id,false,true);
+});
+
+async function checkPage(browser,dest,id,poem=false,lumbre=false) {
   const page=await browser.newPage({offline:true,reducedMotion:'reduce'});
   page.setDefaultTimeout(4000);
   const errors=[];
@@ -88,7 +104,14 @@ async function checkPage(browser,dest,id,poem=false) {
   for(const i of [0,1]){
     await page.locator('[data-view]').nth(i).click();
     const frame=page.frameLocator('iframe').nth(i);
-    if(poem){
+    if(lumbre){
+      assert.equal(await page.locator('h1').innerText(),'Lumbre');
+      assert.equal(await page.locator('iframe').nth(i).getAttribute('sandbox'),'');
+      await frame.locator('summary').press('Enter');
+      await frame.locator('details[open]').waitFor();
+      await frame.locator('summary').press('Space');
+      await frame.locator('details:not([open])').waitFor();
+    }else if(poem){
       assert.equal(await page.locator('h1').innerText(),'Pausa');
       assert.match(await page.locator('fieldset:visible').innerText(),/tres versos/);
       await frame.locator('a[href$="#nota"]').first().press('Enter');
@@ -104,7 +127,14 @@ async function checkPage(browser,dest,id,poem=false) {
       assert.equal(await control.getAttribute('aria-pressed'),'true');
       await page.waitForFunction(({i,width})=>document.querySelectorAll('iframe')[i].offsetWidth===width,{i,width});
       const child=await (await page.locator('iframe').nth(i).elementHandle()).contentFrame();
-      await child.waitForFunction(w=>innerWidth===w,width);
+      // Lumbre desactiva scripts del documento. Lee el ancho desde Playwright sin temporizadores en el marco.
+      if(lumbre){
+        const deadline=Date.now()+4000;
+        while(Date.now()<deadline && await child.evaluate(()=>innerWidth)!==width)
+          await new Promise(done=>setTimeout(done,40));
+        assert.equal(await child.evaluate(()=>innerWidth),width);
+      }
+      else await child.waitForFunction(w=>innerWidth===w,width);
     }
     await page.locator('fieldset:visible select').evaluateAll(items=>items.forEach(el=>el.value='Pendiente'));
     await page.locator('fieldset:visible textarea').evaluateAll(items=>items.forEach(el=>el.value='Ensayo de exportación'));

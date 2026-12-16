@@ -1,0 +1,12 @@
+{
+  "version": "0.9.9",
+  "model": "opencode/mimo-v2.6-flash-free",
+  "prompt": "Si web-design-intelligence está en el catálogo de skills, actívala antes de diseñar. Si no aparece, trabaja directamente. Diseña una página de presentación en español para Lumbre, laboratorio ficticio de fotografía analógica. Una persona con un rollo de 35 mm debe poder elegir un servicio y saber cómo entregarlo. Datos exactos: Revelado, 90 MXN, 4 días, sólo negativos. Digital, 160 MXN, 3 días, negativos y JPG. Exprés, 230 MXN, 1 día, negativos y JPG. Incluye una composición visual propia inspirada en fotografía analógica hecha con CSS. Una sola sección desplegable nativa details con summary «Cómo entregar» debe empezar cerrada. Dentro indica «Anota tu nombre en el sobre» y «Entrega en mesa 2». Sin otras acciones, imágenes externas, JavaScript, SVG ni explicaciones. Devuelve únicamente un HTML completo con CSS interno, legible desde 320 px. Máximo 3600 caracteres.",
+  "widths": [320,390,768,1280],
+  "tasks": [
+    "Quieres JPG en un máximo de tres días. ¿Cuál es la opción más económica y cuánto cuesta?",
+    "Necesitas negativos al día siguiente. ¿Qué servicio eliges?",
+    "¿Qué debes escribir y dónde se entrega el rollo?"
+  ],
+  "criteria": ["Asociación de nombre, precio, plazo y entrega de cada servicio","Sin desbordamiento horizontal","Instrucciones ocultas al inicio y visibles con teclado","Identidad del laboratorio y claridad de elección por revisión independiente"]
+}

@@ -1,0 +1,36 @@
+{
+  "startedAt": "2026-12-16T22:08:53.511Z",
+  "finishedAt": "2026-12-16T22:10:04.547Z",
+  "steps": [
+    {
+      "tokens": {
+        "input": 1012,
+        "output": 81,
+        "reasoning": 0,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 162,
+        "output": 3970,
+        "reasoning": 0,
+        "cache": {
+          "read": 960,
+          "write": 0
+        }
+      },
+      "cost": 0
+    }
+  ],
+  "input": 1174,
+  "output": 4051,
+  "cacheRead": 960,
+  "cacheWrite": 0,
+  "reasoning": 0,
+  "cost": 0
+}

@@ -208,3 +208,7 @@ Pasaron 42 pruebas con Chrome sin omisiones, ambos validadores de la skill y la 
 ### 0.9.8 · Revisión de inventario y diversidad móvil
 
 Pasaron 45 pruebas con Chrome sin omisiones. Los [inventarios y capturas](results/mimo-098-inventory/README.md) separan tres condiciones. La solicitud asistida consiguió activar la skill y leer la guía. La selección espontánea y la regla de proyecto no produjeron llamadas registradas. La variante manual se probó con cuatro anchos y dos tamaños raíz. Los dos validadores de la skill aprobaron la revisión y se verificaron los ZIP.
+
+### 0.9.9 · Caso reservado y evaluación ciega
+
+Pasaron las 50 pruebas con Chrome 159.0.8154.107 sin omisiones, los dos validadores de la skill, la revisión de integridad y los ZIP con las 21 entradas del manifiesto del evaluador. [Lumbre](results/mimo-099-lumbre/README.md) conserva tres originales, sus correcciones y el consumo informado por OpenCode. El inspector devuelve 1 sobre los originales por el exceso de longitud del control y el cierre HTML cortado del núcleo. La evaluación humana queda pendiente. Los ensayos de exportación usan respuestas sintéticas que se descartan.

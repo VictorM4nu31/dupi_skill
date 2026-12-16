@@ -115,6 +115,21 @@ Los totales se agrupan por cliente, modelo y condición. Si falta una medición 
 
 ## Capacidades y coste
 
+### Repetición de Lumbre en 0.9.9
+
+El [encargo](results/mimo-099-lumbre/brief.json) define las tareas, restricciones y anchos. La única diferencia de instalación entre condiciones es la ausencia del paquete, la presencia exclusiva de SKILL.md o la carpeta completa. Cada ejecución usa su propio servidor de OpenCode y espera tres muestras estables. El mensaje contiene una petición condicional de activación. Para repetir usa una copia de 0.9.9 y un destino nuevo. Los tres primeros comandos envían una petición cada uno a MiMo gratuito. El último sólo usa el navegador local.
+
+```powershell
+node scripts/run-lumbre.mjs without-skill dist/lumbre-r1
+node scripts/run-lumbre.mjs core-only dist/lumbre-r1
+node scripts/run-lumbre.mjs with-skill dist/lumbre-r1
+node scripts/inspect-lumbre.mjs dist/lumbre-r1
+```
+
+Para revisar las páginas históricas originales sin consumir tokens, ejecuta `node scripts/prepare-review.mjs dist/revision-lumbre 0.9.9`. Entrega un HTML por persona, reserva la clave y conserva los JSON descargados. Usa `node scripts/summarize-review.mjs dist/revision-lumbre/clave.json ficha1.json ficha2.json` con las dos respuestas. Sólo se contrasta el paquete completo con el control en la evaluación humana. El núcleo se usa para examinar consumo y recorrido técnico.
+
+### Comparación entre perfiles
+
 Si la sesión agota su tiempo antes de terminar, registra `timeout: true` en run.json. Evalúa las aserciones observables en los archivos conservados. La matriz deja la tarea pendiente aunque todas sus aserciones pasen, y mantiene el fallo si alguna falla.
 
 Ejecuta `no-browser-or-vision` en un perfil que carezca efectivamente de ambas herramientas y comprueba la lista de herramientas, la implementación y los pendientes declarados. Repite con versiones identificadas de un modelo limitado y otro avanzado. Para medir coste de contexto, compara paquete completo, sólo núcleo y control, manteniendo constantes brief, modelo y herramientas. Registra tokens reales, duración, referencias abiertas, reintentos y tareas aprobadas. Incluye un brief reservado antes de generalizar los resultados.

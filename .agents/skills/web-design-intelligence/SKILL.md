@@ -3,7 +3,7 @@ name: web-design-intelligence
 description: Diseña e implementa páginas web responsive, landing pages, sitios de marca y portafolios. Úsala al crear una página de presentación en HTML y CSS, comparar propuestas visuales o corregir diseño e interacción móvil. Excluye backend aislado, ERP especializado y 3D.
 license: MIT
 metadata:
-  version: "0.9.8"
+  version: "0.9.9"
   language: "es"
 ---
 

@@ -22,16 +22,26 @@ const editorial=[
   '¿La nota explica el efecto de la pausa sin atribuir una autoría inventada?'
 ];
 
-function render(id, pages, poem) {
-  const title=poem?'Pausa':'Taller Tinta';
-  const task=poem?'Localiza Aire y Eco, compara sus cortes de verso y abre la nota.':
+const photo=[
+  '¿Qué detalle visual identifica a un laboratorio de fotografía analógica?',
+  'Quieres JPG en un máximo de tres días. ¿Qué servicio cuesta menos y cuánto cuesta?',
+  'Necesitas los negativos al día siguiente. ¿Qué servicio eliges y qué dato te ayudó?',
+  '¿Qué cambia al comparar los servicios a 320 y 1280 px? Anota si se pierde información.',
+  'Abre Cómo entregar con el teclado. ¿Qué debes escribir y dónde se entrega el rollo?',
+  '¿Hay promesas, acciones o servicios que resulten confusos? Cita un ejemplo o indica qué queda claro.'
+];
+
+function render(id, pages, poem, lumbre) {
+  const title=lumbre?'Lumbre':poem?'Pausa':'Taller Tinta';
+  const task=lumbre?'Elige un servicio para un rollo de 35 mm y averigua cómo entregarlo.':
+    poem?'Localiza Aire y Eco, compara sus cortes de verso y abre la nota.':
     'Ordena las impresiones por tinta y vuelve al orden numérico.';
   const fields = rubric.map(([title,question],i)=>`
     <label>${title}<select name="s${i}" required>
       <option value="">Puntuar</option><option>Pendiente</option>
       ${[0,1,2,3,4].map(n=>'<option>'+n+'</option>').join('')}
     </select></label>
-    <label class="question">${poem?editorial[i]:question}
+    <label class="question">${lumbre?photo[i]:poem?editorial[i]:question}
       <textarea name="e${i}" rows="2" required placeholder="Evidencia o motivo del pendiente"></textarea>
     </label>`).join('');
   // Los documentos sólo se insertan en srcdoc. No interpolar HTML de las propuestas en el script.
@@ -40,7 +50,7 @@ function render(id, pages, poem) {
     const local = poem ? html.replaceAll('href="#','href="about:srcdoc#') : html;
     const src = local.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
     return `<section id="v${i}" ${i?'hidden':''}>
-      <iframe title="Propuesta ${'AB'[i]}" sandbox="allow-scripts" srcdoc="${src}" width="320" height="844"></iframe>
+      <iframe title="Propuesta ${'AB'[i]}" sandbox="${lumbre?'':'allow-scripts'}" srcdoc="${src}" width="320" height="844"></iframe>
     </section>`;
   }).join('');
   return `<!doctype html><html lang="es"><meta charset="utf-8">
@@ -108,12 +118,14 @@ document.querySelector('form').onsubmit=e=>{
 
 // Cada ensayo usa sólo los dos originales de su encargo.
 export function prepareReview(destination,version='0.9.0') {
-  if (!['0.9.0','0.9.1','0.9.3'].includes(version)) throw new Error('Versión de ensayo desconocida');
+  if (!['0.9.0','0.9.1','0.9.3','0.9.9'].includes(version)) throw new Error('Versión de ensayo desconocida');
+  const lumbre=version==='0.9.9';
   const poem=version==='0.9.3';
   const source = fileURLToPath(new URL('../evaluations/results/',import.meta.url));
   const variants = ['with-skill','without-skill'];
   const treatment=version==='0.9.1'?'mimo-091b-tintas/retry':'mimo-090-tintas/with-skill';
-  const paths=poem?variants.map(v=>'mimo-093-pausa/'+v):[treatment,'mimo-090-tintas/without-skill'];
+  const paths=lumbre?variants.map(v=>'mimo-099-lumbre/'+v+'/'+v):
+    poem?variants.map(v=>'mimo-093-pausa/'+v):[treatment,'mimo-090-tintas/without-skill'];
   const pages = paths.map(v=>readFileSync(join(source,v,'index.html'),'utf8'));
   const first = randomInt(2);
   mkdirSync(destination);
@@ -121,7 +133,7 @@ export function prepareReview(destination,version='0.9.0') {
   for (const index of [first,1-first]) {
     const id = randomUUID();
     key[id] = {A:variants[index],B:variants[1-index]};
-    writeFileSync(join(destination,id+'.html'),render(id,[pages[index],pages[1-index]],poem),{flag:'wx'});
+    writeFileSync(join(destination,id+'.html'),render(id,[pages[index],pages[1-index]],poem,lumbre),{flag:'wx'});
   }
   writeFileSync(join(destination,'clave.json'),JSON.stringify(key,null,2)+'\n',{flag:'wx'});
   writeFileSync(join(destination,'origen.json'),JSON.stringify({version,paths},null,2)+'\n',{flag:'wx'});
@@ -129,7 +141,7 @@ export function prepareReview(destination,version='0.9.0') {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  if(![3,4].includes(process.argv.length)) throw new Error('Indica una carpeta nueva y opcionalmente 0.9.0, 0.9.1 o 0.9.3');
+  if(![3,4].includes(process.argv.length)) throw new Error('Indica una carpeta nueva y opcionalmente 0.9.0, 0.9.1, 0.9.3 o 0.9.9');
   const ids=prepareReview(process.argv[2],process.argv[3]);
   console.log(ids.map(id=>join(realpathSync(process.argv[2]),id+'.html')).join('\n'));
 }
