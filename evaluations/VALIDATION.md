@@ -198,3 +198,5 @@ El [ensayo de Ronda](results/mimo-096-ronda/README.md) compara dos generaciones 
 ### 0.9.7 · Composición dentro de grupos
 
 Pasaron las 37 pruebas locales con Chrome y las validaciones de paquete, quick_validate y agentskills. La prueba de galería conserva el orden general y distingue una distribución interior distinta sólo en escritorio. El [ensayo de Telar](results/mimo-097-telar/README.md) documenta el uso de herramientas, las capturas y las limitaciones de las generaciones individuales.
+
+El reintento explícito r3 de Telar confirmó activación y lectura de la guía. Se midieron original y ajuste a seis anchos. El [inventario de Codex](results/discovery-0.9.7.json) distingue tratamiento y control. Tras automatizar el registro de tiempos agotados en el ejecutor, pasaron las 38 pruebas con Chrome sin omisiones.

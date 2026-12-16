@@ -7,6 +7,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 
 const root=fileURLToPath(new URL('..',import.meta.url));
 const model='opencode/mimo-v2.6-flash-free';
+const timeoutMs=900000;
 const conditions=['without-skill','with-skill','core-only'];
 const skill='web-design-intelligence';
 const permissions={'*':'deny',skill:{'*':'deny',[skill]:'allow'},
@@ -16,7 +17,7 @@ function generate({cwd,prompt}){
   const exe=process.env.WDI_OPENCODE || (process.platform==='win32'
     ? join(process.env.APPDATA,'npm/node_modules/@opencode/cli/bin/opencode.exe'):'opencode');
   const result=spawnSync(exe,['run','--standalone','--archived','--format','json','-m',model,prompt],{
-    cwd,windowsHide:true,encoding:'utf8',timeout:900000,maxBuffer:16*1024*1024,
+    cwd,windowsHide:true,encoding:'utf8',timeout:timeoutMs,maxBuffer:16*1024*1024,
     env:{...process.env,OPENCODE_CONFIG_CONTENT:JSON.stringify({permission:permissions})}
   });
   if(result.error) throw result.error;
@@ -55,7 +56,16 @@ export function runRonda(folder,source,execute=generate,selected=conditions){
     const target=join(cwd,'.agents/skills',skill);
     if(condition==='with-skill') cpSync(source,target,{recursive:true});
     if(condition==='core-only') cpSync(join(source,'SKILL.md'),join(target,'SKILL.md'));
-    const events=execute({cwd,prompt:record.prompt,condition});
+    let events;
+    try {
+      events=execute({cwd,prompt:record.prompt,condition});
+    } catch(error) {
+      if(error.code!=='ETIMEDOUT') throw error;
+      const entry={condition,attempt,timestamp:Date.now(),status:'timeout',error:error.code,timeoutMs};
+      record.attempts.push(entry);
+      writeFileSync(file,JSON.stringify(record,null,2)+'\n');
+      return entry;
+    }
     const failure=events.find(e=>e.type==='error');
     const end=failure??events.at(-1);
     if(!end) throw Error('No se recibieron eventos');
@@ -95,7 +105,7 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
   const run=process.argv[2]==='--run';
   if(!run&&process.argv[2]!=='--inspect') throw Error('Usa --run para MiMo o --inspect para inspección local');
   const result=run?runRonda(folder,join(root,'.agents/skills',skill),generate,selected):null;
-  if(result?.status==='blocked'){console.error(result);process.exitCode=2}
+  if(result && result.status!=='completed'){console.error(result);process.exitCode=2}
   for(const name of selected){
     const dir=join(folder,name);
     if(!existsSync(join(dir,'index.html'))){console.log(name,'sin HTML');continue}

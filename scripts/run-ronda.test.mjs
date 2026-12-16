@@ -54,3 +54,25 @@ test('Ronda se detiene ante cuota, respeta la espera y conserva entregas previas
   runRonda(repeat,source,simulate,['with-skill']);
   assert.deepEqual(calls,['with-skill']);
 });
+
+test('Un timeout de MiMo queda registrado y se reanuda sólo bajo petición',t=>{
+  const folder=mkdtempSync(join(tmpdir(),'telar-timeout-'));
+  t.after(()=>rmSync(folder,{recursive:true,force:true}));
+  const source=fileURLToPath(new URL('../.agents/skills/web-design-intelligence/',import.meta.url));
+  const version=readFileSync(join(source,'SKILL.md'),'utf8').match(/^  version: "([^"]+)"/m)[1];
+  const file=join(folder,'attempts.json');
+  writeFileSync(file,JSON.stringify({model:'opencode/mimo-v2.6-flash-free',version,prompt:'Telar',attempts:[]}));
+  let calls=0;
+  const execute=({cwd})=>{
+    t.after(()=>rmSync(cwd,{recursive:true,force:true}));
+    if(++calls===1) throw Object.assign(new Error('timeout'),{code:'ETIMEDOUT'});
+    return [{type:'text',timestamp:1,part:{text:'<html>Telar</html>'}},
+      {type:'step_finish',timestamp:2,part:{reason:'stop'}}];
+  };
+  assert.equal(runRonda(folder,source,execute).status,'timeout');
+  assert.equal(calls,1);
+  assert.equal(existsSync(join(folder,'without-skill','index.html')),false);
+  assert.equal(runRonda(folder,source,execute,['without-skill']).status,'completed');
+  assert.deepEqual(JSON.parse(readFileSync(file,'utf8')).attempts.map(a=>[a.attempt,a.status]),
+    [['r2','timeout'],['r3','completed']]);
+});

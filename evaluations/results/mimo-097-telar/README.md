@@ -15,7 +15,15 @@ Ambas entregas exceden el presupuesto. Las diferencias entre respuestas individu
 
 ## Activación solicitada
 
-En un [tercer intento](solicitada/attempts.json) se pidió explícitamente activar la 0.9.7 y consultar la guía de dirección artística antes del mismo encargo. OpenCode alcanzó el límite local de 900 segundos. Se anotó manualmente el error ETIMEDOUT porque el ejecutor terminó antes de escribir el resultado. Faltan tanto el HTML como una confirmación de lectura. Este intento queda fuera del comparador.
+El [registro de activación explícita](solicitada/attempts.json) conserva dos intentos de la 0.9.7 con el mismo encargo. En r2 OpenCode alcanzó el límite local de 900 segundos. Se anotó manualmente ETIMEDOUT. En r3 MiMo completó la llamada a la skill y la lectura de art-direction.md. La [respuesta original](solicitada/with-skill/index.html) tardó 670 segundos entre eventos y ocupó 3721 de 3800 caracteres, sin texto adicional.
+
+A expone la trama de cada pieza antes de su ficha. B coloca Cala y Delta bajo lino y separa Bruma bajo algodón. Ambas conservan nombres, fibras y tramas. A 320 px se conserva la diferencia de agrupación. Esta ejecución documenta una solución viable. La muestra es pequeña y la petición de activación cambia el prompt.
+
+### Ajuste de escritorio
+
+La regla `grid:1fr 1fr 1fr` deja las piezas de A en una columna. Una [copia de 3750 caracteres](solicitada/ajuste/index.html) cambia sólo esa declaración por `grid-template-columns:repeat(3,minmax(0,1fr))` desde 700 px. A 1280 px la altura total baja de 4083 a 1357 px. Compara la [captura original](solicitada/with-skill/1280.png) y la [corregida](solicitada/ajuste/1280.png).
+
+Las [mediciones originales](solicitada/with-skill/layout.json) y las [del ajuste](solicitada/ajuste/layout.json) cubren 320, 390, 699, 700, 768 y 1280 px sin desbordamiento horizontal. Para B se midieron sus filas con `.row`. Las coordenadas coinciden hasta 699 px.
 
 ## Referencia manual
 

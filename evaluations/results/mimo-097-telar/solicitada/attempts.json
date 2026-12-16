@@ -11,6 +11,28 @@
       "error": "ETIMEDOUT",
       "timeoutMs": 900000,
       "source": "manual record of spawnSync failure"
+    },
+    {
+      "condition": "with-skill",
+      "attempt": "r3",
+      "timestamp": 1797453668056,
+      "status": "completed",
+      "elapsedMs": 670040,
+      "characters": 3721,
+      "fenced": false,
+      "extraText": false,
+      "tools": [
+        {
+          "tool": "skill",
+          "status": "completed",
+          "target": "web-design-intelligence"
+        },
+        {
+          "tool": "read",
+          "status": "completed",
+          "target": "art-direction.md"
+        }
+      ]
     }
   ]
 }

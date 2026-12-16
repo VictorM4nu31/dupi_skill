@@ -2,6 +2,8 @@
 
 Versión 0.9.7 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
 
+Consulta el [estado del plan](docs/estado-del-plan.md) para ver las pruebas completadas, los criterios pendientes y las extensiones aplazadas.
+
 La 0.9.7 incluye una [guía para comparar dos direcciones](.agents/skills/web-design-intelligence/references/art-direction.md#comprobar-dos-direcciones-para-un-encargo). En [Telar](evaluations/results/mimo-097-telar/comparacion.html) puedes comprobar qué cambia al ordenar las mismas piezas por nombre o agruparlas por fibra, incluso a 320 px. El [informe](evaluations/results/mimo-097-telar/README.md) separa las generaciones de MiMo del ejemplo manual.
 
 La 0.9.6 amplía la [guía de diversidad visual](.agents/skills/web-design-intelligence/references/art-direction.md#diversidad-visual-con-el-mismo-contenido). En [Ronda](.agents/skills/web-design-intelligence/assets/ronda.html) puedes comparar tres formas de organizar la misma cartelera. El [ensayo con MiMo](evaluations/results/mimo-096-ronda/README.md) se conserva aparte.

@@ -17,8 +17,8 @@ Se utiliza `.agents/skills/` como fuente única de este proyecto según la docum
 | Evaluador opcional 0.9.7 | Probado en Windows con Node 26.15.0, Chrome 159.0.8154.59, Playwright 1.66.0 y axe-core 4.10.3. Repair requiere permiso para crear archivos junto al HTML. Visual y compare miden el DOM con movimiento reducido. |
 | Integridad del paquete y enlaces internos | Aprobado: `node scripts/check-package.mjs`, salida 0 |
 | Copia aislada y contrato del catálogo | La suite local cubre una ruta temporal con espacios, entradas inválidas y preparación recuperable. |
-| Descubrimiento real en Codex | Codex CLI 0.177.0-alpha.2.1 anunció la versión 0.1.1 en tratamiento y la omitió en control usando dos repositorios y un perfil temporal. [Inventario observado](../evaluations/results/discovery-0.1.1.json). Activación por prompt pendiente. |
-| Descubrimiento real en OpenCode | Observado en la sesión de auditoría (aplicación de escritorio): la skill aparecía en el inventario de skills con la descripción coincidente del paquete. No equivale a una prueba registrada en CLI ni sustituye T-02 de `evaluations/PROTOCOL.md` |
+| Descubrimiento real en Codex | Codex CLI 0.178.0-alpha.5 detectó una copia habilitada de 0.9.7 en el repositorio con la skill y ninguna en el control. Ambos usaron el mismo perfil temporal. [Inventario actual](../evaluations/results/discovery-0.9.7.json) e [histórico](../evaluations/results/discovery-0.1.1.json). Activación por prompt pendiente. |
+| Descubrimiento real en OpenCode | En OpenCode CLI 2.5.1 con MiMo gratuito, [Telar r3](../evaluations/results/mimo-097-telar/solicitada/attempts.json) confirma activación explícita de 0.9.7 y lectura de art-direction.md. La [sesión espontánea](../evaluations/results/mimo-097-telar/0.9.7/attempts.json) no registró herramientas. Falta el inventario pareado de T-02. |
 | Activación y resultados | La activación implícita histórica se infirió del comportamiento. El [historial](../evaluations/VALIDATION.md) reúne métodos y resultados. Siguen pendientes el control con aislamiento acreditado, la evaluación ciega de renders y el perfil limitado. |
 
 ## Prueba manual de descubrimiento
