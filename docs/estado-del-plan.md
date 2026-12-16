@@ -1,15 +1,18 @@
 # Estado del plan al 16 de diciembre de 2026
 
-Versión 0.9.7, commit `d780f4c`. La [hoja de ruta revisada](../INVESTIGACION_WEB_DESIGN_INTELLIGENCE.md#10-hoja-de-ruta-revisada) limita el primer producto a sitios de marca, páginas de presentación y portafolios. La numeración de versiones no representa un porcentaje de avance.
+Versión 0.9.8. La [hoja de ruta revisada](../INVESTIGACION_WEB_DESIGN_INTELLIGENCE.md#10-hoja-de-ruta-revisada) limita el primer producto a sitios de marca, páginas de presentación y portafolios. La numeración de versiones no representa un porcentaje de avance.
 
 ## Qué está comprobado
 
 - **Núcleo, pilotos y QA.** Hay un paquete instalable, casos con entradas reproducibles, análisis de contraste y composición, capturas, recorridos, corrección acotada y reportes. El [historial](../evaluations/VALIDATION.md) distingue las versiones usadas en cada ensayo.
 - **Dirección artística y movimiento.** [Pausa](../.agents/skills/web-design-intelligence/assets/pausa.html), [Ronda](../.agents/skills/web-design-intelligence/assets/ronda.html) y [Telar](../evaluations/results/mimo-097-telar/comparacion.html) permiten revisar tipografía y composición. Taller Tinta y Archivo de semillas cubren cambios de orden y movimiento reducido.
-- **Descubrimiento en Codex.** El [inventario de 0.9.7](../evaluations/results/discovery-0.9.7.json) identifica el archivo habilitado por SHA-256 y descarta su presencia en el repositorio de control. Este ensayo no hizo inferencia.
+- **Descubrimiento en Codex.** Los inventarios de [0.9.7](../evaluations/results/discovery-0.9.7.json) y [0.9.8](../evaluations/results/discovery-0.9.8.json) identifican el archivo habilitado por SHA-256 y descartan su presencia en el repositorio de control. Estos ensayos no hicieron inferencia.
+- **Distribución responsive.** El [control de columnas](../evaluations/results/mimo-098-telar/README.md) detecta ahora el fallo de escritorio de Telar aunque no haya desbordamiento. Requiere especificar qué grupo debería cambiar y en qué anchos.
 - **Activación en OpenCode.** [MiMo r3](../evaluations/results/mimo-097-telar/solicitada/attempts.json) cargó la skill y leyó la guía al pedirlo explícitamente. Entregó dos organizaciones distintas en 3721 caracteres. Se conservó el original y se corrigió la cuadrícula de escritorio en una copia.
 
 ## Qué falta para evaluar el MVP
+
+El [ensayo de 0.9.8](../evaluations/results/mimo-098-telar/README.md) produjo dos diseños sin llamadas registradas. Conviene verificar el inventario efectivo de OpenCode antes de volver a modificar la descripción.
 
 | Orden recomendado | Criterio de cierre | Evidencia pendiente |
 |---|---|---|

@@ -124,10 +124,44 @@ async function accessibility(page) {
   });
 }
 
+// Para filas regulares con bordes superiores alineados, sin inferir la intención del diseño.
+function measureRows(selector) {
+  const boxes = [...document.querySelectorAll(selector)]
+    .filter(el => el.checkVisibility({visibilityProperty:true, opacityProperty:true}))
+    .map(el => el.getBoundingClientRect())
+    .filter(rect => rect.width && rect.height)
+    .sort((a,b) => a.top - b.top || a.left - b.left);
+  const rows = [];
+  let overlap = false;
+  for (const box of boxes) {
+    let row = rows.at(-1);
+    if (!row || box.top - row.top > 1) {
+      if (row && row.bottom > box.top) overlap = true;
+      row = {top:box.top, bottom:box.bottom, items:[]};
+      rows.push(row);
+    }
+    row.items.push(box);
+    row.bottom = Math.max(row.bottom,box.bottom);
+  }
+  for (const {items} of rows) {
+    items.sort((a,b) => a.left - b.left);
+    if (items.some((box,i) => i && items[i-1].right > box.left)) overlap = true;
+  }
+  return {visible:boxes.length, rows:rows.map(row => row.items.length), overlap};
+}
+
 export async function audit(browser, mode, file, options = {}) {
   const html = realpathSync(file);
   if (!/\.html?$/i.test(html) || !statSync(html).isFile()) throw new Error('Se requiere un archivo HTML local');
   const widths = widthsFor(options.widths ?? (mode === 'inspect' ? '390' : '320,390,480,580,768,1104,1440'));
+  const columns = options.columns?.split(',').map(Number);
+  if (options.items !== undefined || columns !== undefined) {
+    if (mode !== 'responsive' || !options.items?.trim() || !options.widths ||
+        widths.length !== options.widths.split(',').length || columns?.length !== widths.length ||
+        columns.some(n => !Number.isSafeInteger(n) || n < 1)) {
+      throw new Error('Usa responsive --items "selector CSS" --widths 320,700 --columns 1,3 con una cantidad positiva por ancho único');
+    }
+  }
   const checks = [];
   for (const width of widths) {
     const page = await browser.newPage({ offline: true, viewport: { width, height: 844 }, serviceWorkers: 'block' });
@@ -137,7 +171,7 @@ export async function audit(browser, mode, file, options = {}) {
     });
     try {
       const visual = mode === 'visual' || mode === 'compare';
-      if (visual) await page.emulateMedia({ reducedMotion: 'reduce' });
+      if (visual || columns) await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto(pathToFileURL(html).href);
       if (visual) {
         await page.evaluate(() => document.fonts.ready.then(() => true));
@@ -166,8 +200,16 @@ export async function audit(browser, mode, file, options = {}) {
         record('recursos', !info.broken.length && !info.missingImages.length, info);
       }
       if (mode === 'responsive' || mode === 'validate') {
+        if (columns) await page.evaluate(() => document.fonts.ready.then(() => true));
         const size = await geometry(page);
         record('reflow', size.content <= size.viewport, size);
+        if (columns) {
+          const expected = columns[widths.indexOf(width)];
+          const result = await page.evaluate(measureRows, options.items);
+          const passed = !result.overlap && result.visible >= expected &&
+            result.rows.every((count,i) => count === expected || (i === result.rows.length-1 && count < expected));
+          record('columnas',passed,{selector:options.items, expected, ...result});
+        }
       }
       if (mode === 'validate' && options.email) {
         const matches = await page.locator('a[href^="mailto:" i]').evaluateAll((links, email) =>
@@ -201,12 +243,13 @@ export async function audit(browser, mode, file, options = {}) {
 async function main() {
   const { positionals, values } = parseArgs({ allowPositionals: true, options: {
     widths: { type: 'string' }, cta: { type: 'string' }, href: { type: 'string' },
+    items: { type: 'string' }, columns: { type: 'string' },
     email: { type: 'string' }, output: { type: 'string' }, help: { type: 'boolean' },
     scope: { type: 'string' }, compact: { type: 'string' }
   } });
   const compareUsage = 'design compare a.html b.html [...] --scope same-site|cross-project [--widths 390,1440]';
   const detailUsage = 'design detail evidencia.json /checks/0';
-  if (values.help) return console.log([usage, compareUsage, 'Opción común: --compact evidencia.json', detailUsage].join('\n'));
+  if (values.help) return console.log([usage, compareUsage, 'responsive archivo.html --items ".ficha" --widths 320,700 --columns 1,3', 'Opción común: --compact evidencia.json', detailUsage].join('\n'));
   const [mode, file] = positionals;
   const files = positionals.slice(1);
   if (mode === 'detail') {
@@ -219,6 +262,7 @@ async function main() {
     values.widths ??= '390,1440';
   } else if (values.scope !== undefined || files.length !== 1) throw new Error(usage);
   if (!modes.includes(mode) ||
+      (mode !== 'responsive' && (values.items !== undefined || values.columns !== undefined)) ||
       (mode === 'report' && values.widths !== undefined) ||
       (mode === 'repair') !== Boolean(values.output) ||
       (!['validate', 'repair'].includes(mode) && [values.cta, values.href, values.email].some(v => v !== undefined)) ||

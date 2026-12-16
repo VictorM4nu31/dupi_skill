@@ -1,6 +1,12 @@
 # Web Design Intelligence
 
-Versión 0.9.7 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
+Versión 0.9.8 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
+
+La 0.9.8 aclara cuándo generar alternativas en HTML y cómo distinguir sus agrupaciones en móvil. El [ensayo de activación espontánea](evaluations/results/mimo-098-telar/README.md) usa el encargo anterior sin nombrar la skill. El evaluador ahora permite [comprobar las columnas](scripts/README.md#comprobar-las-columnas-de-una-galería) de una galería aunque la página quepa en pantalla.
+
+```powershell
+node scripts/design.mjs responsive evaluations/results/mimo-097-telar/solicitada/ajuste/index.html --items ".cards > .card" --widths 320,699,700,1280 --columns 1,1,3,3
+```
 
 Consulta el [estado del plan](docs/estado-del-plan.md) para ver las pruebas completadas, los criterios pendientes y las extensiones aplazadas.
 
@@ -47,17 +53,17 @@ node --test scripts/*.test.mjs
 
 El comprobador valida el subconjunto de metadatos utilizado por este paquete, rutas relativas autocontenidas y la integridad del catálogo de evaluación. No es un parser YAML general, un validador completo de Agent Skills ni una prueba de calidad visual.
 
-La versión 0.9.7 pasó la validación de referencia con `agentskills validate .agents/skills/web-design-intelligence`. El [historial](evaluations/VALIDATION.md) identifica versiones y métodos.
+La versión 0.9.8 pasó la validación de referencia con `agentskills validate .agents/skills/web-design-intelligence`. El [historial](evaluations/VALIDATION.md) identifica versiones y métodos.
 
 ## Evaluador opcional para HTML local
 
-Desde la raíz, con Node 22 o posterior, instala las dependencias del evaluador. Para usarlo fuera del repositorio, genera una copia con `node scripts/build-cli.mjs`. El destino predeterminado es `dist/wdi-evaluator-0.9.7`. Puedes pasar otra carpeta nueva como argumento. La copia incluye el catálogo y los ejemplos necesarios para report, las versiones fijadas, un inventario SHA-256 y la [guía de instalación](scripts/README.md).
+Desde la raíz, con Node 22 o posterior, instala las dependencias del evaluador. Para usarlo fuera del repositorio, genera una copia con `node scripts/build-cli.mjs`. El destino predeterminado es `dist/wdi-evaluator-0.9.8`. Puedes pasar otra carpeta nueva como argumento. La copia incluye el catálogo y los ejemplos necesarios para report, las versiones fijadas, un inventario SHA-256 y la [guía de instalación](scripts/README.md).
 
 Para empaquetar ambas distribuciones por separado en Windows, ejecuta estos comandos después de generar la copia predeterminada en una carpeta dist limpia.
 
 ```powershell
-tar.exe -a -cf dist/wdi-evaluator-0.9.7.zip -C dist wdi-evaluator-0.9.7
-tar.exe -a -cf dist/web-design-intelligence-0.9.7.zip -C .agents/skills web-design-intelligence
+tar.exe -a -cf dist/wdi-evaluator-0.9.8.zip -C dist wdi-evaluator-0.9.8
+tar.exe -a -cf dist/web-design-intelligence-0.9.8.zip -C .agents/skills web-design-intelligence
 ```
 
 Para desarrollar y ejecutar las pruebas en el repositorio usa los siguientes comandos.

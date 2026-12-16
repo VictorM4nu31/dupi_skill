@@ -13,6 +13,21 @@ const skill='web-design-intelligence';
 const permissions={'*':'deny',skill:{'*':'deny',[skill]:'allow'},
   read:{'*':'deny',['.agents/skills/'+skill+'/*']:'allow',['**/.agents/skills/'+skill+'/**']:'allow'}};
 
+function toolSummary(events){
+  return events.filter(e=>e?.type==='tool_use' && e.part?.state).map(({part:p})=>{
+    const input=p.state.input??{};
+    const target=basename(String(input.id??input.name??input.path??input.filePath??''));
+    return {tool:p.tool,status:p.state.status,target};
+  });
+}
+
+export function partialToolSummary(stdout){
+  // La última línea puede estar truncada. Conserva sólo metadatos de eventos completos.
+  return toolSummary(stdout.split(/\r?\n/).flatMap(line=>{
+    try {return [JSON.parse(line)]} catch {return []}
+  }));
+}
+
 function generate({cwd,prompt}){
   const exe=process.env.WDI_OPENCODE || (process.platform==='win32'
     ? join(process.env.APPDATA,'npm/node_modules/@opencode/cli/bin/opencode.exe'):'opencode');
@@ -20,7 +35,12 @@ function generate({cwd,prompt}){
     cwd,windowsHide:true,encoding:'utf8',timeout:timeoutMs,maxBuffer:16*1024*1024,
     env:{...process.env,OPENCODE_CONFIG_CONTENT:JSON.stringify({permission:permissions})}
   });
-  if(result.error) throw result.error;
+  if(result.error) {
+    if(result.error.code==='ETIMEDOUT'){
+      result.error.partialTools=partialToolSummary(result.stdout??'');
+    }
+    throw result.error;
+  }
   const events=result.stdout.trim().split(/\r?\n/).filter(Boolean).map(line=>JSON.parse(line));
   if(result.status!==0 && !events.some(e=>e.type==='error')) throw Error('OpenCode terminó sin respuesta válida');
   return events;
@@ -62,6 +82,7 @@ export function runRonda(folder,source,execute=generate,selected=conditions){
     } catch(error) {
       if(error.code!=='ETIMEDOUT') throw error;
       const entry={condition,attempt,timestamp:Date.now(),status:'timeout',error:error.code,timeoutMs};
+      if(error.partialTools) entry.partialTools=error.partialTools;
       record.attempts.push(entry);
       writeFileSync(file,JSON.stringify(record,null,2)+'\n');
       return entry;
@@ -81,9 +102,7 @@ export function runRonda(folder,source,execute=generate,selected=conditions){
         writeFileSync(join(cwd,'respuesta.txt'),text,{flag:'wx'});
         throw Error('Revisa la respuesta sin ejecutar en '+cwd);
       }
-      const tools=events.filter(e=>e.type==='tool_use').map(({part:p})=>({
-        tool:p.tool,status:p.state.status,target:basename(p.state.input.id??p.state.input.path??'')
-      }));
+      const tools=toolSummary(events);
       mkdirSync(join(folder,condition),{recursive:true});
       if(fenced) writeFileSync(join(folder,condition,'response.md'),text,{flag:'wx'});
       writeFileSync(output,html,{flag:'wx'});

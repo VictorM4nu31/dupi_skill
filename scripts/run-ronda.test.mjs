@@ -4,7 +4,20 @@ import {readFileSync,writeFileSync,mkdtempSync,existsSync,rmSync} from 'node:fs'
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
-import {runRonda,parseReply} from './run-ronda.mjs';
+import {runRonda,parseReply,partialToolSummary} from './run-ronda.mjs';
+
+test('Una traza interrumpida descarta texto y rutas, conserva sólo llamadas completas',()=>{
+  const events=[
+    {type:'tool_use',part:{tool:'skill',state:{status:'completed',input:{id:'web-design-intelligence'}}}},
+    {type:'text',part:{text:'Fragmento de HTML'}},
+    {type:'tool_use',part:{tool:'read',state:{status:'error',input:{filePath:'private/art-direction.md'}}}}
+  ];
+  const trace=events.map(e=>JSON.stringify(e)).join('\r\n')+'\n{"type":"tool_use","part":';
+  assert.deepEqual(partialToolSummary(trace),[
+    {tool:'skill',status:'completed',target:'web-design-intelligence'},
+    {tool:'read',status:'error',target:'art-direction.md'}
+  ]);
+});
 
 test('El análisis conserva el HTML y separa los comentarios posteriores al bloque',()=>{
   const html='<html lang="es">Ronda</html>';

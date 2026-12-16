@@ -200,3 +200,7 @@ El [ensayo de Ronda](results/mimo-096-ronda/README.md) compara dos generaciones 
 Pasaron las 37 pruebas locales con Chrome y las validaciones de paquete, quick_validate y agentskills. La prueba de galería conserva el orden general y distingue una distribución interior distinta sólo en escritorio. El [ensayo de Telar](results/mimo-097-telar/README.md) documenta el uso de herramientas, las capturas y las limitaciones de las generaciones individuales.
 
 El reintento explícito r3 de Telar confirmó activación y lectura de la guía. Se midieron original y ajuste a seis anchos. El [inventario de Codex](results/discovery-0.9.7.json) distingue tratamiento y control. Tras automatizar el registro de tiempos agotados en el ejecutor, pasaron las 38 pruebas con Chrome sin omisiones.
+
+### 0.9.8 · Selección espontánea y columnas
+
+Pasaron 42 pruebas con Chrome sin omisiones, ambos validadores de la skill y la revisión de integridad. Se comprobaron los ZIP y las 21 entradas del manifiesto de la CLI. El [inventario de Codex](results/discovery-0.9.8.json) distingue los dos repositorios. La [regresión de Telar](results/mimo-098-telar/README.md) reproduce el defecto de columnas sin confundirlo con desbordamiento. Tras un tiempo agotado, MiMo entregó las dos propuestas sin registrar llamadas a herramientas. La activación espontánea sigue pendiente.

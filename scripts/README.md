@@ -21,4 +21,16 @@ Puedes omitir la descarga de Chromium si defines `WDI_BROWSER` con la ruta absol
 
 Las auditorías devuelven 0 si aprueban, 1 ante fallos y 2 ante pendientes o errores. Comprueba también los pendientes cuando haya fallos. En compare, 0 indica un resultado informativo. En report, 0 indica que el resumen se generó correctamente.
 
+## Comprobar las columnas de una galería
+
+Si el diseño requiere una columna hasta 699 px y tres desde 700 px, selecciona las piezas de una sola galería y declara una cantidad por ancho único.
+
+```powershell
+node scripts/design.mjs responsive pagina.html --items ".galeria > article" --widths 320,699,700,1280 --columns 1,1,3,3
+```
+
+El control opcional `columnas` agrupa las cajas visibles con bordes superiores alineados (tolerancia de 1 px CSS) y registra el número de elementos por fila. Exige al menos una fila completa, admite una última fila parcial y detecta solapamientos. Una selección vacía falla. Un selector inválido deja la medición pendiente. Se espera a las fuentes y se solicita movimiento reducido.
+
+Úsalo para filas regulares. Las composiciones escalonadas, las superposiciones deliberadas y las piezas que abarcan varias columnas necesitan revisión propia. Verifica por separado que esté presente todo el contenido. Sin estas opciones, `responsive` mantiene su comprobación de desbordamiento horizontal.
+
 El archivo SHA256SUMS enumera los archivos originales de esta copia antes de instalar dependencias. La skill se distribuye por separado.

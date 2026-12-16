@@ -6,6 +6,12 @@ Escribe el propósito de cada sección antes de elegir su forma. Para una landin
 
 Define un punto focal por grupo y una jerarquía que sobreviva sin efectos. Usa escala, agrupación, alineación y espacio para expresar relaciones. El espacio vacío debe mejorar lectura o énfasis; si aleja el contexto necesario para decidir, redúcelo.
 
+## Verifica el cambio de columnas
+
+Cuando la intención sea comparar piezas en paralelo, prueba con datos reales a ambos lados del punto de corte. Para tres columnas iguales desde 700 px, por ejemplo, usa `@media (min-width:700px){.galeria{grid-template-columns:repeat(3,minmax(0,1fr))}}` sobre una galería con `display:grid`. La abreviatura `grid:1fr 1fr 1fr` define filas. Comprueba cuántas piezas comienzan a la misma altura a 699 y 700 px y revisa los rótulos a 320 px y en escritorio. Para consultas de contenedor varía el ancho del contenedor.
+
+En una vista agrupada por categoría verifica que la cabecera siga junto a sus elementos y que cada pieza aparezca una sola vez. Una lista vertical deliberada puede ser la mejor elección para leer nombres largos. Aplica el cambio de columnas sólo a la vista que lo necesita.
+
 ## Retícula y tipografía
 
 - Reutiliza contenedores y tokens existentes. En proyectos nuevos, crea roles semánticos para fondo, texto, acción, borde y foco.

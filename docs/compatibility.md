@@ -1,6 +1,6 @@
 # Compatibilidad y estado de verificación
 
-Actualizado el 16 de diciembre de 2026. Paquete vigente 0.9.7. Los pilotos históricos corresponden a 0.1.0.
+Actualizado el 16 de diciembre de 2026. Paquete vigente 0.9.8. Los pilotos históricos corresponden a 0.1.0.
 
 ## Contrato compartido
 
@@ -13,11 +13,11 @@ Se utiliza `.agents/skills/` como fuente única de este proyecto según la docum
 | Codex CLI accesible | Detectado: 0.177.0-alpha.2.1 |
 | OpenCode CLI | Se localizó la CLI 2.5.1 incluida en la aplicación de escritorio. Su inventario de 0.1.1 queda pendiente. |
 | Python utilizable | Sí en la sesión de auditoría del 2026-12-12 (Python 3.14.11; `skills-ref` instalado solo en ese entorno) |
-| Validador de referencia Agent Skills | 0.9.7 aprobada con la biblioteca instalada skills_ref 0.1.1, comando agentskills validate, salida 0. |
-| Evaluador opcional 0.9.7 | Probado en Windows con Node 26.15.0, Chrome 159.0.8154.59, Playwright 1.66.0 y axe-core 4.10.3. Repair requiere permiso para crear archivos junto al HTML. Visual y compare miden el DOM con movimiento reducido. |
+| Validador de referencia Agent Skills | 0.9.8 aprobada con la biblioteca instalada skills_ref 0.1.1, comando agentskills validate, salida 0. |
+| Evaluador opcional 0.9.8 | Probado en Windows con Node 26.15.0, Chrome 159.0.8154.59, Playwright 1.66.0 y axe-core 4.10.3. Repair requiere permiso para crear archivos junto al HTML. Visual y compare miden el DOM con movimiento reducido. |
 | Integridad del paquete y enlaces internos | Aprobado: `node scripts/check-package.mjs`, salida 0 |
 | Copia aislada y contrato del catálogo | La suite local cubre una ruta temporal con espacios, entradas inválidas y preparación recuperable. |
-| Descubrimiento real en Codex | Codex CLI 0.178.0-alpha.5 detectó una copia habilitada de 0.9.7 en el repositorio con la skill y ninguna en el control. Ambos usaron el mismo perfil temporal. [Inventario actual](../evaluations/results/discovery-0.9.7.json) e [histórico](../evaluations/results/discovery-0.1.1.json). Activación por prompt pendiente. |
+| Descubrimiento real en Codex | Codex CLI 0.178.0-alpha.5 detectó una copia habilitada de 0.9.8 en el repositorio con la skill y ninguna en el control. Ambos usaron el mismo perfil temporal. [Inventario actual](../evaluations/results/discovery-0.9.8.json) e [histórico](../evaluations/results/discovery-0.1.1.json). Activación por prompt pendiente. |
 | Descubrimiento real en OpenCode | En OpenCode CLI 2.5.1 con MiMo gratuito, [Telar r3](../evaluations/results/mimo-097-telar/solicitada/attempts.json) confirma activación explícita de 0.9.7 y lectura de art-direction.md. La [sesión espontánea](../evaluations/results/mimo-097-telar/0.9.7/attempts.json) no registró herramientas. Falta el inventario pareado de T-02. |
 | Activación y resultados | La activación implícita histórica se infirió del comportamiento. El [historial](../evaluations/VALIDATION.md) reúne métodos y resultados. Siguen pendientes el control con aislamiento acreditado, la evaluación ciega de renders y el perfil limitado. |
 
