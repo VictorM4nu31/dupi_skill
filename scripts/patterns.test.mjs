@@ -18,6 +18,7 @@ test('Comparación conserva orden y exige más que una paleta común', () => {
   assert.equal(result.common,4);
   assert.equal(result.paletteOverlap,0);
   assert.equal(result.repeated,true);
+  assert.equal(result.similarTypography,null);
   const reversed = comparePatterns(sample,{...sample,sequence:[...sample.sequence].reverse()});
   assert.equal(reversed.paletteOverlap,1);
   assert.equal(reversed.repeated,false);
@@ -54,6 +55,18 @@ test('Dos páginas con textos distintos comparten estructura y el alcance cambia
   t.after(() => browser.close());
   const dir = mkdtempSync(join(tmpdir(),'wdi compare '));
   t.after(() => rmSync(dir,{recursive:true,force:true}));
+  const variants = [];
+  for (const factor of [2,4]) {
+    const file = join(dir,'type-' + factor + '.html');
+    writeFileSync(file,`<!doctype html><style>h1{font:2em PrivateFamily,serif}
+      @media(min-width:700px){h1{font-size:${factor}em}}</style>
+      <main><h1>Secret</h1><p hidden>Hidden</p><p>Private</p><a href="#">Go</a></main>`);
+    variants.push(await audit(browser,'compare',file,{widths:'390,1440'}));
+  }
+  const typePair = compareReports(variants,'cross-project').pairs[0];
+  assert.deepEqual(typePair.widths.map(w=>w.similarTypography),[true,false]);
+  assert.equal(typePair.finding,'revisar-repetición');
+  assert.doesNotMatch(JSON.stringify(variants[0].checks[0].observed),/Secret|Private/);
   const reports = [];
   for (const name of ['texto-uno','texto-dos','texto-tres']) {
     const path = join(dir,name + '.html');

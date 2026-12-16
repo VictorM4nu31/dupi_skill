@@ -17,6 +17,13 @@
 - Alternativas descartadas, sólo si se evaluaron:
 - Referencias realmente consultadas y principio adaptado:
 
+## Prueba de dirección (si hay libertad creativa)
+
+- Tarea del sector y detalle propio que organiza la página:
+- Qué se lee primero y después a 320 px y en escritorio sin color:
+- Cómo ayudan la relación título/texto y los vacíos:
+- Proyecto comparable, rasgo de marca que se conserva y repetición que se corrige o se justifica:
+
 ## Composición e implementación
 
 - Orden narrativo y acción principal:

@@ -68,7 +68,21 @@ export function measurePatterns() {
       width:Math.round(box.width / innerWidth * 10), weight:style.fontWeight
     };
   }
-  return { sequence:sequence.slice(0,64), truncated:sequence.length > 64, opening, layout, groups, groupsTruncated };
+  const paragraph = [...root.querySelectorAll('p')].find(el => visible(el) && el.innerText.trim());
+  let typography = null;
+  if (heading?.innerText.trim() && paragraph) {
+    const title = getComputedStyle(heading);
+    const body = getComputedStyle(paragraph);
+    const size = parseFloat(title.fontSize);
+    const base = parseFloat(body.fontSize);
+    if (size > 0 && base > 0) typography = {
+      contrast: Math.round(100 * size / base) / 100,
+      mixedFamilies: title.fontFamily !== body.fontFamily,
+      weightDelta: Number(title.fontWeight) - Number(body.fontWeight),
+      tracking: Math.round(100 * (parseFloat(title.letterSpacing) || 0) / size)
+    };
+  }
+  return { sequence:sequence.slice(0,64), truncated:sequence.length > 64, opening, typography, layout, groups, groupsTruncated };
 }
 
 // Longitud de la subsecuencia común más larga. Una sección extra conserva las demás coincidencias.
@@ -108,8 +122,15 @@ export function comparePatterns(a,b) {
     });
   const sameGroupLayout = aligned ? a.groups.every((group,i) =>
     group.layout.every((value,j) => value === b.groups[i].layout[j])) : null;
+  const x = a.typography, y = b.typography;
+  const similarTypography = [x,y].every(t => t?.contrast > 0 && Number.isFinite(t.contrast) &&
+    typeof t.mixedFamilies === 'boolean' && Number.isFinite(t.weightDelta) && Number.isFinite(t.tracking))
+    ? x.mixedFamilies === y.mixedFamilies && Math.abs(x.weightDelta - y.weightDelta) < 100 &&
+      Math.abs(x.tracking - y.tracking) <= 2 &&
+      Math.abs(x.contrast - y.contrast) <= 0.1 * Math.max(x.contrast,y.contrast)
+    : null;
   return {
-    common, longest, enough, similarOpening, sharedColors, sameLayout, sameGroupLayout,
+    common, longest, enough, similarOpening, sharedColors, sameLayout, sameGroupLayout, similarTypography,
     paletteOverlap:union.size ? sharedColors.length / union.size : null,
     similarScale:ratio === null ? null : ratio <= 0.1,
     repeated:enough && common / longest >= 0.8 && similarOpening === true

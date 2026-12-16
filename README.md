@@ -1,6 +1,8 @@
 # Web Design Intelligence
 
-Versión 1.0.0 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
+Versión estable 1.0.0 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
+
+En desarrollo · [Plan y avances de la 1.1 sobre creatividad visual y dirección artística](docs/plan-1.1.md).
 
 Consulta el [registro de distribución local](evaluations/results/release-1.0.0/README.md) y prueba [Umbría](evaluations/results/release-1.0.0/with-skill/index.html) a 320 px. La versión incorpora controles de longitud, cierres HTML y contraste derivados de las pruebas de Lumbre. Para usarla en otro proyecto extrae la carpeta `web-design-intelligence` en `.agents/skills/` y comprueba su presencia en el cliente.
 

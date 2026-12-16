@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relieve · Tres estampas de paisaje</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:0 5vw;color:#211f19;background:#f7f4ea;font:1rem Arial,sans-serif;max-width:1600px}
+header,nav,footer,figcaption{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+header,footer{padding:1.2rem 0;border-bottom:1px solid}
+footer{border:0;border-top:1px solid}
+header strong{letter-spacing:-.04em;font-size:1.25rem}
+button,footer,figcaption,small{font: .875rem 'Courier New',monospace}
+button{cursor:pointer;min-height:44px;padding:.4rem .7rem;color:inherit;background:none;border:1px solid}
+button[aria-pressed=true]{background:#211f19;color:#fff}
+button:hover{text-decoration:underline}
+button:focus-visible{outline:3px solid #1439ba;outline-offset:3px}
+[hidden]{display:none!important}
+figure{container-type:inline-size}
+@container(max-width:400px){
+  svg path.detail{display:none}
+  svg path.base{stroke-width:4}
+}
+@container(max-width:190px){
+  svg path.mid{display:none}
+  svg path.base{stroke-width:7}
+}
+main{padding:4vw 0}
+h1,h2,p,figure{margin:0}
+h1{font:700 clamp(2rem,5vw,5rem)/1 Arial,sans-serif;letter-spacing:-.055em}
+p{margin:1rem 0 2rem;max-width:32ch;line-height:1.5}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}
+svg{display:block;width:100%;background:var(--paper);color:var(--ink)}
+figcaption{padding:.8rem 0}
+h2{font:700 1rem monospace}
+.solo main{display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:3vw}
+.solo h1{font:normal clamp(4rem,10vw,10rem)/.96 Georgia,serif;letter-spacing:-.065em}
+.solo section{display:block}
+aside{display:grid;max-width:22rem}
+aside button{text-align:left;border-width:1px 0 0;font-size:1rem;white-space:pre}
+aside button:last-child{border-bottom-width:1px}
+.gray main{filter:grayscale(1)}
+@media(max-width:760px){
+  header,nav{gap:.4rem}nav button{padding:.3rem .45rem}
+  main,.solo main{display:block;padding:1.4rem 0}
+  .solo h1{font-size:clamp(3rem,21vw,6rem)}
+  p{margin:.6rem 0 1rem}
+  aside{display:flex;flex-wrap:wrap;max-width:none;margin-bottom:1rem}
+  aside button{font-size:.875rem;padding:.3rem;flex:auto;text-align:center;border-width:1px}
+  section{grid-template-columns:1fr}
+  figure{display:grid;align-items:center;grid-template-columns:45% 1fr;gap:1rem;padding:.6rem 0;border-top:1px solid}
+  body:not(.solo) svg path.detail,body:not(.solo) svg path.mid{display:none}
+  body:not(.solo) svg path.base{stroke-width:7}
+  .solo figure{display:block;padding:0;border:0}
+  body:not(.solo) figcaption{display:grid}
+}
+</style>
+<header><strong>◒ &nbsp; Ediciones Norte</strong>
+<nav hidden aria-label="Presentación">
+<button aria-pressed="true">Estampa</button><button aria-pressed="false">Comparar</button>
+<button aria-pressed="false">En gris</button>
+</nav></header>
+<main>
+<div>
+<h1>Relieve</h1>
+<p>Tres paisajes imaginarios impresos a una tinta sobre papel de algodón.</p>
+<aside hidden aria-label="Elegir estampa"></aside>
+</div>
+<section aria-label="Obras" aria-live="polite">
+<figure style="--paper:#183ab5;--ink:#e2f5ff">
+<svg viewBox="0 0 600 480" role="img" aria-label="Duna, ondas azules que ascienden hacia la derecha"><path d="M0 300 Q220 400 600 80 V480H0Z" fill="currentColor"/></svg>
+<figcaption><h2>01 · Duna</h2><span>50 × 40 cm</span></figcaption></figure>
+<figure style="--paper:#f6bb8d;--ink:#811e15">
+<svg viewBox="0 0 600 480" role="img" aria-label="Cráter, anillos de tinta roja alrededor de un vacío"><circle cx="290" cy="230" r="155" stroke="currentColor" stroke-width="80" fill="none"/></svg>
+<figcaption><h2>02 · Cráter</h2><span>75 × 60 cm</span></figcaption></figure>
+<figure style="--paper:#123e33;--ink:#e6fd91">
+<svg viewBox="0 0 600 480" role="img" aria-label="Cauce, líneas verdes separadas por un río sinuoso"><path d="M420 0 C0 240 600 240 180 480" stroke="currentColor" stroke-width="60" fill="none"/></svg>
+<figcaption><h2>03 · Cauce</h2><span>35 × 28 cm</span></figcaption></figure>
+</section>
+</main>
+<footer><span>Serie 01 / Relieve</span><span>Estampas digitales · 2026</span></footer>
+<script>
+// Cada familia de curvas se calcula una vez en las coordenadas del papel.
+const curves = [
+  (t,i) => [600*t,145 + i*4.9 - 104*t + 72*Math.sin(5.6*t + i*.018) + 22*Math.sin(10*t-i*.023)],
+  (t,i) => {
+    const a=t*2*Math.PI, r=62+i*3.5 + 13*Math.sin(3*a+i*.045)+8*Math.cos(5*a-i*.03);
+    return [282+r*1.16*Math.cos(a),224+r*Math.sin(a)];
+  },
+  (t,i) => {
+    const side=i%2 ? -1 : 1, d=Math.floor(i/2)*8;
+    return [300+side*(26+d+14*Math.sin(8*t+d*.02))+92*Math.sin(6.28*t+d*.003),480*t];
+  }
+];
+const works=[...document.querySelectorAll('figure')];
+const bar=document.querySelector('nav'), picker=document.querySelector('aside');
+const [single,all,gray]=bar.children;
+let selected=0;
+function present(solo){
+  document.body.classList.toggle('solo',solo);
+  single.setAttribute('aria-pressed',solo);
+  all.setAttribute('aria-pressed',!solo);
+  picker.hidden=!solo;
+  works.forEach((work,i)=>{
+    work.hidden=solo && i!==selected;
+    picker.children[i].setAttribute('aria-pressed',i===selected);
+  });
+}
+works.forEach((work,k)=>{
+  const svg=work.querySelector('svg');
+  const layers={base:'',mid:'',detail:''};
+  for(let i=0;i<100;i++){
+    let path='';
+    for(let j=0;j<=120;j++){
+      const [x,y]=curves[k](j/120,i);
+      path+=(j?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+    }
+    if(k===1) path+='Z';
+    const line=k===2?Math.floor(i/2):i;
+    layers[line%2?'detail':line%4?'mid':'base']+=path;
+  }
+  svg.replaceChildren(...Object.entries(layers).map(([layer,path])=>{
+    const ink=document.createElementNS(svg.namespaceURI,'path');
+    ink.setAttribute('class',layer);
+    ink.setAttribute('d',path);
+    ink.setAttribute('fill','none');
+    ink.setAttribute('stroke','currentColor');
+    ink.setAttribute('stroke-width',k===2?'3':'1.6');
+    return ink;
+  }));
+  const button=document.createElement('button');
+  button.textContent=work.querySelector('h2').textContent;
+  button.onclick=()=>{selected=k;present(true)};
+  picker.append(button);
+});
+single.onclick=()=>present(true);
+all.onclick=()=>present(false);
+gray.onclick=()=>gray.setAttribute('aria-pressed',document.body.classList.toggle('gray'));
+present(true);
+bar.hidden=false;
+</script>
+</html>

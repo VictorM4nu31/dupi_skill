@@ -1,5 +1,7 @@
 # Estado del plan al 16 de diciembre de 2026
 
+El [plan de la 1.1](plan-1.1.md) separa las mejoras implementadas de las pruebas visuales y la publicación pendientes.
+
 Versión 1.0.0 de distribución local. La [hoja de ruta revisada](../INVESTIGACION_WEB_DESIGN_INTELLIGENCE.md#10-hoja-de-ruta-revisada) limita el primer producto a sitios de marca, páginas de presentación y portafolios. La numeración de versiones no representa un porcentaje de avance.
 
 ## Qué está comprobado

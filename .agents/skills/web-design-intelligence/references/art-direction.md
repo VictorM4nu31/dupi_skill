@@ -56,6 +56,18 @@ Identifica las representaciones del proceso. Evita que números de piezas, área
 
 Para comparar dos formas de ordenar el mismo contenido, consulta [Archivo de semillas](../assets/seed-archive.html). Cada muestra conserva su identificador y su dibujo al cambiar de grupo. Adapta la regla al contenido real y comprueba si el visitante reconoce las relaciones sin ayuda del movimiento.
 
+## Dirección por tarea y ritmo
+
+Dibuja el primer pantallazo con tres masas de gris para texto, imagen y espacio. Marca la primera y segunda fijación que buscas. Después compón con el título real más largo. Si invade la segunda zona, cambia el corte de línea o la relación de anchos antes de reducir toda la escala.
+
+| Encargo y tarea | Decisión de composición y letra | Prueba de lectura |
+| --- | --- | --- |
+| Taller de reparación, identificar una avería | Acerca el síntoma a su detalle ampliado. Deja espacio entre diagnósticos y usa verbos cortos con peso mayor que los códigos. | Al tapar la foto se puede elegir el siguiente paso por el síntoma. |
+| Archivo sonoro, comparar duraciones | Alinea tiempos con cifras tabulares. Reserva líneas flexibles para los nombres y separa las sesiones con silencio visual. | Un nombre largo ocupa dos líneas sin desplazar las cifras de su columna. |
+| Edición gráfica, reconocer una obra | Aísla la estampa, subordina el número al nombre y repite en el margen la proporción del papel. | La pieza se reconoce en miniatura antes de leer su nombre. |
+
+Cambia la tarea dentro del mismo sector para comprobar la hipótesis. En [Relieve](../assets/relieve.html), alterna entre mirar una estampa y comparar las tres. En gris, localiza el centro vacío de Cráter y luego compara los formatos. Observa cómo cambian el espacio entre piezas y la voz del título. Las curvas son ilustraciones ficticias, sin valor cartográfico. Reutiliza el razonamiento y crea tu propio motivo.
+
 ## Detectar una idea intercambiable
 
 Aplica esta revisión cuando haya libertad creativa o el usuario señale que el resultado parece una plantilla. Mantén las convenciones de navegación y los controles familiares.
@@ -117,7 +129,7 @@ En [Ronda](../assets/ronda.html), busca la primera función disponible, luego un
 
 ## Diferenciación entre propuestas
 
-Compara diseños sólo cuando el encargo requiera distinguir propuestas o mantener una identidad. Si está instalado el evaluador WDI 1.0 y tienes dos HTML locales de confianza, ejecuta `node scripts/design.mjs compare a.html b.html --scope cross-project --widths 390,1440`. Para rutas de una misma marca usa `--scope same-site`. Si las relaciones son distintas, separa las comparaciones.
+Compara diseños sólo cuando el encargo requiera distinguir propuestas o mantener una identidad. Si está instalado el evaluador WDI y tienes dos HTML locales de confianza, ejecuta `node scripts/design.mjs compare a.html b.html --scope cross-project --widths 390,1440`. Para rutas de una misma marca usa `--scope same-site`. Si las relaciones son distintas, separa las comparaciones.
 
 Lee la secuencia de bloques, la posición del título, la escala y los colores. Una coincidencia sostenida invita a revisar la razón de la estructura. Examina los renders y vincula cada cambio con una diferencia del contenido. Si faltan datos, compara manualmente las acciones y la evidencia que necesita el visitante.
 
@@ -129,6 +141,8 @@ Lee la secuencia de bloques, la posición del título, la escala y los colores. 
 | Alternativas para un mismo brief | La paleta cambia y la estructura se repite | Contrasta dos hipótesis de lectura, por ejemplo evidencia primero frente a explicación del proceso. Evalúa cuál permite decidir con menos ambigüedad. |
 
 Evita cambiar estilos sólo para reducir la semejanza medida. Una secuencia distinta tampoco garantiza originalidad. Registra qué se conserva y qué cambia por una razón del brief.
+
+Desde la 1.1, consulta también `similarTypography` por ancho. Si coincide junto con la estructura entre dos proyectos, prueba otra relación de lectura que ayude a la tarea, por ejemplo pasar de un titular aislado a un índice que alinee datos. Comprueba qué párrafo se midió y descarta la señal si no representa el texto corriente. Un resultado distinto tampoco demuestra originalidad.
 
 ## Fundamento
 
