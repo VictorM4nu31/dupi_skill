@@ -194,3 +194,7 @@ El intento r6 produjo las tres [carteleras de Ronda](results/mimo-095-ronda/READ
 ### 0.9.6 · Diversidad visual
 
 El [ensayo de Ronda](results/mimo-096-ronda/README.md) compara dos generaciones de MiMo, una por versión. Cambiaron el peso de los horarios, los enlaces y la paleta. Persistió la organización cronológica. La salida de 0.9.6 necesitó una corrección de contraste en una copia. El ejemplo independiente demuestra tres composiciones sin sustituir la evidencia original. Pasaron las 36 pruebas locales con Chrome.
+
+### 0.9.7 · Composición dentro de grupos
+
+Pasaron las 37 pruebas locales con Chrome y las validaciones de paquete, quick_validate y agentskills. La prueba de galería conserva el orden general y distingue una distribución interior distinta sólo en escritorio. El [ensayo de Telar](results/mimo-097-telar/README.md) documenta el uso de herramientas, las capturas y las limitaciones de las generaciones individuales.

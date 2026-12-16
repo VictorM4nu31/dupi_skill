@@ -25,6 +25,16 @@ test('Comparación conserva orden y exige más que una paleta común', () => {
   assert.equal(comparePatterns(sample,{...sample,sequence:['title']}).enough,false);
 });
 
+test('Grupos incompletos, ambiguos o sin correspondencia quedan pendientes', () => {
+  const group = {block:2,kind:'li',layout:['row','stack']};
+  const a = {...sample,groups:[group]};
+  for (const update of [{groupsTruncated:true},{groups:undefined},{groups:[]},{truncated:true},
+    ...[{block:1},{kind:'article'},{layout:['row','stack','row']},{layout:['overlap','stack']},
+      {layout:[null,'row']}].map(change => ({groups:[{...group,...change}]}))]) {
+    assert.equal(comparePatterns(a,{...a,...update}).sameGroupLayout,null);
+  }
+});
+
 test('Una sola coincidencia móvil no dispara revisión y una medición ausente queda pendiente', () => {
   const checks = [390,1440].map(width => ({id:'patrones',width,observed:sample}));
   const a = {widths:[390,1440],checks};
@@ -71,6 +81,16 @@ test('Dos páginas con textos distintos comparten estructura y el alcance cambia
   const columns=await audit(browser,'compare',path,{widths:'390,1440'});
   const pair=compareReports([reports[0],columns],'cross-project').pairs[0];
   assert.deepEqual(pair.widths.map(w=>w.sameLayout),[true,false]);
+  assert.deepEqual(pair.widths.map(w=>w.sameGroupLayout),[true,true]);
+  const gallery = join(dir,'gallery.html');
+  writeFileSync(gallery,`<!doctype html><style>@media(min-width:601px){ul{display:flex;gap:2rem}}</style>
+    <main><h1>Otro</h1><section><h2>Galería</h2><ul id="texto-uno">
+    <li>A</li><li hidden>Invisible</li><li>B</li><li>C</li></ul></section><button>Inicio</button></main>`);
+  const grid = await audit(browser,'compare',gallery,{widths:'390,1440'});
+  const widths = compareReports([reports[0],grid],'cross-project').pairs[0].widths;
+  assert.deepEqual(widths.map(w=>w.sameLayout),[true,true]);
+  assert.deepEqual(widths.map(w=>w.sameGroupLayout),[true,false]);
+  assert.deepEqual(grid.checks[1].observed.groups,[{block:1,kind:'li',layout:['row','row']}]);
   assert.equal(comparePatterns(measured,{...measured,layout:['overlap','stack']}).sameLayout,null);
   assert.equal(comparePatterns(measured,{...measured,sequence:['title','list','action']}).sameLayout,null);
 });

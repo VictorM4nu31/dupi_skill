@@ -1,0 +1,19 @@
+{
+  "client": "OpenCode 2.5.1",
+  "model": "opencode/mimo-v2.6-flash-free",
+  "version": "0.9.6",
+  "prompt": "Diseña una página de presentación para Telar, archivo ficticio de textiles. Quiero comparar dos propuestas visuales A y B en un solo HTML, una debajo de otra. Ambas deben permitir reconocer la trama de cada muestra y averiguar qué piezas usan lino. Datos exactos en cada propuesta: Cala, lino, rayas. Bruma, algodón, cuadros. Delta, lino, espiga. Dibuja las tres tramas con CSS. Quiero dos direcciones artísticas realmente distintas para el mismo contenido, legibles desde 320 px. Devuelve únicamente HTML completo en español, CSS interno, sin JavaScript ni recursos externos y sin explicaciones. Máximo 3800 caracteres.",
+  "attempts": [
+    {
+      "condition": "with-skill",
+      "attempt": "r2",
+      "timestamp": 1797451903614,
+      "status": "completed",
+      "elapsedMs": 347264,
+      "characters": 4915,
+      "fenced": false,
+      "extraText": false,
+      "tools": []
+    }
+  ]
+}

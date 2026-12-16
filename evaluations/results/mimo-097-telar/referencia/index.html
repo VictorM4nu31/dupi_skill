@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telar · Dos lecturas del archivo textil</title>
+<style>
+*{box-sizing:border-box}
+body,h1,h2,p,figure{margin:0}
+body{font:1rem/1.4 Arial,sans-serif;color:#292619;background:#faf5e9}
+section{padding:clamp(18px,5vw,74px) max(5vw,50% - 510px)}
+h1,h2{font:normal clamp(40px,7vw,84px)/1 Georgia;letter-spacing:-.055em;margin:20px 0}
+header{display:flex;justify-content:space-between;border-top:2px solid;padding-top:9px;text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:bold}
+article{border-top:1px solid;display:grid;grid-template-columns:1fr 40%;gap:10px;padding:14px 0;align-items:center}
+b{display:block;font:normal clamp(26px,4vw,46px) Georgia}
+i{display:block;height:clamp(82px,9vw,112px);color:#a43722;background:repeating-linear-gradient(90deg,currentColor 0 6px,#f1c998 6px 14px)}
+.c{background:repeating-linear-gradient(0deg,#184238aa 0 12px,transparent 12px 24px),repeating-linear-gradient(90deg,#184238aa 0 12px,#edeabb 12px 24px)}
+.e{background:linear-gradient(135deg,#293e98 25%,transparent 25%) -9px 0,linear-gradient(225deg,#293e98 25%,transparent 25%) -9px 0,linear-gradient(315deg,#293e98 25%,transparent 25%),linear-gradient(45deg,#293e98 25%,transparent 25%),#c2caef;background-size:18px 18px}
+section+section{background:#131f20;color:#faf5e9}
+h2{font-family:Arial;font-weight:900;text-transform:uppercase}
+.grupos,.fibra>div{display:grid;grid-template-columns:2fr 1fr;gap:6px}
+.fibra{display:block}.fibra>div{grid-template-columns:1fr 1fr}
+h3{border-bottom:3px solid #ceee65;color:#ceee65;padding-bottom:6px;margin:12px 0}
+figure i{height:clamp(160px,25vw,300px);margin-bottom:12px}
+strong{display:block;font-size:clamp(18px,3vw,36px);letter-spacing:-.05em}
+</style>
+<section>
+<header>Telar / Archivo textil <span>A · 01—03</span></header>
+<h1>Índice de piezas</h1>
+<article><p><b>Bruma</b>Algodón · Cuadros</p><i class="c"></i></article>
+<article><p><b>Cala</b>Lino · Rayas</p><i></i></article>
+<article><p><b>Delta</b>Lino · Espiga</p><i class="e"></i></article>
+</section>
+<section>
+<header>Telar / Archivo textil <span>B · 02 fibras</span></header>
+<h2>Por fibra</h2>
+<div class="grupos">
+<div class="fibra"><h3>Lino</h3><div>
+<figure><i></i><figcaption><strong>Cala</strong>Rayas</figcaption></figure>
+<figure><i class="e"></i><figcaption><strong>Delta</strong>Espiga</figcaption></figure>
+</div></div>
+<div class="fibra"><h3>Algodón</h3>
+<figure><i class="c"></i><figcaption><strong>Bruma</strong>Cuadros</figcaption></figure>
+</div>
+</div>
+</section></html>

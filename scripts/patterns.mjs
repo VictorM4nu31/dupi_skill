@@ -13,15 +13,37 @@ export function measurePatterns() {
     ['media', 'img,picture,video,canvas,figure,svg'], ['list', 'ul,ol,dl'],
     ['form', 'form,input,textarea'], ['action', 'a[href],button'], ['table', 'table']
   ];
+  const groups = [];
+  let groupsTruncated = false;
+  function relation(a,b) {
+    if (!a.width || !a.height || !b.width || !b.height) return null;
+    if (b.top >= a.bottom || a.top >= b.bottom) return 'stack';
+    return b.left >= a.right || a.left >= b.right ? 'row' : 'overlap';
+  }
   function describe(block) {
     const roles = features.filter(([, selector]) =>
       block.matches(selector) || [...block.querySelectorAll(selector)].some(visible)
     ).map(([role]) => role);
-    const counts = new Map();
-    for (const item of block.querySelectorAll('article,li')) {
-      if (visible(item)) counts.set(item.parentElement, (counts.get(item.parentElement) ?? 0) + 1);
+    const families = new Map();
+    for (const item of block.querySelectorAll('article,li,figure')) {
+      if (!visible(item)) continue;
+      const parent = item.parentElement;
+      if (!families.has(parent)) families.set(parent, {article:[],li:[],figure:[]});
+      families.get(parent)[item.localName].push(item);
     }
-    const repeated = Math.max(0, ...counts.values());
+    let repeated = 0;
+    for (const family of families.values()) {
+      repeated = Math.max(repeated, family.article.length + family.li.length);
+      for (const [kind,items] of Object.entries(family)) {
+        if (items.length < 3) continue;
+        if (groups.length >= 12 || items.length > 24) {
+          groupsTruncated = true;
+          continue;
+        }
+        const boxes = items.map(item => item.getBoundingClientRect());
+        groups.push({block:sequence.length, kind, layout:boxes.slice(1).map((box,i)=>relation(boxes[i],box))});
+      }
+    }
     if (repeated >= 3) roles.push('group-' + repeated);
     return roles.join('+');
   }
@@ -33,12 +55,7 @@ export function measurePatterns() {
     sequence.push(roles);
     if (sequence.length > 64) break;
     const rect = block.getBoundingClientRect();
-    if (previous) {
-      const separateX = rect.left >= previous.right || previous.left >= rect.right;
-      const separateY = rect.top >= previous.bottom || previous.top >= rect.bottom;
-      layout.push(!previous.width || !previous.height || !rect.width || !rect.height ? null :
-        separateY ? 'stack' : separateX ? 'row' : 'overlap');
-    }
+    if (previous) layout.push(relation(previous,rect));
     previous = rect;
   }
   const heading = [...root.querySelectorAll('h1')].find(visible);
@@ -51,7 +68,7 @@ export function measurePatterns() {
       width:Math.round(box.width / innerWidth * 10), weight:style.fontWeight
     };
   }
-  return { sequence:sequence.slice(0,64), truncated:sequence.length > 64, opening, layout };
+  return { sequence:sequence.slice(0,64), truncated:sequence.length > 64, opening, layout, groups, groupsTruncated };
 }
 
 // Longitud de la subsecuencia común más larga. Una sección extra conserva las demás coincidencias.
@@ -82,8 +99,17 @@ export function comparePatterns(a,b) {
   const comparable = enough && common === longest && [a,b].every(item =>
     item.layout?.length === longest - 1 && item.layout.every(value=>value==='row'||value==='stack'));
   const sameLayout = comparable ? a.layout.every((value,i)=>value===b.layout[i]) : null;
+  const aligned = enough && common === longest && !a.groupsTruncated && !b.groupsTruncated &&
+    a.groups?.length && a.groups.length === b.groups?.length && a.groups.every((group,i) => {
+      const other = b.groups[i];
+      return group.block === other.block && group.kind === other.kind &&
+        group.layout.length === other.layout.length &&
+        [...group.layout,...other.layout].every(value => value === 'row' || value === 'stack');
+    });
+  const sameGroupLayout = aligned ? a.groups.every((group,i) =>
+    group.layout.every((value,j) => value === b.groups[i].layout[j])) : null;
   return {
-    common, longest, enough, similarOpening, sharedColors, sameLayout,
+    common, longest, enough, similarOpening, sharedColors, sameLayout, sameGroupLayout,
     paletteOverlap:union.size ? sharedColors.length / union.size : null,
     similarScale:ratio === null ? null : ratio <= 0.1,
     repeated:enough && common / longest >= 0.8 && similarOpening === true

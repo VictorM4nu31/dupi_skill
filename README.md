@@ -1,6 +1,8 @@
 # Web Design Intelligence
 
-Versión 0.9.6 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
+Versión 0.9.7 para planear, diseñar e implementar sitios de marca, landing pages y portafolios.
+
+La 0.9.7 incluye una [guía para comparar dos direcciones](.agents/skills/web-design-intelligence/references/art-direction.md#comprobar-dos-direcciones-para-un-encargo). En [Telar](evaluations/results/mimo-097-telar/comparacion.html) puedes comprobar qué cambia al ordenar las mismas piezas por nombre o agruparlas por fibra, incluso a 320 px. El [informe](evaluations/results/mimo-097-telar/README.md) separa las generaciones de MiMo del ejemplo manual.
 
 La 0.9.6 amplía la [guía de diversidad visual](.agents/skills/web-design-intelligence/references/art-direction.md#diversidad-visual-con-el-mismo-contenido). En [Ronda](.agents/skills/web-design-intelligence/assets/ronda.html) puedes comparar tres formas de organizar la misma cartelera. El [ensayo con MiMo](evaluations/results/mimo-096-ronda/README.md) se conserva aparte.
 
@@ -43,17 +45,17 @@ node --test scripts/*.test.mjs
 
 El comprobador valida el subconjunto de metadatos utilizado por este paquete, rutas relativas autocontenidas y la integridad del catálogo de evaluación. No es un parser YAML general, un validador completo de Agent Skills ni una prueba de calidad visual.
 
-La versión 0.9.6 pasó la validación de referencia con `agentskills validate .agents/skills/web-design-intelligence`. El [historial](evaluations/VALIDATION.md) identifica versiones y métodos.
+La versión 0.9.7 pasó la validación de referencia con `agentskills validate .agents/skills/web-design-intelligence`. El [historial](evaluations/VALIDATION.md) identifica versiones y métodos.
 
 ## Evaluador opcional para HTML local
 
-Desde la raíz, con Node 22 o posterior, instala las dependencias del evaluador. Para usarlo fuera del repositorio, genera una copia con `node scripts/build-cli.mjs`. El destino predeterminado es `dist/wdi-evaluator-0.9.6`. Puedes pasar otra carpeta nueva como argumento. La copia incluye el catálogo y los ejemplos necesarios para report, las versiones fijadas, un inventario SHA-256 y la [guía de instalación](scripts/README.md).
+Desde la raíz, con Node 22 o posterior, instala las dependencias del evaluador. Para usarlo fuera del repositorio, genera una copia con `node scripts/build-cli.mjs`. El destino predeterminado es `dist/wdi-evaluator-0.9.7`. Puedes pasar otra carpeta nueva como argumento. La copia incluye el catálogo y los ejemplos necesarios para report, las versiones fijadas, un inventario SHA-256 y la [guía de instalación](scripts/README.md).
 
 Para empaquetar ambas distribuciones por separado en Windows, ejecuta estos comandos después de generar la copia predeterminada en una carpeta dist limpia.
 
 ```powershell
-tar.exe -a -cf dist/wdi-evaluator-0.9.6.zip -C dist wdi-evaluator-0.9.6
-tar.exe -a -cf dist/web-design-intelligence-0.9.6.zip -C .agents/skills web-design-intelligence
+tar.exe -a -cf dist/wdi-evaluator-0.9.7.zip -C dist wdi-evaluator-0.9.7
+tar.exe -a -cf dist/web-design-intelligence-0.9.7.zip -C .agents/skills web-design-intelligence
 ```
 
 Para desarrollar y ejecutar las pruebas en el repositorio usa los siguientes comandos.
@@ -120,6 +122,8 @@ Cada bloque se describe por los tipos de contenido presentes y el tamaño del ma
 Las coincidencias se etiquetan como revisión de repetición o continuidad según el alcance declarado. El solapamiento de los doce colores de texto más frecuentes y la similitud de escala h1/p (tolerancia del 10 %) aportan contexto. Los umbrales son heurísticos. Contrasta la estructura con los renders, el brief y las [fichas de dirección artística](.agents/skills/web-design-intelligence/references/art-direction.md).
 
 En cada ancho, `sameLayout` compara las posiciones relativas de bloques consecutivos si la secuencia completa de funciones coincide y hay evidencia suficiente. `false` indica que al menos un par pasa de estar lado a lado a estar apilado o viceversa. `true` indica la misma distribución entre pares, aunque puedan cambiar márgenes, proporciones y detalles internos. Las cajas solapadas, sin área o sin correspondencia dejan el campo en `null`. Esta señal complementa el resultado estructural y no puntúa la creatividad.
+
+`sameGroupLayout` aplica esa comparación dentro de los bloques a grupos de 3 a 24 hermanos visibles del mismo tipo (`li`, `article` o `figure`). Alinea por posición de bloque, orden de grupo, tipo y cantidad. Si cambia la secuencia, faltan grupos, se superan 12 grupos o 24 elementos por grupo, o la geometría es ambigua, devuelve `null`. No identifica el contenido de las piezas. Una reordenación de nombres dentro de la misma cuadrícula puede pasar inadvertida.
 
 La salida 0 indica comparación informativa, incluso cuando hay patrones comunes. La salida 2 indica una medición pendiente o un error. Las secuencias de menos de tres bloques, de un solo tipo, truncadas a partir del bloque 65 o sin título medible requieren revisión manual.
 

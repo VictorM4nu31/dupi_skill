@@ -89,6 +89,20 @@ Si superpones texto a una trama, comprueba el contraste sobre cada tono que lo a
 
 Cuando se comparen variaciones de una misma marca, mantén los rasgos aprobados y los controles conocidos. Registra la razón de las excepciones. Una vista operativa puede necesitar la misma estructura en todas sus rutas.
 
+### Comprobar dos direcciones para un encargo
+
+Escribe para ti qué se compara, qué ocupa el primer plano y dónde se encuentra la información secundaria en cada dirección. Conserva el inventario de datos, acciones y estados. Una opción que omite los casos difíciles aparenta más claridad de la que ofrece.
+
+| Pregunta de entrada | Organización posible | Riesgo al reducir el ancho | Comprobación |
+|---|---|---|---|
+| ¿Qué distingue a esta pieza? | Una pieza dominante con anotaciones cercanas | Que el recorte oculte el detalle | Lee cada anotación junto al rasgo que describe. |
+| ¿Qué elementos comparten una propiedad? | Agrupaciones rotuladas por atributo | Que se pierda la pertenencia al grupo | Al recorrerlo en vertical, identifica cada grupo sin recordar un color. |
+| ¿Cómo se relacionan todos? | Una vista conjunta con claves y leyenda | Que la leyenda quede fuera de contexto | Localiza cada elemento con su nombre o clave sin saltar entre pantallas. |
+
+Para dos propuestas solicita evidencia de diferencias independientes. Revisa el orden y las agrupaciones en una pasada. En otra, compara la proporción entre texto e imagen, el tamaño de los elementos y las alineaciones. Si el diseño cambia sólo al modificar los estilos superficiales, vuelve a la pregunta de entrada. Si una estructura fija es parte del encargo, limita la exploración a los grados de libertad acordados.
+
+Con el evaluador, distingue una coincidencia en el orden general de otra dentro de una lista. Una galería puede pasar de retícula a filas sin alterar el orden de las secciones. Examina cada ancho y confirma el cambio en pantalla antes de valorar su utilidad.
+
 ### Ejercicio de comparación
 
 En [Ronda](../assets/ronda.html), busca la primera función disponible, luego una película por su título y por último las funciones de una sola sala. Alterna la vista para cada tarea y activa «Ver en gris». Observa qué información deja de competir por atención, qué distancia separa las alternativas y cuánto tienes que desplazarte en móvil. Usa las preguntas en tu proyecto sin copiar la identidad del ejemplo.

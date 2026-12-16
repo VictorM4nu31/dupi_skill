@@ -13,6 +13,7 @@ Puedes omitir la descarga de Chromium si defines `WDI_BROWSER` con la ruta absol
 
 - `inspect`, `responsive` y `accessibility` revisan recursos, desbordamiento y reglas de axe. `validate` combina esos controles.
 - `visual` mide composición y contraste. `compare` requiere dos o más páginas y el alcance `--scope same-site` o `--scope cross-project`. Las señales visuales requieren revisión humana.
+- En cada ancho, `sameLayout` compara bloques consecutivos y `sameGroupLayout` compara la disposición de hermanos dentro de ellos (3 a 24 elementos visibles del mismo tipo entre `li`, `article` y `figure`, hasta 12 grupos). Un valor `false` indica que al menos un par cambia entre fila y columna. Un valor `null` indica evidencia insuficiente. Estas señales no cambian el dictamen estructural.
 - `repair` necesita `--output copia.html` en la carpeta del original. Sólo conserva una copia si pasa la validación automatizada.
 - `report` recibe una carpeta de caso pareado del catálogo incluido, con inventarios, manifiestos y evidencia. Los resultados del autor se excluyen de la distribución.
 - `node scripts/model-matrix.mjs ruta/iteracion` compara las tres condiciones del catálogo en iteraciones completas ya registradas. Usa carpetas con `with-skill`, `core-only` y `without-skill` por caso. Cada fila de `pairs` resta la referencia (`baseline`) de la condición. Los pares pendientes carecen de diferencias numéricas. La matriz no ejecuta modelos ni mide preferencia visual.
