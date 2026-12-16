@@ -58,7 +58,10 @@ export function measurePatterns() {
     if (previous) layout.push(relation(previous,rect));
     previous = rect;
   }
-  const heading = [...root.querySelectorAll('h1')].find(visible);
+  // Las portadas pueden poner el h1 en la cabecera global y empezar main con un h2.
+  const readable = el => visible(el) && el.innerText.trim();
+  const heading = [...root.querySelectorAll('h1')].find(readable) ??
+    [...document.querySelectorAll('body > header h1')].find(readable);
   let opening = null;
   if (heading) {
     const box = heading.getBoundingClientRect();
@@ -68,7 +71,8 @@ export function measurePatterns() {
       width:Math.round(box.width / innerWidth * 10), weight:style.fontWeight
     };
   }
-  const paragraph = [...root.querySelectorAll('p')].find(el => visible(el) && el.innerText.trim());
+  const paragraph = [...(heading?.closest('body > header') ?? root).querySelectorAll('p')].find(readable) ??
+    [...root.querySelectorAll('p')].find(readable);
   let typography = null;
   if (heading?.innerText.trim() && paragraph) {
     const title = getComputedStyle(heading);

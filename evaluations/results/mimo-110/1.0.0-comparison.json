@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "mode": "compare",
+  "scope": "cross-project",
+  "status": "informativo",
+  "reports": [
+    {
+      "schemaVersion": 1,
+      "mode": "compare",
+      "file": "../evaluations/results/mimo-110/salina/1.0.0/with-skill/index.html",
+      "browser": "159.0.8154.107",
+      "widths": [
+        320,
+        1280
+      ],
+      "status": "aprobado",
+      "checks": [
+        {
+          "id": "patrones",
+          "width": 320,
+          "method": "DOM",
+          "status": "informativo",
+          "observed": {
+            "sequence": [
+              "heading",
+              "list+action+group-3",
+              "heading+text+action+group-3"
+            ],
+            "truncated": false,
+            "opening": {
+              "alignment": "start",
+              "left": 1,
+              "width": 9,
+              "weight": "700"
+            },
+            "typography": {
+              "contrast": 1.88,
+              "mixedFamilies": false,
+              "weightDelta": 300,
+              "tracking": 26
+            },
+            "layout": [
+              "stack",
+              "stack"
+            ],
+            "groups": [
+              {
+                "block": 1,
+                "kind": "li",
+                "layout": [
+                  "stack",
+                  "stack"
+                ]
+              },
+              {
+                "block": 2,
+                "kind": "article",
+                "layout": [
+                  "stack",
+                  "stack"
+                ]
+              }
+            ],
+            "groupsTruncated": false,
+            "colors": [
+              "rgb(21, 36, 43)",
+              "rgb(255, 255, 255)",
+              "rgb(13, 91, 98)",
+              "rgb(231, 236, 236)"
+            ],
+            "scale": 1.88
+          }
+        },
+        {
+          "id": "patrones",
+          "width": 1280,
+          "method": "DOM",
+          "status": "informativo",
+          "observed": {
+            "sequence": [
+              "heading",
+              "list+action+group-3",
+              "heading+text+action+group-3"
+            ],
+            "truncated": false,
+            "opening": {
+              "alignment": "start",
+              "left": 1,
+              "width": 8,
+              "weight": "700"
+            },
+            "typography": {
+              "contrast": 3.38,
+              "mixedFamilies": false,
+              "weightDelta": 300,
+              "tracking": 26
+            },
+            "layout": [
+              "stack",
+              "stack"
+            ],
+            "groups": [
+              {
+                "block": 1,
+                "kind": "li",
+                "layout": [
+                  "stack",
+                  "stack"
+                ]
+              },
+              {
+                "block": 2,
+                "kind": "article",
+                "layout": [
+                  "row",
+                  "row"
+                ]
+              }
+            ],
+            "groupsTruncated": false,
+            "colors": [
+              "rgb(21, 36, 43)",
+              "rgb(255, 255, 255)",
+              "rgb(13, 91, 98)",
+              "rgb(231, 236, 236)"
+            ],
+            "scale": 3.38
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "mode": "compare",
+      "file": "../evaluations/results/mimo-110/orbita/1.0.0/with-skill/index.html",
+      "browser": "159.0.8154.107",
+      "widths": [
+        320,
+        1280
+      ],
+      "status": "aprobado",
+      "checks": [
+        {
+          "id": "patrones",
+          "width": 320,
+          "method": "DOM",
+          "status": "informativo",
+          "observed": {
+            "sequence": [
+              "heading",
+              "text+action",
+              "heading+text+action+group-3"
+            ],
+            "truncated": false,
+            "opening": {
+              "alignment": "start",
+              "left": 2,
+              "width": 8,
+              "weight": "700"
+            },
+            "typography": {
+              "contrast": 1.15,
+              "mixedFamilies": false,
+              "weightDelta": 300,
+              "tracking": 30
+            },
+            "layout": [
+              "stack",
+              "stack"
+            ],
+            "groups": [
+              {
+                "block": 2,
+                "kind": "article",
+                "layout": [
+                  "stack",
+                  "stack"
+                ]
+              }
+            ],
+            "groupsTruncated": false,
+            "colors": [
+              "rgb(242, 239, 230)",
+              "rgb(168, 182, 214)",
+              "rgb(255, 180, 84)",
+              "rgb(10, 15, 30)"
+            ],
+            "scale": 1.15
+          }
+        },
+        {
+          "id": "patrones",
+          "width": 1280,
+          "method": "DOM",
+          "status": "informativo",
+          "observed": {
+            "sequence": [
+              "heading",
+              "text+action",
+              "heading+text+action+group-3"
+            ],
+            "truncated": false,
+            "opening": {
+              "alignment": "start",
+              "left": 1,
+              "width": 3,
+              "weight": "700"
+            },
+            "typography": {
+              "contrast": 1.15,
+              "mixedFamilies": false,
+              "weightDelta": 300,
+              "tracking": 30
+            },
+            "layout": [
+              "stack",
+              "stack"
+            ],
+            "groups": [
+              {
+                "block": 2,
+                "kind": "article",
+                "layout": [
+                  "row",
+                  "row"
+                ]
+              }
+            ],
+            "groupsTruncated": false,
+            "colors": [
+              "rgb(242, 239, 230)",
+              "rgb(168, 182, 214)",
+              "rgb(255, 180, 84)",
+              "rgb(10, 15, 30)"
+            ],
+            "scale": 1.15
+          }
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "left": 0,
+      "right": 1,
+      "finding": "sin-coincidencia-sostenida",
+      "widths": [
+        {
+          "width": 320,
+          "common": 2,
+          "longest": 3,
+          "enough": true,
+          "similarOpening": true,
+          "sharedColors": [],
+          "sameLayout": null,
+          "sameGroupLayout": null,
+          "similarTypography": false,
+          "paletteOverlap": 0,
+          "similarScale": false,
+          "repeated": false
+        },
+        {
+          "width": 1280,
+          "common": 2,
+          "longest": 3,
+          "enough": true,
+          "similarOpening": false,
+          "sharedColors": [],
+          "sameLayout": null,
+          "sameGroupLayout": null,
+          "similarTypography": false,
+          "paletteOverlap": 0,
+          "similarScale": false,
+          "repeated": false
+        }
+      ]
+    }
+  ]
+}

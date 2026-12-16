@@ -1,0 +1,25 @@
+{
+  "client": "opencode v2.5.1",
+  "version": "1.1.0",
+  "model": "opencode/mimo-v2.6-flash-free",
+  "prompt": "Activa la skill web-design-intelligence antes de diseñar. Diseña una página web para Salina, salinas artesanales ficticias. Presenta tres sales con una ilustración CSS original para cada textura. Flor, escamas finas, 80 g, 95 pesos, para terminar ensaladas. Bruma, grano grueso, 250 g, 120 pesos, para costra de pescado. Alba, polvo fino, 150 g, 85 pesos, para pan. Ayuda a elegir por uso y ofrece pedir por correo a pedidos@salina.example. Crea una identidad propia del proyecto y facilita la elección a 320 y 1280 px. Devuelve sólo HTML completo en español con CSS interno, sin recursos externos, SVG, JavaScript ni explicaciones. Máximo 4400 caracteres.",
+  "attempts": [
+    {
+      "condition": "with-skill",
+      "attempt": "r2",
+      "timestamp": 1797463458042,
+      "status": "completed",
+      "elapsedMs": 813082,
+      "characters": 4394,
+      "fenced": false,
+      "extraText": false,
+      "tools": [
+        {
+          "tool": "skill",
+          "status": "completed",
+          "target": "web-design-intelligence"
+        }
+      ]
+    }
+  ]
+}

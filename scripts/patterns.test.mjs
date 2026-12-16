@@ -56,14 +56,18 @@ test('Dos páginas con textos distintos comparten estructura y el alcance cambia
   const dir = mkdtempSync(join(tmpdir(),'wdi compare '));
   t.after(() => rmSync(dir,{recursive:true,force:true}));
   const variants = [];
-  for (const factor of [2,4]) {
+  for (const factor of [2,4,3]) {
     const file = join(dir,'type-' + factor + '.html');
+    const title = '<h1>Secret</h1>';
     writeFileSync(file,`<!doctype html><style>h1{font:2em PrivateFamily,serif}
       @media(min-width:700px){h1{font-size:${factor}em}}</style>
-      <main><h1>Secret</h1><p hidden>Hidden</p><p>Private</p><a href="#">Go</a></main>`);
+      <header>${title}</header>
+      <main><section>${factor===3?'<h1 style="font-size:5em">Local</h1>':'<h2>Intro</h2>'}</section>
+      <p hidden>Hidden</p><p>Private</p><a href="#">Go</a></main>`);
     variants.push(await audit(browser,'compare',file,{widths:'390,1440'}));
   }
   const typePair = compareReports(variants,'cross-project').pairs[0];
+  assert.equal(variants[2].checks[0].observed.typography.contrast,5);
   assert.deepEqual(typePair.widths.map(w=>w.similarTypography),[true,false]);
   assert.equal(typePair.finding,'revisar-repetición');
   assert.doesNotMatch(JSON.stringify(variants[0].checks[0].observed),/Secret|Private/);

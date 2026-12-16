@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Órbita · Sesiones del sábado</title>
+<style>
+:root{--tinta:#0a0f1e;--ficha:#111a30;--papel:#f2efe6;--suave:#a8b6d6;--acento:#ffb454;--borde:#2a3557}
+*{box-sizing:border-box}
+body{margin:0;background:var(--tinta);color:var(--papel);font:16px/1.5 system-ui,sans-serif}
+a{color:var(--acento)}
+a:focus-visible{outline:2px solid #fff}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--borde)}
+.marca{display:flex;gap:12px;align-items:center;padding:16px 0}
+.aro{position:relative;width:40px;height:40px;border:2px solid var(--acento);border-radius:50%;flex:none}
+.aro::after{content:"";position:absolute;right:-4px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--acento)}
+h1{margin:0;font-size:1.15rem;letter-spacing:.3em;text-transform:uppercase}
+h1 span{display:block;font-size:.75rem;font-weight:400;text-transform:none;color:var(--suave)}
+h2{font-size:1.45rem;margin:28px 0 8px}
+.consejo{border-left:3px solid var(--acento);padding:10px 14px;margin:16px 0 0}
+.galeria{display:grid;gap:16px;padding:8px 0 24px}
+@media(min-width:900px){.galeria{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sesion{background:var(--ficha);border:1px solid var(--borde);border-radius:14px;padding:18px;display:flex;flex-direction:column}
+.hora{margin:0;font-size:2.1rem;font-weight:700}
+h3{margin:2px 0 8px;font-size:1.1rem;letter-spacing:.14em;text-transform:uppercase}
+.datos{margin:0 0 14px;color:var(--suave)}
+.datos b{font-weight:700;color:#7fe9a8}
+.no{color:var(--acento)}
+.luna,.saturno,.gemelas{align-self:center;margin:2px 0 16px}
+.luna{width:92px;height:92px;border-radius:50%;background:radial-gradient(15px at 33% 34%,#060a1680,transparent),radial-gradient(11px at 65% 60%,#060a1673,transparent),radial-gradient(circle at 35% 30%,#eef1f7,#8f9bc0)}
+.saturno{width:84px;height:84px;border-radius:50%;position:relative;background:radial-gradient(circle at 34% 30%,#ffe6b8,#b97c33)}
+.saturno::after{content:"";position:absolute;left:-34px;right:-34px;top:50%;height:24px;margin-top:-12px;border:5px solid #e8c88d;border-radius:50%;transform:rotate(-18deg)}
+.gemelas{width:96px;height:92px;position:relative}
+.gemelas::before,.gemelas::after{content:"";position:absolute;border-radius:50%}
+.gemelas::before{width:54px;height:54px;left:2px;top:6px;background:#f5f8ff;box-shadow:0 0 20px 6px #7ea6ff55}
+.gemelas::after{width:32px;height:32px;right:4px;bottom:10px;background:#ffeecb;box-shadow:0 0 16px 5px #ffd69666}
+.btn{display:block;text-decoration:none;border-radius:999px;padding:11px 16px;text-align:center;margin-top:auto;background:var(--acento);color:var(--tinta);font-weight:700}
+.reserva{background:var(--ficha);border-top:1px solid var(--borde);color:var(--suave);padding:26px 0 30px}
+.reserva h2{margin-top:0}
+</style>
+</head>
+<body>
+<header><div class="wrap marca"><span class="aro"></span><h1>Órbita<span>Observatorio · sesiones del sábado</span></h1></div></header>
+<main class="wrap">
+<h2>Elige tu sesión</h2>
+<p class="consejo"><strong>Con plazas:</strong> <a href="#luna">Luna, 19:30</a> tiene 6; <a href="#gemelas">Gemelas, 22:30</a>, 4. Saturno está agotada.</p>
+<div class="galeria">
+<article class="sesion" id="luna">
+<span class="luna"></span>
+<p class="hora">19:30</p>
+<h3>Luna</h3>
+<p class="datos">40 minutos · <b>6 plazas libres</b></p>
+<a class="btn" href="mailto:visitas@orbita.example?subject=Luna%2019:30">Reservar Luna</a>
+</article>
+<article class="sesion" id="saturno">
+<span class="saturno"></span>
+<p class="hora">21:00</p>
+<h3>Saturno</h3>
+<p class="datos">50 minutos · <b class="no">Agotada</b></p>
+</article>
+<article class="sesion" id="gemelas">
+<span class="gemelas"></span>
+<p class="hora">22:30</p>
+<h3>Gemelas</h3>
+<p class="datos">30 minutos · <b>4 plazas libres</b></p>
+<a class="btn" href="mailto:visitas@orbita.example?subject=Gemelas%2022:30">Reservar Gemelas</a>
+</article>
+</div>
+</main>
+<section class="reserva"><div class="wrap">
+<h2>Reserva por correo</h2>
+<p>Escribe a <a href="mailto:visitas@orbita.example">visitas@orbita.example</a> con la sesión y las plazas. Confirmamos.</p>
+</div></section>
+</body>
+</html>

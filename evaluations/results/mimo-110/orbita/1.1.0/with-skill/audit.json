@@ -1,0 +1,258 @@
+{
+  "samples": [
+    {
+      "width": 320,
+      "scroll": 320,
+      "height": 2080,
+      "links": [
+        "mailto:visitas@orbita.example?subject=Reserva%20Luna%2019%3A30",
+        "mailto:visitas@orbita.example?subject=Reserva%20Gemelas%2022%3A30",
+        "mailto:visitas@orbita.example?subject=Reserva%20en%20%C3%93rbita"
+      ],
+      "firstTab": "mailto:visitas@orbita.example?subject=Reserva%20Luna%2019%3A30"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "height": 2042,
+      "links": [
+        "mailto:visitas@orbita.example?subject=Reserva%20Luna%2019%3A30",
+        "mailto:visitas@orbita.example?subject=Reserva%20Gemelas%2022%3A30",
+        "mailto:visitas@orbita.example?subject=Reserva%20en%20%C3%93rbita"
+      ],
+      "firstTab": "mailto:visitas@orbita.example?subject=Reserva%20Luna%2019%3A30"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "height": 1426,
+      "links": [
+        "mailto:visitas@orbita.example?subject=Reserva%20Luna%2019%3A30",
+        "mailto:visitas@orbita.example?subject=Reserva%20Gemelas%2022%3A30",
+        "mailto:visitas@orbita.example?subject=Reserva%20en%20%C3%93rbita"
+      ],
+      "firstTab": "mailto:visitas@orbita.example?subject=Reserva%20Luna%2019%3A30"
+    },
+    {
+      "width": 1280,
+      "scroll": 1280,
+      "height": 947,
+      "links": [
+        "mailto:visitas@orbita.example?subject=Reserva%20Luna%2019%3A30",
+        "mailto:visitas@orbita.example?subject=Reserva%20Gemelas%2022%3A30",
+        "mailto:visitas@orbita.example?subject=Reserva%20en%20%C3%93rbita"
+      ],
+      "firstTab": "mailto:visitas@orbita.example?subject=Reserva%20Luna%2019%3A30"
+    }
+  ],
+  "accessibility": {
+    "schemaVersion": 1,
+    "mode": "accessibility",
+    "file": "../evaluations/results/mimo-110/orbita/1.1.0/with-skill/index.html",
+    "browser": "159.0.8154.107",
+    "widths": [
+      320,
+      1280
+    ],
+    "status": "pendiente",
+    "checks": [
+      {
+        "id": "axe",
+        "width": 320,
+        "method": "navegador",
+        "status": "aprobado",
+        "observed": {
+          "engine": "4.10.3",
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "impact": "serious",
+              "targets": [
+                [
+                  ".agotada"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "revisión-manual",
+        "width": 320,
+        "method": "axe",
+        "status": "pendiente",
+        "observed": [
+          "color-contrast"
+        ]
+      },
+      {
+        "id": "axe",
+        "width": 1280,
+        "method": "navegador",
+        "status": "aprobado",
+        "observed": {
+          "engine": "4.10.3",
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "impact": "serious",
+              "targets": [
+                [
+                  ".agotada"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "revisión-manual",
+        "width": 1280,
+        "method": "axe",
+        "status": "pendiente",
+        "observed": [
+          "color-contrast"
+        ]
+      }
+    ]
+  },
+  "patterns": {
+    "schemaVersion": 1,
+    "mode": "compare",
+    "file": "../evaluations/results/mimo-110/orbita/1.1.0/with-skill/index.html",
+    "browser": "159.0.8154.107",
+    "widths": [
+      320,
+      1280
+    ],
+    "status": "aprobado",
+    "checks": [
+      {
+        "id": "patrones",
+        "width": 320,
+        "method": "DOM",
+        "status": "informativo",
+        "observed": {
+          "sequence": [
+            "title+text",
+            "heading+list+group-4",
+            "heading",
+            "heading+text+action+group-3",
+            "action"
+          ],
+          "truncated": false,
+          "opening": {
+            "alignment": "start",
+            "left": 3,
+            "width": 7,
+            "weight": "700"
+          },
+          "typography": {
+            "contrast": 2.15,
+            "mixedFamilies": true,
+            "weightDelta": 300,
+            "tracking": 16
+          },
+          "layout": [
+            "stack",
+            "stack",
+            "stack",
+            "stack"
+          ],
+          "groups": [
+            {
+              "block": 1,
+              "kind": "li",
+              "layout": [
+                "stack",
+                "stack",
+                "stack"
+              ]
+            },
+            {
+              "block": 3,
+              "kind": "article",
+              "layout": [
+                "stack",
+                "stack"
+              ]
+            }
+          ],
+          "groupsTruncated": false,
+          "colors": [
+            "rgb(26, 25, 22)",
+            "rgb(106, 100, 85)",
+            "rgb(245, 240, 230)",
+            "rgb(180, 69, 31)"
+          ],
+          "scale": 1.87
+        }
+      },
+      {
+        "id": "patrones",
+        "width": 1280,
+        "method": "DOM",
+        "status": "informativo",
+        "observed": {
+          "sequence": [
+            "title+text",
+            "heading+list+group-4",
+            "heading",
+            "heading+text+action+group-3",
+            "action"
+          ],
+          "truncated": false,
+          "opening": {
+            "alignment": "start",
+            "left": 1,
+            "width": 2,
+            "weight": "700"
+          },
+          "typography": {
+            "contrast": 3.23,
+            "mixedFamilies": true,
+            "weightDelta": 300,
+            "tracking": 16
+          },
+          "layout": [
+            "stack",
+            "stack",
+            "stack",
+            "stack"
+          ],
+          "groups": [
+            {
+              "block": 1,
+              "kind": "li",
+              "layout": [
+                "stack",
+                "stack",
+                "stack"
+              ]
+            },
+            {
+              "block": 3,
+              "kind": "article",
+              "layout": [
+                "row",
+                "row"
+              ]
+            }
+          ],
+          "groupsTruncated": false,
+          "colors": [
+            "rgb(26, 25, 22)",
+            "rgb(106, 100, 85)",
+            "rgb(245, 240, 230)",
+            "rgb(180, 69, 31)"
+          ],
+          "scale": 2.8
+        }
+      }
+    ]
+  }
+}

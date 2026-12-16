@@ -1,0 +1,82 @@
+[
+  {
+    "width": 320,
+    "tabs": [
+      {
+        "href": "#flor",
+        "outline": "1px auto rgb(16, 16, 16)",
+        "visible": true
+      },
+      {
+        "href": "#bruma",
+        "outline": "1px auto rgb(16, 16, 16)",
+        "visible": true
+      },
+      {
+        "href": "#alba",
+        "outline": "1px auto rgb(16, 16, 16)",
+        "visible": true
+      },
+      {
+        "href": "mailto:pedidos@salina.example",
+        "outline": "1px auto rgb(16, 16, 16)",
+        "visible": true
+      },
+      {
+        "href": "mailto:pedidos@salina.example",
+        "outline": "1px auto rgb(16, 16, 16)",
+        "visible": true
+      },
+      {
+        "href": "mailto:pedidos@salina.example",
+        "outline": "1px auto rgb(16, 16, 16)",
+        "visible": true
+      },
+      {
+        "href": "mailto:pedidos@salina.example",
+        "outline": "1px auto rgb(16, 16, 16)",
+        "visible": true
+      }
+    ]
+  },
+  {
+    "width": 1280,
+    "tabs": [
+      {
+        "href": "#flor",
+        "outline": "1px auto rgb(16, 16, 16)",
+        "visible": true
+      },
+      {
+        "href": "#bruma",
+        "outline": "1px auto rgb(16, 16, 16)",
+        "visible": true
+      },
+      {
+        "href": "#alba",
+        "outline": "1px auto rgb(16, 16, 16)",
+        "visible": true
+      },
+      {
+        "href": "mailto:pedidos@salina.example",
+        "outline": "1px auto rgb(16, 16, 16)",
+        "visible": true
+      },
+      {
+        "href": "mailto:pedidos@salina.example",
+        "outline": "1px auto rgb(16, 16, 16)",
+        "visible": true
+      },
+      {
+        "href": "mailto:pedidos@salina.example",
+        "outline": "1px auto rgb(16, 16, 16)",
+        "visible": true
+      },
+      {
+        "href": "mailto:pedidos@salina.example",
+        "outline": "1px auto rgb(16, 16, 16)",
+        "visible": false
+      }
+    ]
+  }
+]
