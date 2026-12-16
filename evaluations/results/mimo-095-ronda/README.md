@@ -2,9 +2,29 @@
 
 ## Ronda
 
-Se intentó generar una cartelera de cineclub con MiMo gratuito en OpenCode 2.5.1. Se crearon tres carpetas temporales separadas para el control, el paquete completo y el núcleo. El núcleo contenía sólo SKILL.md. Las tres solicitudes recibieron HTTP 429 antes de producir HTML. El [registro del encargo y los intentos](attempts.json) conserva las condiciones y los intervalos de espera comunicados por el proveedor. No hay resultados de diseño para esta versión.
+El 16 de diciembre de 2026 MiMo gratuito completó las tres carteleras en el intento r6. [Comparación visual](comparacion.html) · [Encargo y eventos](attempts.json).
+
+| Condición | Segundos entre eventos | Caracteres HTML | Contraste a 320 y 1280 px |
+|---|---:|---:|---|
+| [Sin skill](without-skill/index.html) | 311,8 | 2238 | [Fallo en Niebla](without-skill/contrast.json), 3,77 a 1 |
+| [Completa](with-skill/index.html) | 91,9 | 2369 | [Cuatro elementos pendientes por ancho](with-skill/contrast.json) en el fondo rayado |
+| [Sólo núcleo](core-only/index.html) | 57,4 | 2489 | [Aprobado](core-only/contrast.json) |
+
+Las tres páginas muestran las salas, horarios y estados correctos, sin desbordamiento horizontal a 320, 390, 768 y 1280 px. Los enlaces de las dos funciones disponibles se alcanzaron con Tab y sus destinatarios y asuntos coinciden con el encargo. La función agotada carece de enlace. Se revisaron las mediciones de [control](without-skill/layout.json), [paquete](with-skill/layout.json) y [núcleo](core-only/layout.json). El control incluye otro enlace general en el pie. Para que ese enlace no alterase la prueba se midieron los dos enlaces de las películas por separado.
+
+La propuesta completa facilita recorrer los horarios en columna y distingue la función agotada mediante una trama. En su CSS, el texto #a49a8d sobre #14110f alcanza 6,79 a 1. En la franja más clara, blanco al 3,5 % sobre el fondo, se estima #1c1917 y 6,32 a 1. El cálculo complementa el informe automático. No establece conformidad global.
+
+El núcleo excedió el límite de 2400 caracteres y añadió explicaciones tras el bloque HTML. Se conserva la [primera extracción](core-only/extraction-before.txt), a la que ya se había quitado la apertura del bloque Markdown. Se separó el comentario para renderizar el documento sin cambiar el código. El paquete completo activó la skill y leyó las guías artística y de composición. El núcleo activó la skill y el control no registró llamadas a herramientas.
+
+Se usaron carpetas temporales distintas para el control, el paquete y sólo SKILL.md, en ese orden. No se verificó el inventario global en cada sesión. Sólo hubo una entrega por condición. Las diferencias de tiempo incluyen la variación del proveedor y no demuestran una ventaja sostenida. Las tres soluciones usan fondo oscuro y tonos cálidos. Queda por medir la preferencia de lectores independientes.
+
+### Historial de cuota
+
+Las tres solicitudes iniciales recibieron HTTP 429 antes de producir HTML.
 
 El 15 de diciembre de 2026, la solicitud de control volvió a recibir HTTP 429 a las 10:18, 11:31 y 15:01, hora de Ciudad de México. El intento r4 se ejecutó sobre el commit `9c0f72c`, después de vencer la espera anterior. El proveedor pidió otros 4187 segundos. Ese intervalo no garantiza que la cuota se restablezca al finalizar. En cada reintento se detuvo la serie al primer rechazo. No se programaron más solicitudes.
+
+El intento r5 de las 17:27 del mismo día recibió HTTP 429 en el control, más de una hora después del plazo anterior. El proveedor indicó una espera de 3820 segundos, hasta las 18:30:47 de Ciudad de México. No se obtuvo HTML en ninguna condición y no se programaron nuevos intentos.
 
 ### Ensayo manual
 

@@ -16,6 +16,10 @@ test('Ronda distingue horarios, estados, destinatarios y acciones de teclado',{
     assert.ok(Object.values(checks).every(Boolean),JSON.stringify(checks));
     assert.ok(rows.every(row=>row.identified&&row.status&&row.correct&&row.room));
   }
+  const extra=html.replace('<footer>','<footer><a href="mailto:hola@ronda.example">Contacto</a>');
+  assert.ok((await inspectRonda(browser,extra,320)).checks.mails);
+  const skipped=extra.replace('<a aria','<a tabindex="-1" aria');
+  assert.equal((await inspectRonda(browser,skipped,320)).checks.keyboard,false);
   const changed=html.replace('Sala B','Sala A').replace('<b>Agotada</b>','<a href="#x">Agotada</a>')
     .replace('subject=D%C3%A1rsena','subject=Niebla').replace('Agotada','Disponible')
     .replace('demostración','contacto').replace('<a aria','<a tabindex="-1" aria');

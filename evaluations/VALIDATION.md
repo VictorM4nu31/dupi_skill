@@ -186,3 +186,7 @@ El [nuevo ensayo de Ronda](results/mimo-095-ronda/README.md) queda pendiente. El
 ### 15 de diciembre de 2026 · Preparación de Ronda
 
 Dos reintentos manuales recibieron HTTP 429. El segundo se hizo después del plazo inicial. No se programaron más ejecuciones. Pasaron 34 de 34 pruebas con Chrome y tres procesos de prueba simultáneos. Se comprobó la [cartelera de referencia](results/mimo-095-ronda/reference/index.html) a cuatro anchos, se detectaron defectos introducidos deliberadamente y se simuló la reanudación tras un error de cuota. La generación de las tres propuestas reales sigue pendiente.
+
+### 16 de diciembre de 2026 · Ronda completada
+
+El intento r6 produjo las tres [carteleras de Ronda](results/mimo-095-ronda/README.md). Se verificaron cuatro anchos y dos enlaces por condición. Se corrigieron la separación de comentarios tras un bloque HTML y la identificación por teclado de las consultas frente al correo general del pie. Pasaron las 35 pruebas locales. Las limitaciones de contraste y longitud se detallan en el informe.

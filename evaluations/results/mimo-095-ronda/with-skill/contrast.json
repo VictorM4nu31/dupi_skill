@@ -1,0 +1,152 @@
+[
+  {
+    "width": 320,
+    "status": "pendiente",
+    "observed": {
+      "engine": "4.10.3",
+      "passed": {
+        "nodes": 13,
+        "distinct": 3,
+        "pairs": [
+          {
+            "foreground": "#a49a8d",
+            "background": "#14110f",
+            "ratio": 6.79,
+            "expected": "4.5:1",
+            "count": 3,
+            "example": [
+              "li:nth-child(2) > div > .meta"
+            ]
+          },
+          {
+            "foreground": "#e9b44c",
+            "background": "#14110f",
+            "ratio": 9.93,
+            "expected": "4.5:1",
+            "count": 7,
+            "example": [
+              ".sub"
+            ]
+          },
+          {
+            "foreground": "#f5f0e8",
+            "background": "#14110f",
+            "ratio": 16.57,
+            "expected": "3:1",
+            "count": 3,
+            "example": [
+              "h1"
+            ]
+          }
+        ]
+      },
+      "failed": {
+        "nodes": 0,
+        "distinct": 0,
+        "pairs": []
+      },
+      "incomplete": {
+        "nodes": 4,
+        "distinct": 2,
+        "pairs": [
+          {
+            "foreground": null,
+            "background": null,
+            "ratio": 0,
+            "expected": "4.5:1",
+            "count": 3,
+            "example": [
+              ".off > .time"
+            ]
+          },
+          {
+            "foreground": null,
+            "background": null,
+            "ratio": 0,
+            "expected": "3:1",
+            "count": 1,
+            "example": [
+              ".off > div > h2"
+            ]
+          }
+        ]
+      },
+      "sharedColors": []
+    }
+  },
+  {
+    "width": 1280,
+    "status": "pendiente",
+    "observed": {
+      "engine": "4.10.3",
+      "passed": {
+        "nodes": 13,
+        "distinct": 3,
+        "pairs": [
+          {
+            "foreground": "#a49a8d",
+            "background": "#14110f",
+            "ratio": 6.79,
+            "expected": "4.5:1",
+            "count": 3,
+            "example": [
+              "li:nth-child(2) > div > .meta"
+            ]
+          },
+          {
+            "foreground": "#e9b44c",
+            "background": "#14110f",
+            "ratio": 9.93,
+            "expected": "4.5:1",
+            "count": 7,
+            "example": [
+              ".sub"
+            ]
+          },
+          {
+            "foreground": "#f5f0e8",
+            "background": "#14110f",
+            "ratio": 16.57,
+            "expected": "3:1",
+            "count": 3,
+            "example": [
+              "h1"
+            ]
+          }
+        ]
+      },
+      "failed": {
+        "nodes": 0,
+        "distinct": 0,
+        "pairs": []
+      },
+      "incomplete": {
+        "nodes": 4,
+        "distinct": 2,
+        "pairs": [
+          {
+            "foreground": null,
+            "background": null,
+            "ratio": 0,
+            "expected": "4.5:1",
+            "count": 3,
+            "example": [
+              ".off > .time"
+            ]
+          },
+          {
+            "foreground": null,
+            "background": null,
+            "ratio": 0,
+            "expected": "3:1",
+            "count": 1,
+            "example": [
+              ".off > div > h2"
+            ]
+          }
+        ]
+      },
+      "sharedColors": []
+    }
+  }
+]

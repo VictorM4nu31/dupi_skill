@@ -4,7 +4,15 @@ import {readFileSync,writeFileSync,mkdtempSync,existsSync,rmSync} from 'node:fs'
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
-import {runRonda} from './run-ronda.mjs';
+import {runRonda,parseReply} from './run-ronda.mjs';
+
+test('El análisis conserva el HTML y separa los comentarios posteriores al bloque',()=>{
+  const html='<html lang="es">Ronda</html>';
+  assert.deepEqual(parseReply(html),{html,fenced:false,extraText:false});
+  const block='```html\r\n'+html+'\r\n```';
+  assert.deepEqual(parseReply(block),{html,fenced:true,extraText:false});
+  assert.deepEqual(parseReply(block+'\r\n\r\nTexto adicional'),{html,fenced:true,extraText:true});
+});
 
 test('Ronda se detiene ante cuota, respeta la espera y conserva entregas previas sin contactar al proveedor',t=>{
   const folder=mkdtempSync(join(tmpdir(),'ronda-test-'));

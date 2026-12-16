@@ -1,0 +1,284 @@
+[
+  {
+    "width": 320,
+    "status": "fallido",
+    "observed": {
+      "engine": "4.10.3",
+      "passed": {
+        "nodes": 18,
+        "distinct": 10,
+        "pairs": [
+          {
+            "foreground": "#7d746a",
+            "background": "#1d1a17",
+            "ratio": 3.77,
+            "expected": "3:1",
+            "count": 1,
+            "example": [
+              ".ag > .tm"
+            ]
+          },
+          {
+            "foreground": "#a89d8e",
+            "background": "#1d1a17",
+            "ratio": 6.49,
+            "expected": "4.5:1",
+            "count": 3,
+            "example": [
+              ".ag > .rm"
+            ]
+          },
+          {
+            "foreground": "#cbc2b3",
+            "background": "#3a342c",
+            "ratio": 6.97,
+            "expected": "4.5:1",
+            "count": 1,
+            "example": [
+              ".no"
+            ]
+          },
+          {
+            "foreground": "#a89d8e",
+            "background": "#12100e",
+            "ratio": 7.12,
+            "expected": "4.5:1",
+            "count": 2,
+            "example": [
+              "p"
+            ]
+          },
+          {
+            "foreground": "#221a08",
+            "background": "#e8b04b",
+            "ratio": 8.81,
+            "expected": "4.5:1",
+            "count": 2,
+            "example": [
+              "article:nth-child(3) > .ok.st"
+            ]
+          },
+          {
+            "foreground": "#e8b04b",
+            "background": "#1d1a17",
+            "ratio": 8.86,
+            "expected": "4.5:1",
+            "count": 2,
+            "example": [
+              "article:nth-child(3) > .l"
+            ]
+          },
+          {
+            "foreground": "#e8b04b",
+            "background": "#12100e",
+            "ratio": 9.71,
+            "expected": "4.5:1",
+            "count": 2,
+            "example": [
+              "h2"
+            ]
+          },
+          {
+            "foreground": "#f4efe6",
+            "background": "#1d1a17",
+            "ratio": 15.12,
+            "expected": "3:1",
+            "count": 2,
+            "example": [
+              "article:nth-child(3) > .tm"
+            ]
+          },
+          {
+            "foreground": "#f4efe6",
+            "background": "#1d1a17",
+            "ratio": 15.12,
+            "expected": "4.5:1",
+            "count": 2,
+            "example": [
+              "article:nth-child(3) > .ti"
+            ]
+          },
+          {
+            "foreground": "#f4efe6",
+            "background": "#12100e",
+            "ratio": 16.57,
+            "expected": "3:1",
+            "count": 1,
+            "example": [
+              "h1"
+            ]
+          }
+        ]
+      },
+      "failed": {
+        "nodes": 1,
+        "distinct": 1,
+        "pairs": [
+          {
+            "foreground": "#7d746a",
+            "background": "#1d1a17",
+            "ratio": 3.77,
+            "expected": "4.5:1",
+            "count": 1,
+            "example": [
+              ".ag > .ti"
+            ],
+            "suggestion": {
+              "foreground": "#898177",
+              "ratio": 4.512,
+              "percent": 9,
+              "toward": "white"
+            }
+          }
+        ]
+      },
+      "incomplete": {
+        "nodes": 0,
+        "distinct": 0,
+        "pairs": []
+      },
+      "sharedColors": []
+    }
+  },
+  {
+    "width": 1280,
+    "status": "fallido",
+    "observed": {
+      "engine": "4.10.3",
+      "passed": {
+        "nodes": 18,
+        "distinct": 10,
+        "pairs": [
+          {
+            "foreground": "#7d746a",
+            "background": "#1d1a17",
+            "ratio": 3.77,
+            "expected": "3:1",
+            "count": 1,
+            "example": [
+              ".ag > .tm"
+            ]
+          },
+          {
+            "foreground": "#a89d8e",
+            "background": "#1d1a17",
+            "ratio": 6.49,
+            "expected": "4.5:1",
+            "count": 3,
+            "example": [
+              ".ag > .rm"
+            ]
+          },
+          {
+            "foreground": "#cbc2b3",
+            "background": "#3a342c",
+            "ratio": 6.97,
+            "expected": "4.5:1",
+            "count": 1,
+            "example": [
+              ".no"
+            ]
+          },
+          {
+            "foreground": "#a89d8e",
+            "background": "#12100e",
+            "ratio": 7.12,
+            "expected": "4.5:1",
+            "count": 2,
+            "example": [
+              "p"
+            ]
+          },
+          {
+            "foreground": "#221a08",
+            "background": "#e8b04b",
+            "ratio": 8.81,
+            "expected": "4.5:1",
+            "count": 2,
+            "example": [
+              "article:nth-child(3) > .ok.st"
+            ]
+          },
+          {
+            "foreground": "#e8b04b",
+            "background": "#1d1a17",
+            "ratio": 8.86,
+            "expected": "4.5:1",
+            "count": 2,
+            "example": [
+              "article:nth-child(3) > .l"
+            ]
+          },
+          {
+            "foreground": "#e8b04b",
+            "background": "#12100e",
+            "ratio": 9.71,
+            "expected": "4.5:1",
+            "count": 2,
+            "example": [
+              "h2"
+            ]
+          },
+          {
+            "foreground": "#f4efe6",
+            "background": "#1d1a17",
+            "ratio": 15.12,
+            "expected": "3:1",
+            "count": 2,
+            "example": [
+              "article:nth-child(3) > .tm"
+            ]
+          },
+          {
+            "foreground": "#f4efe6",
+            "background": "#1d1a17",
+            "ratio": 15.12,
+            "expected": "4.5:1",
+            "count": 2,
+            "example": [
+              "article:nth-child(3) > .ti"
+            ]
+          },
+          {
+            "foreground": "#f4efe6",
+            "background": "#12100e",
+            "ratio": 16.57,
+            "expected": "3:1",
+            "count": 1,
+            "example": [
+              "h1"
+            ]
+          }
+        ]
+      },
+      "failed": {
+        "nodes": 1,
+        "distinct": 1,
+        "pairs": [
+          {
+            "foreground": "#7d746a",
+            "background": "#1d1a17",
+            "ratio": 3.77,
+            "expected": "4.5:1",
+            "count": 1,
+            "example": [
+              ".ag > .ti"
+            ],
+            "suggestion": {
+              "foreground": "#898177",
+              "ratio": 4.512,
+              "percent": 9,
+              "toward": "white"
+            }
+          }
+        ]
+      },
+      "incomplete": {
+        "nodes": 0,
+        "distinct": 0,
+        "pairs": []
+      },
+      "sharedColors": []
+    }
+  }
+]

@@ -25,6 +25,14 @@ function generate({cwd,prompt}){
   return events;
 }
 
+export function parseReply(text){
+  const fenced=/^```html\s*/i.test(text);
+  const body=text.replace(/^```html\s*/i,'');
+  const block=fenced ? body.match(/^([\s\S]*?)\r?\n```[ \t]*(?:\r?\n|$)/) : null;
+  const html=block?block[1].trim():body.trim();
+  return {html,fenced,extraText:block?!!body.slice(block[0].length).trim():false};
+}
+
 export function runRonda(folder,source,execute=generate){
   const file=join(folder,'attempts.json');
   const record=JSON.parse(readFileSync(file,'utf8'));
@@ -57,7 +65,7 @@ export function runRonda(folder,source,execute=generate){
     }else{
       if(end.part?.reason!=='stop') throw Error('Respuesta incompleta en '+condition);
       const text=events.filter(e=>e.type==='text').map(e=>e.part.text).join('\n').trim();
-      const html=text.replace(/^```html\s*/i,'').replace(/\s*```$/,'');
+      const {html,fenced,extraText}=parseReply(text);
       if(!/<html\b/i.test(html)||/<script|<iframe|<object|<embed|https?:|javascript:|\son\w+=|url\(|@import|http-equiv/i.test(html)){
         writeFileSync(join(cwd,'respuesta.txt'),text,{flag:'wx'});
         throw Error('Revisa la respuesta sin ejecutar en '+cwd);
@@ -66,9 +74,10 @@ export function runRonda(folder,source,execute=generate){
         tool:p.tool,status:p.state.status,target:basename(p.state.input.id??p.state.input.path??'')
       }));
       mkdirSync(join(folder,condition),{recursive:true});
+      if(fenced) writeFileSync(join(folder,condition,'response.md'),text,{flag:'wx'});
       writeFileSync(output,html,{flag:'wx'});
       Object.assign(entry,{status:'completed',elapsedMs:end.timestamp-events[0].timestamp,
-        characters:[...html].length,fenced:text!==html,tools});
+        characters:[...html].length,fenced,extraText,tools});
     }
     record.attempts.push(entry);
     writeFileSync(file,JSON.stringify(record,null,2)+'\n');

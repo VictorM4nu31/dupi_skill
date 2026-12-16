@@ -1,0 +1,158 @@
+{
+  "browser": "159.0.8154.59",
+  "characters": 2369,
+  "samples": [
+    {
+      "width": 320,
+      "rows": [
+        {
+          "time": "18:00",
+          "identified": true,
+          "room": true,
+          "status": true,
+          "correct": true
+        },
+        {
+          "time": "18:30",
+          "identified": true,
+          "room": true,
+          "status": true,
+          "correct": true
+        },
+        {
+          "time": "20:00",
+          "identified": true,
+          "room": true,
+          "status": true,
+          "correct": true
+        }
+      ],
+      "checks": {
+        "title": true,
+        "day": true,
+        "demo": true,
+        "internal": true,
+        "fit": true,
+        "mails": true,
+        "keyboard": true,
+        "offline": true,
+        "length": true
+      },
+      "requests": []
+    },
+    {
+      "width": 390,
+      "rows": [
+        {
+          "time": "18:00",
+          "identified": true,
+          "room": true,
+          "status": true,
+          "correct": true
+        },
+        {
+          "time": "18:30",
+          "identified": true,
+          "room": true,
+          "status": true,
+          "correct": true
+        },
+        {
+          "time": "20:00",
+          "identified": true,
+          "room": true,
+          "status": true,
+          "correct": true
+        }
+      ],
+      "checks": {
+        "title": true,
+        "day": true,
+        "demo": true,
+        "internal": true,
+        "fit": true,
+        "mails": true,
+        "keyboard": true,
+        "offline": true,
+        "length": true
+      },
+      "requests": []
+    },
+    {
+      "width": 768,
+      "rows": [
+        {
+          "time": "18:00",
+          "identified": true,
+          "room": true,
+          "status": true,
+          "correct": true
+        },
+        {
+          "time": "18:30",
+          "identified": true,
+          "room": true,
+          "status": true,
+          "correct": true
+        },
+        {
+          "time": "20:00",
+          "identified": true,
+          "room": true,
+          "status": true,
+          "correct": true
+        }
+      ],
+      "checks": {
+        "title": true,
+        "day": true,
+        "demo": true,
+        "internal": true,
+        "fit": true,
+        "mails": true,
+        "keyboard": true,
+        "offline": true,
+        "length": true
+      },
+      "requests": []
+    },
+    {
+      "width": 1280,
+      "rows": [
+        {
+          "time": "18:00",
+          "identified": true,
+          "room": true,
+          "status": true,
+          "correct": true
+        },
+        {
+          "time": "18:30",
+          "identified": true,
+          "room": true,
+          "status": true,
+          "correct": true
+        },
+        {
+          "time": "20:00",
+          "identified": true,
+          "room": true,
+          "status": true,
+          "correct": true
+        }
+      ],
+      "checks": {
+        "title": true,
+        "day": true,
+        "demo": true,
+        "internal": true,
+        "fit": true,
+        "mails": true,
+        "keyboard": true,
+        "offline": true,
+        "length": true
+      },
+      "requests": []
+    }
+  ]
+}

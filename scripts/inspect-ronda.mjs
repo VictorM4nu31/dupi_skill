@@ -20,10 +20,11 @@ export async function inspectRonda(browser,html,width,capture){
       const clean=s=>s.replace(/\s+/g,' ').trim().toLowerCase();
       const visible=el=>el.getClientRects().length && el.checkVisibility({opacityProperty:true,visibilityProperty:true});
       const links=[...document.querySelectorAll('a[href]')].filter(visible);
+      const consultations=[];
+      const candidates=[...document.body.querySelectorAll('*')].filter(visible);
       const text=clean(document.body.innerText);
       const rows=shows.map(([time,title,room,status])=>{
-        // La caja más pequeña con título y hora debe identificar una sola función.
-        const candidates=[...document.body.querySelectorAll('*')].filter(visible).reverse();
+        // Incluye también los controles hermanos del encabezado de la función.
         const row=candidates.find(el=>{
           const value=clean(el.innerText||'');
           return value.includes(time)&&value.includes(clean(title))&&
@@ -32,26 +33,28 @@ export async function inspectRonda(browser,html,width,capture){
         if(!row) return {time,identified:false};
         const value=clean(row.innerText);
         const actions=links.filter(link=>row.contains(link));
-        const mail=actions[0] && new URL(actions[0].href);
+        const mail=actions[0];
+        const subjects=new URLSearchParams(mail?.search).getAll('subject');
         const correct=status==='agotada'?actions.length===0:
           actions.length===1&&mail.protocol==='mailto:'&&mail.pathname==='hola@ronda.example'&&
-          mail.searchParams.getAll('subject').length===1&&mail.searchParams.get('subject')===title;
+          subjects.length===1&&subjects[0]===title;
+        if(correct&&mail) consultations.push([...document.links].indexOf(mail));
         return {time,identified:true,room:new RegExp('sala\\s*'+room+'\\b','i').test(value),
           status:value.includes(status)&&!value.includes(status==='agotada'?'disponible':'agotada'),correct};
       });
       const resources=document.querySelector('script,img,iframe,object,embed,link[rel=stylesheet],base,meta[http-equiv]');
       const handler=[...document.querySelectorAll('*')].some(el=>el.getAttributeNames().some(n=>n.startsWith('on')));
-      return {rows,checks:{title:text.includes('ronda'),day:text.includes('viernes'),demo:/\bdemo(?:stración)?\b/.test(text),
+      return {rows,consultations,checks:{title:text.includes('ronda'),day:text.includes('viernes'),demo:/\bdemo(?:stración)?\b/.test(text),
         internal:!!document.querySelector('style')&&!resources&&!handler,fit:document.documentElement.scrollWidth<=innerWidth,
-        mails:links.filter(l=>l.protocol==='mailto:').length===2}};
+        mails:consultations.length===2}};
     },shows);
     const reached=new Set();
     for(let i=0;i<12&&reached.size<2;i++){
       await page.keyboard.press('Tab');
-      const href=await page.evaluate(()=>document.activeElement?.getAttribute('href'));
-      if(href?.startsWith('mailto:')) reached.add(href);
+      const index=await page.evaluate(()=>[...document.links].indexOf(document.activeElement));
+      if(data.consultations.includes(index)) reached.add(index);
     }
-    return {width,...data,checks:{...data.checks,keyboard:reached.size===2,offline:!requests.length,
+    return {width,rows:data.rows,checks:{...data.checks,keyboard:reached.size===2,offline:!requests.length,
       length:[...html.trim()].length<=2400},requests};
   } finally {await page.close()}
 }

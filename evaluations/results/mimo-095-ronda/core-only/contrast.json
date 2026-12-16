@@ -1,0 +1,210 @@
+[
+  {
+    "width": 320,
+    "status": "aprobado",
+    "observed": {
+      "engine": "4.10.3",
+      "passed": {
+        "nodes": 17,
+        "distinct": 8,
+        "pairs": [
+          {
+            "foreground": "#8f887c",
+            "background": "#14110e",
+            "ratio": 5.35,
+            "expected": "4.5:1",
+            "count": 4,
+            "example": [
+              ".sub"
+            ]
+          },
+          {
+            "foreground": "#8f887c",
+            "background": "#14110e",
+            "ratio": 5.35,
+            "expected": "3:1",
+            "count": 1,
+            "example": [
+              "li[data-estado=\"agotada\"] > .hora"
+            ]
+          },
+          {
+            "foreground": "#e6b8b0",
+            "background": "#14110e",
+            "ratio": 10.61,
+            "expected": "4.5:1",
+            "count": 1,
+            "example": [
+              "li[data-estado=\"agotada\"] > .meta > .estado"
+            ]
+          },
+          {
+            "foreground": "#8fe0b0",
+            "background": "#1c1916",
+            "ratio": 11.21,
+            "expected": "4.5:1",
+            "count": 2,
+            "example": [
+              "li[data-estado=\"libre\"]:nth-child(2) > .meta > .estado"
+            ]
+          },
+          {
+            "foreground": "#ffd7a0",
+            "background": "#1c1916",
+            "ratio": 12.89,
+            "expected": "4.5:1",
+            "count": 2,
+            "example": [
+              "li[data-estado=\"libre\"]:nth-child(2) > .meta > a"
+            ]
+          },
+          {
+            "foreground": "#f3ede2",
+            "background": "#1c1916",
+            "ratio": 15.01,
+            "expected": "3:1",
+            "count": 2,
+            "example": [
+              "li[data-estado=\"libre\"]:nth-child(2) > .hora"
+            ]
+          },
+          {
+            "foreground": "#f3ede2",
+            "background": "#1c1916",
+            "ratio": 15.01,
+            "expected": "4.5:1",
+            "count": 4,
+            "example": [
+              "li[data-estado=\"libre\"]:nth-child(2) > .titulo"
+            ]
+          },
+          {
+            "foreground": "#f3ede2",
+            "background": "#14110e",
+            "ratio": 16.14,
+            "expected": "3:1",
+            "count": 1,
+            "example": [
+              "h1"
+            ]
+          }
+        ]
+      },
+      "failed": {
+        "nodes": 0,
+        "distinct": 0,
+        "pairs": []
+      },
+      "incomplete": {
+        "nodes": 0,
+        "distinct": 0,
+        "pairs": []
+      },
+      "sharedColors": []
+    }
+  },
+  {
+    "width": 1280,
+    "status": "aprobado",
+    "observed": {
+      "engine": "4.10.3",
+      "passed": {
+        "nodes": 17,
+        "distinct": 8,
+        "pairs": [
+          {
+            "foreground": "#8f887c",
+            "background": "#14110e",
+            "ratio": 5.35,
+            "expected": "4.5:1",
+            "count": 4,
+            "example": [
+              ".sub"
+            ]
+          },
+          {
+            "foreground": "#8f887c",
+            "background": "#14110e",
+            "ratio": 5.35,
+            "expected": "3:1",
+            "count": 1,
+            "example": [
+              "li[data-estado=\"agotada\"] > .hora"
+            ]
+          },
+          {
+            "foreground": "#e6b8b0",
+            "background": "#14110e",
+            "ratio": 10.61,
+            "expected": "4.5:1",
+            "count": 1,
+            "example": [
+              "li[data-estado=\"agotada\"] > .meta > .estado"
+            ]
+          },
+          {
+            "foreground": "#8fe0b0",
+            "background": "#1c1916",
+            "ratio": 11.21,
+            "expected": "4.5:1",
+            "count": 2,
+            "example": [
+              "li[data-estado=\"libre\"]:nth-child(2) > .meta > .estado"
+            ]
+          },
+          {
+            "foreground": "#ffd7a0",
+            "background": "#1c1916",
+            "ratio": 12.89,
+            "expected": "4.5:1",
+            "count": 2,
+            "example": [
+              "li[data-estado=\"libre\"]:nth-child(2) > .meta > a"
+            ]
+          },
+          {
+            "foreground": "#f3ede2",
+            "background": "#1c1916",
+            "ratio": 15.01,
+            "expected": "3:1",
+            "count": 2,
+            "example": [
+              "li[data-estado=\"libre\"]:nth-child(2) > .hora"
+            ]
+          },
+          {
+            "foreground": "#f3ede2",
+            "background": "#1c1916",
+            "ratio": 15.01,
+            "expected": "4.5:1",
+            "count": 4,
+            "example": [
+              "li[data-estado=\"libre\"]:nth-child(2) > .titulo"
+            ]
+          },
+          {
+            "foreground": "#f3ede2",
+            "background": "#14110e",
+            "ratio": 16.14,
+            "expected": "3:1",
+            "count": 1,
+            "example": [
+              "h1"
+            ]
+          }
+        ]
+      },
+      "failed": {
+        "nodes": 0,
+        "distinct": 0,
+        "pairs": []
+      },
+      "incomplete": {
+        "nodes": 0,
+        "distinct": 0,
+        "pairs": []
+      },
+      "sharedColors": []
+    }
+  }
+]

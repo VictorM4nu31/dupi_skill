@@ -54,6 +54,71 @@
       "http": 429,
       "error": "provider.free-limit",
       "retryAfterMs": 4187000
+    },
+    {
+      "condition": "without-skill",
+      "attempt": "r5",
+      "timestamp": 1797377226949,
+      "status": "blocked",
+      "http": 429,
+      "error": "provider.free-limit",
+      "retryAfterMs": 3820000
+    },
+    {
+      "condition": "without-skill",
+      "attempt": "r6",
+      "timestamp": 1797450381716,
+      "status": "completed",
+      "elapsedMs": 311803,
+      "characters": 2238,
+      "fenced": false,
+      "tools": [],
+      "extraText": false
+    },
+    {
+      "condition": "with-skill",
+      "attempt": "r6",
+      "timestamp": 1797450476366,
+      "status": "completed",
+      "elapsedMs": 91945,
+      "characters": 2369,
+      "fenced": false,
+      "tools": [
+        {
+          "tool": "skill",
+          "status": "completed",
+          "target": "web-design-intelligence"
+        },
+        {
+          "tool": "read",
+          "status": "completed",
+          "target": "art-direction.md"
+        },
+        {
+          "tool": "read",
+          "status": "completed",
+          "target": "composition-responsive.md"
+        }
+      ],
+      "extraText": false
+    },
+    {
+      "condition": "core-only",
+      "attempt": "r6",
+      "timestamp": 1797450536407,
+      "status": "completed",
+      "elapsedMs": 57394,
+      "characters": 2489,
+      "fenced": true,
+      "tools": [
+        {
+          "tool": "skill",
+          "status": "completed",
+          "target": "web-design-intelligence"
+        }
+      ],
+      "extraText": true,
+      "beforeExtraction": 3426
     }
   ]
 }
