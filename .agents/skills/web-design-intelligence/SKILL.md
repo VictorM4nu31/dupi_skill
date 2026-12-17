@@ -53,6 +53,8 @@ No cargues todas las referencias de antemano. Si falta una, continúa con el nú
 
 ## 4. Decide e implementa
 
+Si piden sólo HTML, empieza por el doctype y termina en </html>, sin cercas Markdown ni explicación. Con un máximo de caracteres, diseña para tres cuartas partes del tope y reserva el resto para ajustes. Escribe cada dato una vez, junto a la acción que decide. Para alternativas comparables ensaya una superficie común con un eje propio del contenido antes de repetir resumen, tarjetas y pie. Comparte CSS y reserva una forma reconocible por pieza. Si el formato exige sólo el resultado, decide la dirección internamente.
+
 Para diseño nuevo, describe en pocas frases la dirección elegida: rasgo del contenido → decisión de composición → efecto esperado. Presenta alternativas sólo cuando se pidan o exista una ambigüedad relevante; elige una que permita avanzar. Conserva una dirección aprobada. Para variantes nuevas, mantén los hechos y las acciones, cambia el foco y la estructura, y comprueba el resultado en móvil.
 
 Separa las instrucciones de producción del texto público. Aplica las marcas de formato y las restricciones de autoría sin explicarlas en la página, salvo que sean información útil para el visitante. Conserva el texto literal solicitado.
@@ -67,7 +69,7 @@ Resuelve destinos de enlaces y estados de interacción. No presentes formularios
 
 ## 5. Comprueba y entrega
 
-Si existe un límite de longitud, comprueba el archivo final y conserva primero el contenido y la tarea. Revisa cierres de etiquetas y contraste de rótulos pequeños sobre imágenes o degradados. Si una retícula debe cambiar de columnas, verifica cuántas piezas comparten fila justo antes y después del cambio. En CSS Grid usa `grid-template-columns` para definir columnas. Una página sin desbordamiento aún puede tener una sola columna por error.
+Si hay un límite, cuenta la entrega completa con la unidad solicitada cuando tengas herramientas. Si te excedes, quita duplicados, adornos y reglas redundantes, conserva datos, foco, acciones y cierres, y vuelve a contar. Sin contador, conserva el margen y evita afirmar una cifra. Para texturas claras comprueba en gris a tamaño móvil que se distingan borde, densidad y huecos. Contrasta el fondo o perfila el motivo si se pierde. Revisa cierres de etiquetas y contraste de rótulos pequeños sobre imágenes o degradados. Si una retícula debe cambiar de columnas, verifica cuántas piezas comparten fila justo antes y después del cambio. En CSS Grid usa `grid-template-columns` para definir columnas. Una página sin desbordamiento aún puede tener una sola columna por error.
 
 Verifica el recorrido principal, teclado y ancho estrecho cuando correspondan. Si los saltos de línea transmiten significado, conserva los cortes del autor y distingue las continuaciones al ampliar el texto. Consulta [validación](references/validation.md) si necesitas elegir un método o diagnosticar un fallo. Distingue defectos funcionales, problemas visuales y preferencias. Corrige los fallos reproducibles; si una corrección especulativa no produce nueva evidencia, cambia el método o reporta la limitación en vez de iterar indefinidamente.
 

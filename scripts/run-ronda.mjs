@@ -28,16 +28,18 @@ export function partialToolSummary(stdout){
   }));
 }
 
-export function generate({cwd,prompt,server}){
+export function generate({cwd,prompt,server,timeout=timeoutMs}){
+  if(!Number.isSafeInteger(timeout)||timeout<1||timeout>1800000) throw Error('Tiempo de generación inválido');
   const exe=process.env.WDI_OPENCODE || (process.platform==='win32'
     ? join(process.env.APPDATA,'npm/node_modules/@opencode/cli/bin/opencode.exe'):'opencode');
   const connection=server ? ['--server',server.url] : ['--standalone'];
   const result=spawnSync(exe,['run',...connection,'--archived','--format','json','-m',model,prompt],{
-    cwd,windowsHide:true,encoding:'utf8',timeout:timeoutMs,maxBuffer:16*1024*1024,
+    cwd,windowsHide:true,encoding:'utf8',timeout,maxBuffer:16*1024*1024,
     env:{...process.env,...server?.auth,OPENCODE_CONFIG_CONTENT:JSON.stringify({permission:permissions})}
   });
   if(result.error) {
     if(result.error.code==='ETIMEDOUT'){
+      result.error.timeoutMs=timeout;
       result.error.partialTools=partialToolSummary(result.stdout??'');
     }
     throw result.error;
@@ -82,7 +84,7 @@ export function runRonda(folder,source,execute=generate,selected=conditions){
       events=execute({cwd,prompt:record.prompt,condition});
     } catch(error) {
       if(error.code!=='ETIMEDOUT') throw error;
-      const entry={condition,attempt,timestamp:Date.now(),status:'timeout',error:error.code,timeoutMs};
+      const entry={condition,attempt,timestamp:Date.now(),status:'timeout',error:error.code,timeoutMs:error.timeoutMs??timeoutMs};
       if(error.partialTools) entry.partialTools=error.partialTools;
       record.attempts.push(entry);
       writeFileSync(file,JSON.stringify(record,null,2)+'\n');

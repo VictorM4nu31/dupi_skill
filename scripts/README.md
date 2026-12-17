@@ -6,8 +6,11 @@ Desde la carpeta que contiene `scripts/` y `evaluations/`, usa Node.js 22 o post
 npm ci --prefix scripts --ignore-scripts
 node scripts/node_modules/playwright/cli.js install chromium
 node scripts/design.mjs --help
+node scripts/html-budget.mjs evaluations/fixtures/existing-page/index.html 4400
 node scripts/design.mjs validate evaluations/fixtures/existing-page/index.html --widths 320,1440 --compact evidencia.json
 ```
+
+Para un encargo de sólo HTML con límite de caracteres, pasa la respuesta completa a `html-budget.mjs` antes de extraer el código. Cuenta puntos de código Unicode, incluidos espacios y saltos de línea tal como se guardaron. Comprueba el doctype HTML5 al inicio y el cierre de html al final. Devuelve 0 si pasa, 1 si incumple el contrato y 2 si falla la lectura o el uso. No valida el contenido interno ni modifica archivos. Funciona con Node sin instalar dependencias.
 
 Puedes omitir la descarga de Chromium si defines `WDI_BROWSER` con la ruta absoluta a Chrome o Chromium. El navegador ejecuta JavaScript local con la red desactivada. Usa únicamente HTML de confianza.
 

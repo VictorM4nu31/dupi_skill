@@ -4,7 +4,13 @@ import {readFileSync,writeFileSync,mkdtempSync,existsSync,rmSync} from 'node:fs'
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
-import {runRonda,parseReply,partialToolSummary} from './run-ronda.mjs';
+import {runRonda,parseReply,partialToolSummary,generate} from './run-ronda.mjs';
+
+test('El diagnóstico rechaza esperas inválidas antes de lanzar OpenCode',()=>{
+  for(const timeout of [0,-1,1.2,NaN,1800001]){
+    assert.throws(()=>generate({timeout}),/Tiempo de generación inválido/);
+  }
+});
 
 test('Una traza interrumpida descarta texto y rutas, conserva sólo llamadas completas',()=>{
   const events=[
@@ -79,13 +85,15 @@ test('Un timeout de MiMo queda registrado y se reanuda sólo bajo petición',t=>
   const execute=({cwd})=>{
     t.after(()=>rmSync(cwd,{recursive:true,force:true}));
     if(++calls===1) throw Object.assign(new Error('timeout'),{code:'ETIMEDOUT'});
+    if(calls===2) throw Object.assign(new Error('timeout'),{code:'ETIMEDOUT',timeoutMs:1800000});
     return [{type:'text',timestamp:1,part:{text:'<html>Telar</html>'}},
       {type:'step_finish',timestamp:2,part:{reason:'stop'}}];
   };
-  assert.equal(runRonda(folder,source,execute).status,'timeout');
+  assert.equal(runRonda(folder,source,execute).timeoutMs,900000);
   assert.equal(calls,1);
+  assert.equal(runRonda(folder,source,execute).timeoutMs,1800000);
   assert.equal(existsSync(join(folder,'without-skill','index.html')),false);
   assert.equal(runRonda(folder,source,execute,['without-skill']).status,'completed');
   assert.deepEqual(JSON.parse(readFileSync(file,'utf8')).attempts.map(a=>[a.attempt,a.status]),
-    [['r2','timeout'],['r3','completed']]);
+    [['r2','timeout'],['r3','timeout'],['r4','completed']]);
 });

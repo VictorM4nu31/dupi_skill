@@ -1,0 +1,5 @@
+{
+  "timeoutMs": 1800000,
+  "attempt": "r4",
+  "purpose": "Diagnóstico fuera del protocolo de 900 segundos"
+}

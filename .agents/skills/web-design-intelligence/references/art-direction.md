@@ -56,6 +56,12 @@ Identifica las representaciones del proceso. Evita que números de piezas, área
 
 Para comparar dos formas de ordenar el mismo contenido, consulta [Archivo de semillas](../assets/seed-archive.html). Cada muestra conserva su identificador y su dibujo al cambiar de grupo. Adapta la regla al contenido real y comprueba si el visitante reconoce las relaciones sin ayuda del movimiento.
 
+### Cuando el motivo se pierde al reducirlo
+
+Oculta mentalmente los rótulos y busca el rasgo que identifica cada muestra a su tamaño final. Si las luces se funden con el soporte, compara un contorno continuo con un fondo más oscuro. Si los trazos se funden entre sí, reduce su número antes de reducir su grosor. Comprueba la muestra más pequeña en gris y devuelve siempre los nombres al resultado. El contraste del texto no verifica el dibujo.
+
+Si repites una portada seguida de tres fichas, ensaya otra lectura con los mismos datos. Una colección de materiales puede usar una franja continua de muestras junto a una columna de usos. En una secuencia temporal, alinea los hitos sobre un eje y acerca cada acción al momento correspondiente. Elige el cambio sólo si el usuario puede decidir con menos saltos. No dupliques toda la información en un índice y en el detalle.
+
 ## Dirección por tarea y ritmo
 
 Dibuja el primer pantallazo con tres masas de gris para texto, imagen y espacio. Marca la primera y segunda fijación que buscas. Después compón con el título real más largo. Si invade la segunda zona, cambia el corte de línea o la relación de anchos antes de reducir toda la escala.
