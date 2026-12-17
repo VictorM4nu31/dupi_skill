@@ -35,7 +35,8 @@ El [comparador](../scripts/patterns.mjs) devuelve `similarTypography` por ancho.
 - [x] Fijar el [protocolo para Salina y Órbita](../evaluations/results/mimo-110/protocolo.md) antes de generar. Se comparan la 1.0.0 (`79f57e1`) y la 1.1.0 en desarrollo (`6529a20`) con OpenCode 2.5.1, MiMo gratuito, activación solicitada, 4400 caracteres y 15 minutos por llamada.
 - [x] Completar y comparar las cuatro entregas. Las cuatro registraron activación de la skill. Hubo cinco llamadas a MiMo gratuito, incluido un intento agotado.
 - [x] Preparar y probar la [ficha A/B de ambos encargos](../evaluations/results/mimo-110/revision.html) con capturas en color y gris a 320 y 1280 px y descarga de respuestas.
-- [ ] Revisar a ciegas a 320 y 1280 px. Registrar qué se entiende primero, si se completa la tarea y qué rasgo distingue cada sector. Admitir empate y documentar defectos por separado.
+- [x] Recoger la [respuesta a la ficha original](../evaluations/results/mimo-110/revision-usuario.json) el 17 de diciembre. El usuario eligió **ninguna** para ambos encargos porque no distinguía las propuestas. No se confirmó qué anchos revisó ni si reconoció las versiones.
+- [ ] Comprobar en una nueva revisión a 320 y 1280 px si se distinguen las muestras y los estados, qué se entiende primero y si se puede completar la tarea. La revisión original no aporta una preferencia ganadora.
 - [ ] Corregir regresiones, repetir las pruebas afectadas y empaquetar la versión estable con su registro de distribución.
 
 ### Bitácora del piloto
@@ -57,5 +58,15 @@ El [comparador](../scripts/patterns.mjs) devuelve `similarTypography` por ancho.
 - [x] Verificar las dos copias locales. Se probaron el recorrido de teclado y el ancho a 320, 390, 768 y 1280 px. Axe no detectó infracciones a 320 ni a 1280 px. Pasaron 60 pruebas sin omisiones y los validadores de la skill. El tiempo adicional es opcional y el valor predeterminado sigue en 900 segundos.
 - [x] Preparar comparaciones abiertas de [texturas de Salina](../evaluations/results/mimo-110-ajustes/texturas.html) y [horarios de Órbita](../evaluations/results/mimo-110-ajustes/horarios.html). Cada ficha compara la respuesta de MiMo con una edición local en color y gris. La revisión a ciegas del piloto original sigue separada.
 - [ ] Confirmar con entregas nuevas sin edición que se respeten los 4400 caracteres, el contraste y la separación de las texturas. La [comparación estructural](../evaluations/results/mimo-110-ajustes/with-skill.json) devolvió evidencia insuficiente por la escasa variedad de bloques medibles. Una diferencia de tipografía por sí sola no demuestra diversidad.
+
+### Tercera evaluación · 17 de diciembre
+
+- [x] Distribuir el presupuesto de caracteres entre texto, estructura e ilustraciones antes de generar. Reforzar el contraste del motivo con su soporte y la diferenciación de estados por forma y texto.
+- [x] Preparar [verificación local](../scripts/verify-110.mjs) de inventario, activación, formato, longitud, ancho, teclado y axe. El piloto mantiene los mensajes y el modelo originales. OpenCode pasó a 2.6.1 y se amplió el máximo por llamada a 1800 segundos. No se puede aislar el efecto del cambio de instrucciones.
+- [x] Construir paquetes preliminares locales de la skill y el evaluador. Se verificó el contenido de los 15 y 23 archivos respectivos contra sus fuentes. La 1.0.0 sigue siendo la distribución estable.
+- [x] Registrar [dos borradores y dos revisiones de MiMo gratuito](../evaluations/results/mimo-110-verificacion/README.md) sin editar las respuestas. Salina pasó de 4538 a 4144 caracteres. Órbita pasó de 5971 a 4460 tras un intento agotado y un reintento. Las dos revisiones pasan ancho, recorrido de teclado y axe. Órbita sigue incumpliendo el límite por 60 caracteres.
+- [x] Probar el [comparador de detalle](../evaluations/results/mimo-110-verificacion/revision.html) al 100 %, 200 % y ajustado, en color y gris, con capturas de 320 y 1280 px. La revisión abierta permite comparar rondas y ver el efecto de comunicar los defectos al modelo.
+- [x] Validar la [copia compacta local de Órbita](../evaluations/results/mimo-110-verificacion/orbita-revision/compacto/index.html) de 4349 caracteres. Con renderizado por software se obtuvieron capturas idénticas a la revisión de MiMo a 320, 390, 768 y 1280 px, con los mismos textos y destinos. Esta copia se excluye de la evaluación del modelo. Pasaron las 64 pruebas sin omisiones y los tres validadores de la skill.
+- [ ] Confirmar que ambas entregas cumplan el presupuesto sin edición local. Evaluar si la revisión por el modelo conserva las diferencias percibidas y reduce errores en encargos nuevos antes de declarar estable la versión.
 
 Para cerrar la versión, exigir que las tareas esenciales sigan siendo posibles con teclado y en móvil. Si las dos páginas parecen intercambiables al ocultar la marca, revisar la decisión compartida antes de publicar. Una preferencia aislada sólo describe ese encargo.

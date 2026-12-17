@@ -1,0 +1,78 @@
+{
+  "control": {
+    "installed": false,
+    "sha256": null,
+    "samples": [
+      {
+        "ms": 149,
+        "ids": [
+          "opencode",
+          "report"
+        ]
+      },
+      {
+        "ms": 870,
+        "ids": [
+          "browser",
+          "opencode",
+          "report"
+        ]
+      },
+      {
+        "ms": 1588,
+        "ids": [
+          "browser",
+          "opencode",
+          "report"
+        ]
+      },
+      {
+        "ms": 2293,
+        "ids": [
+          "browser",
+          "opencode",
+          "report"
+        ]
+      }
+    ]
+  },
+  "treatment": {
+    "installed": true,
+    "sha256": "d0e316e0c93ee070750ccbe40787ec10a2b9a12bc7a1dcee30dec9a1debac35c",
+    "samples": [
+      {
+        "ms": 112,
+        "ids": []
+      },
+      {
+        "ms": 822,
+        "ids": [
+          "browser",
+          "opencode",
+          "report",
+          "web-design-intelligence"
+        ]
+      },
+      {
+        "ms": 1539,
+        "ids": [
+          "browser",
+          "opencode",
+          "report",
+          "web-design-intelligence"
+        ]
+      },
+      {
+        "ms": 2255,
+        "ids": [
+          "browser",
+          "opencode",
+          "report",
+          "web-design-intelligence"
+        ]
+      }
+    ]
+  },
+  "method": "GET /api/skill",
+  "timestamp": "2026-12-17T15:38:24.817Z"
+}

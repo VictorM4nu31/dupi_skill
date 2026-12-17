@@ -1,0 +1,312 @@
+{
+  "attempt": {
+    "condition": "with-skill",
+    "attempt": "r2",
+    "timestamp": 1797524134757,
+    "status": "completed",
+    "elapsedMs": 172042,
+    "characters": 4144,
+    "fenced": false,
+    "extraText": false,
+    "tools": [
+      {
+        "tool": "skill",
+        "status": "completed",
+        "target": "web-design-intelligence"
+      }
+    ]
+  },
+  "revision": true,
+  "coreHash": "d0e316e0c93ee070750ccbe40787ec10a2b9a12bc7a1dcee30dec9a1debac35c",
+  "inventory": {
+    "control": {
+      "installed": false,
+      "sha256": null,
+      "samples": [
+        {
+          "ms": 158,
+          "ids": []
+        },
+        {
+          "ms": 879,
+          "ids": [
+            "browser",
+            "opencode",
+            "report"
+          ]
+        },
+        {
+          "ms": 1591,
+          "ids": [
+            "browser",
+            "opencode",
+            "report"
+          ]
+        },
+        {
+          "ms": 2307,
+          "ids": [
+            "browser",
+            "opencode",
+            "report"
+          ]
+        }
+      ]
+    },
+    "treatment": {
+      "installed": true,
+      "sha256": "d0e316e0c93ee070750ccbe40787ec10a2b9a12bc7a1dcee30dec9a1debac35c",
+      "samples": [
+        {
+          "ms": 129,
+          "ids": []
+        },
+        {
+          "ms": 839,
+          "ids": [
+            "browser",
+            "opencode",
+            "report",
+            "web-design-intelligence"
+          ]
+        },
+        {
+          "ms": 1556,
+          "ids": [
+            "browser",
+            "opencode",
+            "report",
+            "web-design-intelligence"
+          ]
+        },
+        {
+          "ms": 2274,
+          "ids": [
+            "browser",
+            "opencode",
+            "report",
+            "web-design-intelligence"
+          ]
+        }
+      ]
+    },
+    "method": "GET /api/skill",
+    "timestamp": "2026-12-17T16:12:41.056Z"
+  },
+  "promptMatches": true,
+  "budget": {
+    "limit": 4400,
+    "characters": 4144,
+    "remaining": 256,
+    "issues": [],
+    "ok": true
+  },
+  "samples": [
+    {
+      "width": 320,
+      "scroll": 320,
+      "tabs": [
+        {
+          "href": "mailto:pedidos@salina.example",
+          "outline": "3px solid rgb(156, 59, 18)",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "tabs": [
+        {
+          "href": "mailto:pedidos@salina.example",
+          "outline": "3px solid rgb(156, 59, 18)",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "tabs": [
+        {
+          "href": "mailto:pedidos@salina.example",
+          "outline": "3px solid rgb(156, 59, 18)",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "scroll": 1280,
+      "tabs": [
+        {
+          "href": "mailto:pedidos@salina.example",
+          "outline": "3px solid rgb(156, 59, 18)",
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "accessibility": {
+    "schemaVersion": 1,
+    "mode": "accessibility",
+    "file": "index.html",
+    "browser": "159.0.8154.107",
+    "widths": [
+      320,
+      1280
+    ],
+    "status": "aprobado",
+    "checks": [
+      {
+        "id": "axe",
+        "width": 320,
+        "method": "navegador",
+        "status": "aprobado",
+        "observed": {
+          "engine": "4.10.3",
+          "violations": [],
+          "incomplete": []
+        }
+      },
+      {
+        "id": "axe",
+        "width": 1280,
+        "method": "navegador",
+        "status": "aprobado",
+        "observed": {
+          "engine": "4.10.3",
+          "violations": [],
+          "incomplete": []
+        }
+      }
+    ]
+  },
+  "patterns": {
+    "schemaVersion": 1,
+    "mode": "compare",
+    "file": "index.html",
+    "browser": "159.0.8154.107",
+    "widths": [
+      320,
+      1280
+    ],
+    "status": "aprobado",
+    "checks": [
+      {
+        "id": "patrones",
+        "width": 320,
+        "method": "DOM",
+        "status": "informativo",
+        "observed": {
+          "sequence": [
+            "title+text",
+            "text",
+            "heading+text+group-3",
+            "heading+text+action"
+          ],
+          "truncated": false,
+          "opening": {
+            "alignment": "start",
+            "left": 1,
+            "width": 5,
+            "weight": "400"
+          },
+          "typography": {
+            "contrast": 2.91,
+            "mixedFamilies": true,
+            "weightDelta": -200,
+            "tracking": 20
+          },
+          "layout": [
+            "stack",
+            "stack",
+            "stack"
+          ],
+          "groups": [
+            {
+              "block": 2,
+              "kind": "article",
+              "layout": [
+                "stack",
+                "stack"
+              ]
+            }
+          ],
+          "groupsTruncated": false,
+          "colors": [
+            "rgb(25, 23, 19)",
+            "rgb(111, 101, 82)",
+            "rgb(156, 59, 18)",
+            "rgb(244, 239, 228)"
+          ],
+          "scale": 2.13
+        }
+      },
+      {
+        "id": "patrones",
+        "width": 1280,
+        "method": "DOM",
+        "status": "informativo",
+        "observed": {
+          "sequence": [
+            "title+text",
+            "text",
+            "heading+text+group-3",
+            "heading+text+action"
+          ],
+          "truncated": false,
+          "opening": {
+            "alignment": "start",
+            "left": 1,
+            "width": 3,
+            "weight": "400"
+          },
+          "typography": {
+            "contrast": 6.55,
+            "mixedFamilies": true,
+            "weightDelta": -200,
+            "tracking": 20
+          },
+          "layout": [
+            "stack",
+            "stack",
+            "stack"
+          ],
+          "groups": [
+            {
+              "block": 2,
+              "kind": "article",
+              "layout": [
+                "row",
+                "row"
+              ]
+            }
+          ],
+          "groupsTruncated": false,
+          "colors": [
+            "rgb(25, 23, 19)",
+            "rgb(111, 101, 82)",
+            "rgb(156, 59, 18)",
+            "rgb(244, 239, 228)"
+          ],
+          "scale": 4.8
+        }
+      }
+    ]
+  },
+  "review": {
+    "rules": {
+      "originalBriefAndDraft": true,
+      "installed": true,
+      "activated": true,
+      "htmlOnly": true,
+      "length": true,
+      "fits": true,
+      "keyboard": true,
+      "axe": true
+    },
+    "failed": [],
+    "incomplete": []
+  }
+}

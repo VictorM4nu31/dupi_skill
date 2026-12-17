@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salina · sales artesanales</title>
+<style>
+:root{--ink:#191713;--paper:#f4efe4;--mute:#6f6552;--hot:#9c3b12;--rule:#d9d1c1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Georgia,serif}
+.wrap{max-width:1120px;margin:auto;padding:0 20px 56px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;border-bottom:3px solid var(--ink);padding:18px 0 8px}
+h1{margin:0;font-weight:400;font-size:clamp(32px,10vw,72px);letter-spacing:.2em;text-transform:uppercase}
+.tag{margin:0;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.lede{font-size:clamp(19px,3vw,25px);max-width:22em;margin:22px 0 0}
+.sub{font:600 12px/1.5 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin:28px 0 10px}
+.g{display:grid;gap:16px}
+@media(min-width:760px){.g{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}}
+.c{border:2px solid var(--ink);background:#fffdf7;display:flex;flex-direction:column}
+.sw{aspect-ratio:4/3;border-bottom:2px solid var(--ink)}
+.bd{padding:14px 16px 18px;flex:1}
+.u{font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--hot);margin:0}
+.c h2{margin:4px 0 0;font-size:29px;font-weight:400;letter-spacing:.08em}
+.gr{margin:0;font-style:italic;color:var(--mute)}
+.m{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:14px 0 0;padding-top:10px;border-top:1px solid var(--rule);font:15px/1.4 system-ui,sans-serif}
+.m b{font-size:19px}
+.ped{margin-top:34px;border-top:3px solid var(--ink);padding-top:16px;display:grid;gap:12px}
+@media(min-width:760px){.ped{grid-template-columns:1fr 1.3fr;gap:24px}}
+.ped h2{margin:0;font-size:24px;font-weight:400;letter-spacing:.14em;text-transform:uppercase}
+.ped p{margin:0;max-width:32em}
+.mail{display:inline-block;font:600 17px/1.3 system-ui,sans-serif;background:var(--ink);color:var(--paper);padding:12px 16px;text-decoration:none;margin-top:10px}
+.mail:hover,.mail:focus{background:var(--hot)}
+a:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+footer{margin-top:30px}
+.sw.f{background-color:#c9c0ac;background-image:repeating-linear-gradient(52deg,#fffef9 0 6px,transparent 6px 15px),repeating-linear-gradient(-38deg,rgba(255,255,255,.9) 0 5px,transparent 5px 17px)}
+.sw.b{background-color:#a99e86;background-image:radial-gradient(circle at 14% 24%,#fffdf6 0 6px,transparent 7px),radial-gradient(circle at 42% 62%,#f7f1e4 0 8px,transparent 9px),radial-gradient(circle at 68% 28%,#fffefb 0 5px,transparent 6px),radial-gradient(circle at 86% 74%,#e6decc 0 7px,transparent 8px),radial-gradient(circle at 54% 86%,#fffdf7 0 6px,transparent 7px),repeating-linear-gradient(0deg,rgba(30,24,14,.16) 0 2px,transparent 2px 11px)}
+.sw.a{background-color:#f6f3ea;background-image:radial-gradient(circle,#b3aa98 .9px,transparent 1px),radial-gradient(circle,#8d8574 .9px,transparent 1px);background-size:5px 5px,5px 5px;background-position:0 0,2px 3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Salina</h1>
+<p class="tag">Sales artesanales · tres granos · tres usos</p>
+</header>
+<p class="lede">Tres texturas, tres usos. Elige por lo que vas a cocinar.</p>
+<p class="sub">Elige por uso · mismas muestras para comparar el grano</p>
+<div class="g">
+<article class="c">
+<div class="sw f" role="img" aria-label="Escamas finas"></div>
+<div class="bd">
+<p class="u">Terminar ensaladas</p>
+<h2>Flor</h2>
+<p class="gr">escamas finas</p>
+<p class="m"><span>80 g</span><b>95 pesos</b></p>
+</div>
+</article>
+<article class="c">
+<div class="sw b" role="img" aria-label="Grano grueso"></div>
+<div class="bd">
+<p class="u">Costra de pescado</p>
+<h2>Bruma</h2>
+<p class="gr">grano grueso</p>
+<p class="m"><span>250 g</span><b>120 pesos</b></p>
+</div>
+</article>
+<article class="c">
+<div class="sw a" role="img" aria-label="Polvo fino"></div>
+<div class="bd">
+<p class="u">Pan</p>
+<h2>Alba</h2>
+<p class="gr">polvo fino</p>
+<p class="m"><span>150 g</span><b>85 pesos</b></p>
+</div>
+</article>
+</div>
+<section class="ped">
+<h2>Pedir</h2>
+<div>
+<p>Indica la sal y el formato que quieres.</p>
+<a class="mail" href="mailto:pedidos@salina.example">pedidos@salina.example</a>
+</div>
+</section>
+<footer><p class="tag">Salina · sales artesanales · pedido por correo</p></footer>
+</div>
+</body>
+</html>

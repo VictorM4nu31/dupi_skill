@@ -53,7 +53,9 @@ No cargues todas las referencias de antemano. Si falta una, continúa con el nú
 
 ## 4. Decide e implementa
 
-Si piden sólo HTML, empieza por el doctype y termina en </html>, sin cercas Markdown ni explicación. Con un máximo de caracteres, diseña para tres cuartas partes del tope y reserva el resto para ajustes. Escribe cada dato una vez, junto a la acción que decide. Para alternativas comparables ensaya una superficie común con un eje propio del contenido antes de repetir resumen, tarjetas y pie. Comparte CSS y reserva una forma reconocible por pieza. Si el formato exige sólo el resultado, decide la dirección internamente.
+Si piden sólo HTML, entrega desde <!doctype html> hasta </html> sin Markdown. Decide la dirección internamente. Con límite de caracteres, presupuesta antes de escribir. Sin contador apunta a dos tercios del máximo. Divide ese espacio entre marcado y estilos. Resta el contenido fijo y reparte el resto entre las piezas antes de dibujar. Usa una regla compartida para la serie y una sola diferencia gráfica dominante por pieza. Evita ornamentos secundarios, índices duplicados y rótulos que repitan la acción. Conserva todos los datos pedidos, la navegación y el foco.
+
+Haz que la composición exprese la relación que decide la elección. Si importa el orden, alinea los hitos y sitúa la acción en su instante. Si importa el material, reúne muestras a la misma escala junto a sus usos. Contrasta el motivo en sí con su soporte desde el primer trazo, incluso sin color. Un marco oscuro alrededor de una textura pálida no resuelve su legibilidad. Para avisos y enlaces pequeños usa una tinta ya legible sobre ese fondo y diferencia el estado también por forma o texto.
 
 Para diseño nuevo, describe en pocas frases la dirección elegida: rasgo del contenido → decisión de composición → efecto esperado. Presenta alternativas sólo cuando se pidan o exista una ambigüedad relevante; elige una que permita avanzar. Conserva una dirección aprobada. Para variantes nuevas, mantén los hechos y las acciones, cambia el foco y la estructura, y comprueba el resultado en móvil.
 
