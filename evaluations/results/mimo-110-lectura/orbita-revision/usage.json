@@ -1,0 +1,22 @@
+{
+  "steps": [
+    {
+      "tokens": {
+        "input": 3542,
+        "output": 1623,
+        "reasoning": 1997,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      },
+      "cost": 0
+    }
+  ],
+  "input": 3542,
+  "output": 1623,
+  "cacheRead": 0,
+  "cacheWrite": 0,
+  "reasoning": 1997,
+  "cost": 0
+}

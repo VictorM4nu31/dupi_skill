@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Órbita · Observatorio del sábado</title>
+<style>
+:root{--bg:#070a12;--pane:#0e1421;--line:#1e2739;--ink:#e9edf6;--dim:#98a5bd;--sun:#ffb84d;--sky:#7cc4ff;--ok:#7ee0a8}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0,#0e1628,var(--bg));color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:0 16px 40px}
+header{display:flex;align-items:center;gap:12px;padding:24px 0 4px}
+.mark{position:relative;width:38px;height:38px;flex:none;border:2px solid var(--sun);border-radius:50%}
+.mark::after{content:"";position:absolute;left:-8px;right:-8px;top:14px;height:9px;border:2px solid var(--sky);border-radius:50%;transform:rotate(-22deg)}
+h1{margin:0;font-size:24px;font-weight:800;letter-spacing:.24em}
+.sub{margin:3px 0 0;color:var(--dim);font-size:13px;letter-spacing:.06em}
+.lead{max-width:54ch;margin:18px 0 0}
+.pick{margin:18px 0 6px;padding:14px 16px;background:var(--pane);border:1px solid var(--line);border-left:3px solid var(--sun);border-radius:0 10px 10px 0}
+.pick p{margin:0 0 6px}
+.pick p:last-child{margin:0}
+.hl{color:var(--sun)}
+.list{list-style:none;margin:8px 0 0;padding:0}
+li{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;padding:20px 0;border-top:1px solid var(--line)}
+.eye{flex:none;position:relative;overflow:hidden;width:96px;height:96px;border:3px solid #2c3752;border-radius:50%;background-color:#0a0f1c;box-shadow:0 0 0 5px var(--pane);background-image:radial-gradient(circle at 74% 24%,#ffffffaa 0 1px,transparent 2px),radial-gradient(circle at 22% 72%,#ffffff88 0 1px,transparent 2px)}
+.luna{background-image:radial-gradient(circle at 63% 63%,#8b877b 0 9%,transparent 10%),radial-gradient(circle at 33% 41%,#8f8b80 0 7%,transparent 8%),radial-gradient(circle at 53% 29%,#a5a298 0 4%,transparent 5%),radial-gradient(circle at 44% 78%,#97938a 0 5%,transparent 6%),radial-gradient(circle at 46% 38%,#f3f0e7,#c9c5b9 52%,#97938b)}
+.sat::before,.sat::after{content:"";position:absolute;left:50%;top:50%;width:96%;height:36%;border:3px solid #e9d2a0;border-radius:50%;transform:translate(-50%,-50%) rotate(-20deg)}
+.sat::before{clip-path:inset(0 0 50% 0)}
+.sat::after{clip-path:inset(50% 0 0 0)}
+.sat b{position:absolute;left:50%;top:50%;width:52%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 34% 30%,#f7e2b1,#cfa05c 55%,#936b36)}
+.gemi{background-image:radial-gradient(circle at 40% 43%,#fff 0 3px,#cfe0ff 4px,rgba(150,195,255,.4) 6px,transparent 15px),radial-gradient(circle at 64% 61%,#ffeccb 0 2.5px,#ffd79c 3.5px,rgba(255,200,140,.32) 5px,transparent 12px)}
+.info{flex:1 1 150px;min-width:0}
+h2{margin:0;font-size:19px;letter-spacing:.02em}
+.obj{margin:1px 0 6px;color:var(--dim);font-size:14px}
+.badge{display:inline-block;margin-left:8px;padding:2px 9px;border:1px solid #56617a;border-radius:999px;color:#c6cede;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;vertical-align:2px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;color:var(--dim);font-size:15px}
+.t{font-weight:800;color:#fff;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.ok{color:var(--ok);font-weight:600}
+.go{flex:1 1 100%;display:inline-block;padding:10px 18px;border-radius:999px;background:var(--sun);color:#151009;text-align:center;text-decoration:none;font-weight:700;font-size:15px}
+.go:hover{background:#ffc86e}
+a:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:4px}
+footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+footer a{color:var(--sky);font-weight:700;text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media(min-width:760px){
+.eye{width:132px;height:132px}
+.info{flex:1 1 340px}
+.go{flex:0 0 auto;margin-left:auto;padding:12px 26px}
+h1{font-size:30px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span class="mark" aria-hidden="true"></span><div><h1>ÓRBITA</h1><p class="sub">Observatorio · sesiones del sábado</p></div></header>
+
+<p class="lead">Tres miradas al cielo, una por sesión. Cada círculo muestra lo que verás a través del telescopio; debajo, hora, duración y plazas libres.</p>
+
+<aside class="pick">
+<p><span class="hl">Con plazas:</span> Luna, 6 plazas · Gemelas, 4 plazas. Saturno está agotado.</p>
+<p>Elige una sesión y reserva por correo a <a href="mailto:visitas@orbita.example?subject=Reserva%20sesi%C3%B3n%20del%20s%C3%A1bado">visitas@orbita.example</a></p>
+</aside>
+
+<ul class="list">
+<li>
+<i class="eye luna" aria-hidden="true"></i>
+<div class="info">
+<h2>Luna</h2>
+<p class="obj">Cráteres en el terminador</p>
+<p class="meta"><span class="t">19:30</span><span>40 minutos</span><span class="ok">6 plazas libres</span></p>
+</div>
+<a class="go" href="mailto:visitas@orbita.example?subject=Reserva%20Luna%2019%3A30">Reservar Luna</a>
+</li>
+
+<li>
+<i class="eye sat" aria-hidden="true"><b></b></i>
+<div class="info">
+<h2>Saturno <span class="badge">Agotada</span></h2>
+<p class="obj">Anillos</p>
+<p class="meta"><span class="t">21:00</span><span>50 minutos</span><span>Sin plazas</span></p>
+</div>
+</li>
+
+<li>
+<i class="eye gemi" aria-hidden="true"></i>
+<div class="info">
+<h2>Gemelas</h2>
+<p class="obj">Estrella doble</p>
+<p class="meta"><span class="t">22:30</span><span>30 minutos</span><span class="ok">4 plazas libres</span></p>
+</div>
+<a class="go" href="mailto:visitas@orbita.example?subject=Reserva%20Gemelas%2022%3A30">Reservar Gemelas</a>
+</li>
+</ul>
+
+<footer>Reservas por correo <a href="mailto:visitas@orbita.example">visitas@orbita.example</a> · Órbita, observatorio ficticio</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{
+  "selector": ".eye",
+  "results": [
+    {
+      "width": 320,
+      "height": 800,
+      "documentHeight": 800,
+      "boxes": [
+        {
+          "x": 16,
+          "y": 134.75,
+          "width": 96,
+          "height": 96,
+          "bottom": 230.75
+        },
+        {
+          "x": 16,
+          "y": 353.25,
+          "width": 96,
+          "height": 96,
+          "bottom": 449.25
+        },
+        {
+          "x": 16,
+          "y": 501.75,
+          "width": 96,
+          "height": 96,
+          "bottom": 597.75
+        }
+      ],
+      "visible": 3,
+      "span": 463
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "documentHeight": 800,
+      "boxes": [
+        {
+          "x": 116,
+          "y": 121,
+          "width": 132,
+          "height": 132,
+          "bottom": 253
+        },
+        {
+          "x": 116,
+          "y": 290,
+          "width": 132,
+          "height": 132,
+          "bottom": 422
+        },
+        {
+          "x": 116,
+          "y": 459,
+          "width": 132,
+          "height": 132,
+          "bottom": 591
+        }
+      ],
+      "visible": 3,
+      "span": 470
+    }
+  ]
+}

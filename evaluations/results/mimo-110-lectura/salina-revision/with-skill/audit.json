@@ -1,0 +1,363 @@
+{
+  "budget": {
+    "limit": 4400,
+    "characters": 2965,
+    "remaining": 1435,
+    "issues": [],
+    "ok": true
+  },
+  "samples": [
+    {
+      "width": 320,
+      "scroll": 320,
+      "height": 800,
+      "tabs": [
+        {
+          "href": "mailto:pedidos@salina.example",
+          "outline": "3px solid rgb(20, 27, 26)",
+          "visible": true
+        }
+      ],
+      "reading": {
+        "minTextPx": 12,
+        "minTaskPx": 16,
+        "taskNodes": 6
+      },
+      "textures": {
+        "count": 3,
+        "painted": 0,
+        "distinct": 0
+      }
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "height": 800,
+      "tabs": [
+        {
+          "href": "mailto:pedidos@salina.example",
+          "outline": "3px solid rgb(20, 27, 26)",
+          "visible": true
+        }
+      ],
+      "reading": {
+        "minTextPx": 12,
+        "minTaskPx": 16,
+        "taskNodes": 6
+      },
+      "textures": {
+        "count": 3,
+        "painted": 0,
+        "distinct": 0
+      }
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "height": 800,
+      "tabs": [
+        {
+          "href": "mailto:pedidos@salina.example",
+          "outline": "3px solid rgb(20, 27, 26)",
+          "visible": true
+        }
+      ],
+      "reading": {
+        "minTextPx": 12,
+        "minTaskPx": 16,
+        "taskNodes": 6
+      },
+      "textures": {
+        "count": 3,
+        "painted": 0,
+        "distinct": 0
+      }
+    },
+    {
+      "width": 1280,
+      "scroll": 1280,
+      "height": 800,
+      "tabs": [
+        {
+          "href": "mailto:pedidos@salina.example",
+          "outline": "3px solid rgb(20, 27, 26)",
+          "visible": true
+        }
+      ],
+      "reading": {
+        "minTextPx": 12,
+        "minTaskPx": 16,
+        "taskNodes": 6
+      },
+      "textures": {
+        "count": 3,
+        "painted": 0,
+        "distinct": 0
+      }
+    }
+  ],
+  "attempt": {
+    "condition": "with-skill",
+    "attempt": "r2",
+    "timestamp": 1797608607624,
+    "status": "completed",
+    "elapsedMs": 451686,
+    "characters": 2965,
+    "fenced": false,
+    "extraText": false,
+    "tools": [
+      {
+        "tool": "skill",
+        "status": "completed",
+        "target": "web-design-intelligence"
+      },
+      {
+        "tool": "read",
+        "status": "completed",
+        "target": "composition-responsive.md"
+      }
+    ]
+  },
+  "revision": true,
+  "coreHash": "762c18c3cae3ca939cbd79d77529f3c9aeef782c9f12c99c2407da7abe037eea",
+  "inventory": {
+    "client": "opencode v2.6.1",
+    "control": {
+      "installed": false,
+      "sha256": null,
+      "samples": [
+        {
+          "ms": 200,
+          "ids": [
+            "opencode",
+            "report"
+          ]
+        },
+        {
+          "ms": 912,
+          "ids": [
+            "browser",
+            "opencode",
+            "report"
+          ]
+        },
+        {
+          "ms": 1630,
+          "ids": [
+            "browser",
+            "opencode",
+            "report"
+          ]
+        },
+        {
+          "ms": 2347,
+          "ids": [
+            "browser",
+            "opencode",
+            "report"
+          ]
+        }
+      ]
+    },
+    "treatment": {
+      "installed": true,
+      "sha256": "762c18c3cae3ca939cbd79d77529f3c9aeef782c9f12c99c2407da7abe037eea",
+      "samples": [
+        {
+          "ms": 172,
+          "ids": [
+            "opencode",
+            "report"
+          ]
+        },
+        {
+          "ms": 882,
+          "ids": [
+            "browser",
+            "opencode",
+            "report",
+            "web-design-intelligence"
+          ]
+        },
+        {
+          "ms": 1602,
+          "ids": [
+            "browser",
+            "opencode",
+            "report",
+            "web-design-intelligence"
+          ]
+        },
+        {
+          "ms": 2319,
+          "ids": [
+            "browser",
+            "opencode",
+            "report",
+            "web-design-intelligence"
+          ]
+        }
+      ]
+    },
+    "method": "GET /api/skill",
+    "timestamp": "2026-12-18T15:35:53.001Z"
+  },
+  "promptMatches": true,
+  "accessibility": {
+    "schemaVersion": 1,
+    "mode": "accessibility",
+    "file": "index.html",
+    "browser": "159.0.8154.107",
+    "widths": [
+      320,
+      1280
+    ],
+    "status": "aprobado",
+    "checks": [
+      {
+        "id": "axe",
+        "width": 320,
+        "method": "navegador",
+        "status": "aprobado",
+        "observed": {
+          "engine": "4.10.3",
+          "violations": [],
+          "incomplete": []
+        }
+      },
+      {
+        "id": "axe",
+        "width": 1280,
+        "method": "navegador",
+        "status": "aprobado",
+        "observed": {
+          "engine": "4.10.3",
+          "violations": [],
+          "incomplete": []
+        }
+      }
+    ]
+  },
+  "patterns": {
+    "schemaVersion": 1,
+    "mode": "compare",
+    "file": "index.html",
+    "browser": "159.0.8154.107",
+    "widths": [
+      320,
+      1280
+    ],
+    "status": "aprobado",
+    "checks": [
+      {
+        "id": "patrones",
+        "width": 320,
+        "method": "DOM",
+        "status": "informativo",
+        "observed": {
+          "sequence": [
+            "title+text",
+            "group-3",
+            "action"
+          ],
+          "truncated": false,
+          "opening": {
+            "alignment": "start",
+            "left": 1,
+            "width": 9,
+            "weight": "700"
+          },
+          "typography": {
+            "contrast": 2,
+            "mixedFamilies": true,
+            "weightDelta": 300,
+            "tracking": 26
+          },
+          "layout": [
+            "stack",
+            "stack"
+          ],
+          "groups": [
+            {
+              "block": 1,
+              "kind": "article",
+              "layout": [
+                "stack",
+                "stack"
+              ]
+            }
+          ],
+          "groupsTruncated": false,
+          "colors": [
+            "rgb(20, 27, 26)",
+            "rgb(246, 243, 236)"
+          ],
+          "scale": 2
+        }
+      },
+      {
+        "id": "patrones",
+        "width": 1280,
+        "method": "DOM",
+        "status": "informativo",
+        "observed": {
+          "sequence": [
+            "title+text",
+            "group-3",
+            "action"
+          ],
+          "truncated": false,
+          "opening": {
+            "alignment": "start",
+            "left": 1,
+            "width": 8,
+            "weight": "700"
+          },
+          "typography": {
+            "contrast": 3.2,
+            "mixedFamilies": true,
+            "weightDelta": 300,
+            "tracking": 26
+          },
+          "layout": [
+            "stack",
+            "stack"
+          ],
+          "groups": [
+            {
+              "block": 1,
+              "kind": "article",
+              "layout": [
+                "stack",
+                "stack"
+              ]
+            }
+          ],
+          "groupsTruncated": false,
+          "colors": [
+            "rgb(20, 27, 26)",
+            "rgb(246, 243, 236)"
+          ],
+          "scale": 3.2
+        }
+      }
+    ]
+  },
+  "review": {
+    "rules": {
+      "originalBriefAndDraft": true,
+      "installed": true,
+      "activated": true,
+      "htmlOnly": true,
+      "length": true,
+      "fits": true,
+      "keyboard": true,
+      "axe": true,
+      "textures": false
+    },
+    "failed": [
+      "textures"
+    ],
+    "incomplete": []
+  }
+}

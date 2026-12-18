@@ -6,7 +6,7 @@ import {checkHtmlBudget} from './html-budget.mjs';
 import {audit} from './design.mjs';
 
 const results=fileURLToPath(new URL('../evaluations/results/',import.meta.url));
-const addresses={salina:'pedidos@salina.example',orbita:'visitas@orbita.example'};
+const addresses={salina:'pedidos@salina.example',orbita:'visitas@orbita.example',nudo:'taller@nudo.example'};
 const read=file=>JSON.parse(readFileSync(file,'utf8'));
 const widths=[320,390,768,1280];
 
@@ -17,7 +17,8 @@ export function inventoryForAttempt(count){
 }
 
 export function reviewChecks({budget,attempt,inventory,coreHash,promptMatches,samples,accessibility,revision=false,origin},name){
-  const modelRules=origin==='estudio-local'?{}:{
+  const local=origin==='estudio-local'||origin==='corrección-local';
+  const modelRules=local?{}:{
     [revision?'originalBriefAndDraft':'samePrompt']:promptMatches===true,
     installed:inventory.control.sha256===null && /^[a-f0-9]{64}$/.test(coreHash) &&
       inventory.treatment.sha256===coreHash,
@@ -25,7 +26,7 @@ export function reviewChecks({budget,attempt,inventory,coreHash,promptMatches,sa
   };
   const rules={
     ...modelRules,
-    htmlOnly:(origin==='estudio-local'||(attempt.fenced===false && attempt.extraText===false)) &&
+    htmlOnly:(local||(attempt.fenced===false && attempt.extraText===false)) &&
       !budget.issues.some(issue=>issue==='start'||issue==='end'),
     length:budget.characters<=4400,
     fits:widths.every(w=>samples.some(s=>s.width===w&&s.scroll<=w)),
@@ -33,24 +34,60 @@ export function reviewChecks({budget,attempt,inventory,coreHash,promptMatches,sa
       s.tabs.some(t=>t.href?.split('?')[0]===('mailto:'+addresses[name])))),
     axe:[320,1280].every(w=>accessibility.checks.some(c=>c.width===w&&c.id==='axe'&&c.status==='aprobado'))
   };
+  if(samples.some(s=>s.textures))rules.textures=widths.every(w=>samples.some(s=>
+    s.width===w&&s.textures?.count===3&&s.textures.distinct===3));
   return {rules,failed:Object.keys(rules).filter(key=>!rules[key]),
     incomplete:accessibility.checks.filter(c=>c.status==='pendiente').map(c=>c.width)};
 }
 
-async function verify(name,revision,art,study){
-  if(!Object.hasOwn(addresses,name)) throw Error('Elige salina u orbita');
-  const initial=join(results,art?'mimo-110-arte':'mimo-110-verificacion',name);
+export function measureReading(){
+  const root=document.body;
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  const sizes=[];
+  const dataSizes=[];
+  const range=document.createRange();
+  for(let node=walker.nextNode();node;node=walker.nextNode()){
+    if(!node.textContent.trim())continue;
+    range.selectNodeContents(node);
+    if(!range.getClientRects().length||!node.parentElement.checkVisibility({visibilityProperty:true,opacityProperty:true}))continue;
+    const size=parseFloat(getComputedStyle(node.parentElement).fontSize);
+    sizes.push(size);
+    if(/\d+\s*(g\b|pesos|minutos|plazas|páginas|rayadas|lisas|punteadas)|\d{1,2}:\d\d|agotad[ao]|ensaladas|pescado|\bpan\b/i.test(node.textContent))dataSizes.push(size);
+  }
+  return {
+    minTextPx:sizes.length?Math.min(...sizes):null,
+    minTaskPx:dataSizes.length?Math.min(...dataSizes):null,
+    taskNodes:dataSizes.length
+  };
+}
+
+// Se comprueban los motivos CSS, no sólo las dimensiones de sus cajas.
+export function measureTextures(selector){
+  const backgrounds=[...document.querySelectorAll(selector)].map(el=>{
+    const {width,height}=el.getBoundingClientRect();
+    const style=getComputedStyle(el);
+    return width>0&&height>0&&el.checkVisibility({visibilityProperty:true,opacityProperty:true})&&
+      style.backgroundImage.includes('gradient(')?style.backgroundImage:null;
+  });
+  return {count:backgrounds.length,painted:backgrounds.filter(Boolean).length,
+    distinct:new Set(backgrounds.filter(Boolean)).size};
+}
+
+async function verify(name,revision,round,study,fix){
+  if(!Object.hasOwn(addresses,name)) throw Error('Elige salina, orbita o nudo');
+  if(name==='nudo'&&(round!=='mimo-110-lectura'||revision||study))throw Error('Usa nudo --lectura');
+  const initial=join(results,round,name);
   const dir=revision?initial+'-revision':initial;
-  const original=read(join(results,'mimo-110',name,'1.1.0','attempts.json'));
+  const original=name==='nudo'?read(join(initial,'brief.json')):read(join(results,'mimo-110',name,'1.1.0','attempts.json'));
   const record=study?null:read(join(dir,'attempts.json'));
   const attempt=record?.attempts.at(-1);
   if(!study&&attempt?.status!=='completed') throw Error('Sin entrega completa');
-  const folder=join(dir,study?'estudio':'with-skill');
+  const folder=join(dir,fix?'corregido':study?'estudio':'with-skill');
   const file=join(folder,'index.html');
   const html=readFileSync(file,'utf8');
   const raw=attempt?.fenced?readFileSync(join(folder,'response.md'),'utf8'):html;
   const report={budget:checkHtmlBudget(raw,4400),samples:[]};
-  if(study)report.origin='estudio-local';
+  if(study)report.origin=fix?'corrección-local':'estudio-local';
   else{
     const matches=revision
       ? record.prompt.startsWith(original.prompt+' ') &&
@@ -71,6 +108,11 @@ async function verify(name,revision,art,study){
         width:innerWidth,scroll:document.documentElement.scrollWidth,
         height:document.documentElement.scrollHeight,tabs:[]
       }));
+      if(round==='mimo-110-lectura'){
+        sample.reading=await page.evaluate(measureReading);
+        if(name==='salina')sample.textures=await page.evaluate(measureTextures,study&&!fix?'figure div':'.sw');
+        if(name==='nudo')sample.textures=await page.evaluate(measureTextures,'.cub');
+      }
       if(width===320||width===1280){
         await page.screenshot({path:join(folder,width+'.png'),fullPage:true});
         await page.evaluate(()=>document.documentElement.style.setProperty('filter','grayscale(1)','important'));
@@ -107,8 +149,12 @@ async function verify(name,revision,art,study){
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const flags=process.argv.slice(3);
-  const study=flags.includes('--estudio');
-  if(flags.some(flag=>!['--revision','--arte','--estudio'].includes(flag))||
-     (study&&flags.length!==1))throw Error('Modo de revisión desconocido');
-  await verify(process.argv[2],flags.includes('--revision'),flags.includes('--arte')||study,study);
+  const fix=flags.includes('--corregido');
+  const study=flags.includes('--estudio')||fix;
+  const reading=flags.includes('--lectura');
+  if(fix&&(!reading||process.argv[2]!=='salina'||flags.includes('--estudio')))throw Error('Corrección local desconocida');
+  if(flags.some(flag=>!['--revision','--arte','--estudio','--lectura','--corregido'].includes(flag))||
+     (study&&flags.includes('--revision'))||(reading&&flags.includes('--arte')))throw Error('Modo de revisión desconocido');
+  const round=reading?'mimo-110-lectura':flags.includes('--arte')||study?'mimo-110-arte':'mimo-110-verificacion';
+  await verify(process.argv[2],flags.includes('--revision')||fix,round,study,fix);
 }

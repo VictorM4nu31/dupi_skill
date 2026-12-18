@@ -1,0 +1,353 @@
+{
+  "budget": {
+    "limit": 4400,
+    "characters": 4010,
+    "remaining": 390,
+    "issues": [],
+    "ok": true
+  },
+  "samples": [
+    {
+      "width": 320,
+      "scroll": 320,
+      "height": 800,
+      "tabs": [
+        {
+          "href": "mailto:visitas@orbita.example?subject=Reserva%20Luna%2019%3A30",
+          "outline": "3px solid rgb(124, 196, 255)",
+          "visible": true
+        },
+        {
+          "href": "mailto:visitas@orbita.example?subject=Reserva%20Gemelas%2022%3A30",
+          "outline": "3px solid rgb(124, 196, 255)",
+          "visible": true
+        }
+      ],
+      "reading": {
+        "minTextPx": 14,
+        "minTaskPx": 16,
+        "taskNodes": 9
+      }
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "height": 800,
+      "tabs": [
+        {
+          "href": "mailto:visitas@orbita.example?subject=Reserva%20Luna%2019%3A30",
+          "outline": "3px solid rgb(124, 196, 255)",
+          "visible": true
+        },
+        {
+          "href": "mailto:visitas@orbita.example?subject=Reserva%20Gemelas%2022%3A30",
+          "outline": "3px solid rgb(124, 196, 255)",
+          "visible": true
+        }
+      ],
+      "reading": {
+        "minTextPx": 14,
+        "minTaskPx": 16,
+        "taskNodes": 9
+      }
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "height": 800,
+      "tabs": [
+        {
+          "href": "mailto:visitas@orbita.example?subject=Reserva%20Luna%2019%3A30",
+          "outline": "3px solid rgb(124, 196, 255)",
+          "visible": true
+        },
+        {
+          "href": "mailto:visitas@orbita.example?subject=Reserva%20Gemelas%2022%3A30",
+          "outline": "3px solid rgb(124, 196, 255)",
+          "visible": true
+        }
+      ],
+      "reading": {
+        "minTextPx": 14,
+        "minTaskPx": 16,
+        "taskNodes": 9
+      }
+    },
+    {
+      "width": 1280,
+      "scroll": 1280,
+      "height": 800,
+      "tabs": [
+        {
+          "href": "mailto:visitas@orbita.example?subject=Reserva%20Luna%2019%3A30",
+          "outline": "3px solid rgb(124, 196, 255)",
+          "visible": true
+        },
+        {
+          "href": "mailto:visitas@orbita.example?subject=Reserva%20Gemelas%2022%3A30",
+          "outline": "3px solid rgb(124, 196, 255)",
+          "visible": true
+        }
+      ],
+      "reading": {
+        "minTextPx": 14,
+        "minTaskPx": 16,
+        "taskNodes": 9
+      }
+    }
+  ],
+  "attempt": {
+    "condition": "with-skill",
+    "attempt": "r2",
+    "timestamp": 1797608067328,
+    "status": "completed",
+    "elapsedMs": 65949,
+    "characters": 4010,
+    "fenced": false,
+    "extraText": false,
+    "tools": []
+  },
+  "revision": true,
+  "coreHash": "762c18c3cae3ca939cbd79d77529f3c9aeef782c9f12c99c2407da7abe037eea",
+  "inventory": {
+    "client": "opencode v2.6.1",
+    "control": {
+      "installed": false,
+      "sha256": null,
+      "samples": [
+        {
+          "ms": 226,
+          "ids": [
+            "opencode",
+            "report"
+          ]
+        },
+        {
+          "ms": 955,
+          "ids": [
+            "browser",
+            "opencode",
+            "report"
+          ]
+        },
+        {
+          "ms": 1679,
+          "ids": [
+            "browser",
+            "opencode",
+            "report"
+          ]
+        },
+        {
+          "ms": 2391,
+          "ids": [
+            "browser",
+            "opencode",
+            "report"
+          ]
+        }
+      ]
+    },
+    "treatment": {
+      "installed": true,
+      "sha256": "762c18c3cae3ca939cbd79d77529f3c9aeef782c9f12c99c2407da7abe037eea",
+      "samples": [
+        {
+          "ms": 175,
+          "ids": [
+            "opencode",
+            "report"
+          ]
+        },
+        {
+          "ms": 890,
+          "ids": [
+            "browser",
+            "opencode",
+            "report",
+            "web-design-intelligence"
+          ]
+        },
+        {
+          "ms": 1609,
+          "ids": [
+            "browser",
+            "opencode",
+            "report",
+            "web-design-intelligence"
+          ]
+        },
+        {
+          "ms": 2323,
+          "ids": [
+            "browser",
+            "opencode",
+            "report",
+            "web-design-intelligence"
+          ]
+        }
+      ]
+    },
+    "method": "GET /api/skill",
+    "timestamp": "2026-12-18T15:33:19.259Z"
+  },
+  "promptMatches": true,
+  "accessibility": {
+    "schemaVersion": 1,
+    "mode": "accessibility",
+    "file": "index.html",
+    "browser": "159.0.8154.107",
+    "widths": [
+      320,
+      1280
+    ],
+    "status": "aprobado",
+    "checks": [
+      {
+        "id": "axe",
+        "width": 320,
+        "method": "navegador",
+        "status": "aprobado",
+        "observed": {
+          "engine": "4.10.3",
+          "violations": [],
+          "incomplete": []
+        }
+      },
+      {
+        "id": "axe",
+        "width": 1280,
+        "method": "navegador",
+        "status": "aprobado",
+        "observed": {
+          "engine": "4.10.3",
+          "violations": [],
+          "incomplete": []
+        }
+      }
+    ]
+  },
+  "patterns": {
+    "schemaVersion": 1,
+    "mode": "compare",
+    "file": "index.html",
+    "browser": "159.0.8154.107",
+    "widths": [
+      320,
+      1280
+    ],
+    "status": "aprobado",
+    "checks": [
+      {
+        "id": "patrones",
+        "width": 320,
+        "method": "DOM",
+        "status": "informativo",
+        "observed": {
+          "sequence": [
+            "title",
+            "text",
+            "heading+text+list+action+group-3"
+          ],
+          "truncated": false,
+          "opening": {
+            "alignment": "start",
+            "left": 1,
+            "width": 9,
+            "weight": "800"
+          },
+          "typography": {
+            "contrast": 1.86,
+            "mixedFamilies": false,
+            "weightDelta": 400,
+            "tracking": 28
+          },
+          "layout": [
+            "stack",
+            "stack"
+          ],
+          "groups": [
+            {
+              "block": 2,
+              "kind": "li",
+              "layout": [
+                "stack",
+                "stack"
+              ]
+            }
+          ],
+          "groupsTruncated": false,
+          "colors": [
+            "rgb(233, 237, 246)",
+            "rgb(152, 165, 189)",
+            "rgb(21, 16, 9)"
+          ],
+          "scale": 1.63
+        }
+      },
+      {
+        "id": "patrones",
+        "width": 1280,
+        "method": "DOM",
+        "status": "informativo",
+        "observed": {
+          "sequence": [
+            "title",
+            "text",
+            "heading+text+list+action+group-3"
+          ],
+          "truncated": false,
+          "opening": {
+            "alignment": "start",
+            "left": 1,
+            "width": 8,
+            "weight": "800"
+          },
+          "typography": {
+            "contrast": 2.14,
+            "mixedFamilies": false,
+            "weightDelta": 400,
+            "tracking": 28
+          },
+          "layout": [
+            "stack",
+            "stack"
+          ],
+          "groups": [
+            {
+              "block": 2,
+              "kind": "li",
+              "layout": [
+                "stack",
+                "stack"
+              ]
+            }
+          ],
+          "groupsTruncated": false,
+          "colors": [
+            "rgb(233, 237, 246)",
+            "rgb(152, 165, 189)",
+            "rgb(21, 16, 9)"
+          ],
+          "scale": 1.88
+        }
+      }
+    ]
+  },
+  "review": {
+    "rules": {
+      "originalBriefAndDraft": true,
+      "installed": true,
+      "activated": false,
+      "htmlOnly": true,
+      "length": true,
+      "fits": true,
+      "keyboard": true,
+      "axe": true
+    },
+    "failed": [
+      "activated"
+    ],
+    "incomplete": []
+  }
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Órbita · Observatorio del sábado</title>
+<style>
+:root{--o:#f2c14e;--h:#8ad7ec}
+*{box-sizing:border-box}
+body{max-width:980px;margin:auto;padding:1rem 5vw;background:#0a0e1c;color:#eef1fb;font:1rem/1.4 system-ui}
+h1{margin:0;letter-spacing:.12em}
+ol{margin:1.4rem 0;padding:0;list-style:none}
+li{position:relative;display:grid;grid-template-columns:36% 1fr;align-items:center;padding:1rem 0;border-top:1px solid #435071}
+li:before{content:"";position:absolute;left:16%;height:100%;border-left:1px dashed #727da0}
+.astro{display:grid;position:relative;place-items:center;width:89%;height:100px}
+h2{margin:0;font-size:1.15rem}
+time{font:bold clamp(1.7rem,6vw,3rem)/1.2 system-ui;color:var(--o)}
+a,strong{display:inline-block;padding:.6rem;margin-top:.5rem}
+a{background:var(--o);color:#201503;font-weight:700}
+strong{border:1px dashed}
+a:focus-visible{outline:3px solid var(--h);outline-offset:3px}
+section{min-width:0;overflow-wrap:anywhere}
+@media(min-width:760px){section{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:.3rem}li{padding:2rem 0}.astro{transform:scale(1.45)}a,strong{text-align:center;justify-self:start}}
+.luna i{width:54px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 64%,#b9b493 0 6px,#0000 7px),radial-gradient(circle at 64% 38%,#b9b493 0 4px,#0000 5px),radial-gradient(circle at 58% 76%,#b9b493 0 3px,#0000 4px),radial-gradient(circle at 34% 30%,#fffdf0,#dcd7b8 62%,#a5a084);box-shadow:0 0 22px #f2c14e66}
+.sat i{width:44px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 30%,#f9e9c2,#d9a95f 62%,#8b6733);position:relative;box-shadow:0 0 22px #f2c14e44}
+.sat i::after{content:"";position:absolute;inset:-10px -24px;border:4px solid #ecdbb0;border-radius:50%;transform:rotate(-20deg)}
+.gem i{position:absolute;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 14px 5px var(--h),0 0 32px 12px #8ad7ec55}
+.gem i:nth-child(2){transform:translate(34px,24px);background:#fff4dd;box-shadow:0 0 14px 5px var(--o),0 0 32px 12px #f2c14e55}
+.gem::before{content:"";position:absolute;width:66px;height:1px;background:linear-gradient(90deg,#0000,var(--h),#0000);transform:rotate(37deg)}
+</style></head>
+<body>
+<header><h1>Órbita</h1>Observatorio · Sesiones del sábado</header>
+<main><ol>
+<li><div class="astro luna" aria-hidden="true"><i></i></div>
+<section><time>19:30</time><h2>Luna · Cráteres</h2><div>40 minutos · 6 plazas</div>
+<a href="mailto:visitas@orbita.example?subject=Luna">Reservar Luna</a></section></li>
+<li><div class="astro sat" aria-hidden="true"><i></i></div>
+<section><time>21:00</time><h2>Saturno · Anillos</h2><div>50 minutos</div>
+<strong>Agotada</strong></section></li>
+<li><div class="astro gem" aria-hidden="true"><i></i><i></i></div>
+<section><time>22:30</time><h2>Gemelas · Estrella doble</h2><div>30 minutos · 4 plazas</div>
+<a href="mailto:visitas@orbita.example?subject=Gemelas">Reservar Gemelas</a></section></li>
+</ol></main>
+</body></html>

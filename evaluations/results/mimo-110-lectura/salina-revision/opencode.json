@@ -1,0 +1,82 @@
+{
+  "client": "opencode v2.6.1",
+  "control": {
+    "installed": false,
+    "sha256": null,
+    "samples": [
+      {
+        "ms": 200,
+        "ids": [
+          "opencode",
+          "report"
+        ]
+      },
+      {
+        "ms": 912,
+        "ids": [
+          "browser",
+          "opencode",
+          "report"
+        ]
+      },
+      {
+        "ms": 1630,
+        "ids": [
+          "browser",
+          "opencode",
+          "report"
+        ]
+      },
+      {
+        "ms": 2347,
+        "ids": [
+          "browser",
+          "opencode",
+          "report"
+        ]
+      }
+    ]
+  },
+  "treatment": {
+    "installed": true,
+    "sha256": "762c18c3cae3ca939cbd79d77529f3c9aeef782c9f12c99c2407da7abe037eea",
+    "samples": [
+      {
+        "ms": 172,
+        "ids": [
+          "opencode",
+          "report"
+        ]
+      },
+      {
+        "ms": 882,
+        "ids": [
+          "browser",
+          "opencode",
+          "report",
+          "web-design-intelligence"
+        ]
+      },
+      {
+        "ms": 1602,
+        "ids": [
+          "browser",
+          "opencode",
+          "report",
+          "web-design-intelligence"
+        ]
+      },
+      {
+        "ms": 2319,
+        "ids": [
+          "browser",
+          "opencode",
+          "report",
+          "web-design-intelligence"
+        ]
+      }
+    ]
+  },
+  "method": "GET /api/skill",
+  "timestamp": "2026-12-18T15:35:53.001Z"
+}
