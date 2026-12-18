@@ -1,0 +1,56 @@
+{
+  "client": "opencode v2.6.1",
+  "version": "1.1.0",
+  "model": "opencode/mimo-v2.6-flash-free",
+  "prompt": "Activa la skill web-design-intelligence antes de diseñar. Diseña una página web para Órbita, observatorio ficticio. Ilustra en CSS lo que se verá en cada sesión del sábado. Luna, cráteres, 19:30, 40 minutos, 6 plazas. Saturno, anillos, 21:00, 50 minutos, agotada. Gemelas, estrella doble, 22:30, 30 minutos, 4 plazas. Ayuda a elegir una sesión con plazas y ofrece reservar por correo a visitas@orbita.example. Crea una identidad propia del proyecto y facilita la elección a 320 y 1280 px. Devuelve sólo HTML completo en español con CSS interno, sin recursos externos, SVG, JavaScript ni explicaciones. Máximo 4400 caracteres. Revisa tu borrador con los resultados de la prueba. El borrador ocupa 5732 caracteres. Sustituye por completo las tarjetas aisladas y el resumen duplicado por un único recorrido visual continuo que conecte las tres horas con los astros. A 320 px deben reconocerse los tres objetos sin recorrer tres pantallas. Conserva sus detalles. Deja una acción por sesión disponible, junto a la hora. El enlace azul del párrafo falla contraste. Quita lo inventado sobre el telescopio. Apunta a 3000 caracteres. Recorta lo que no se pidió. Entrega el documento completo corregido, sin explicar cambios. Borrador a corregir: <!doctype html>\n<html lang=\"es\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Órbita · Observatorio del sábado</title>\n<style>\n:root{--noche:#070a16;--tinta:#eaedfa;--tenue:#a3abd0;--oro:#f2c14e;--hielo:#8ad7ec;--linea:#242b4d;--libre:#0f1633}\n*{box-sizing:border-box}\nbody{margin:0;background:var(--noche);color:var(--tinta);font:16px/1.5 system-ui,sans-serif}\n.wrap{max-width:1160px;margin:auto;padding:20px 18px 48px}\nheader{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--linea);padding-bottom:14px}\nh1{margin:0;font-size:clamp(2rem,9vw,3.6rem);letter-spacing:.2em;font-weight:800}\nh1 b{color:var(--oro)}\n.tag{color:var(--tenue);font-size:.92rem;max-width:32ch;margin:0}\nh2{margin:26px 0 2px;font-size:clamp(1rem,3.6vw,1.35rem);letter-spacing:.16em;text-transform:uppercase}\n.lede{margin:0 0 16px;color:var(--tenue);font-size:.95rem;max-width:52ch}\n.pick{border:1px solid var(--linea);background:var(--libre);padding:14px 16px;border-radius:14px}\n.pick h2{margin-top:0}\n.pick p{margin:8px 0 0;color:var(--tenue);font-size:.9rem}\n.btn{display:inline-block;padding:9px 15px;border-radius:99px;background:var(--oro);color:#231a04;text-decoration:none;font-weight:700;font-size:.92rem;margin:8px 8px 0 0}\na:focus-visible{outline:3px solid var(--hielo);outline-offset:2px}\nul{list-style:none;margin:0;padding:0;display:grid;gap:14px}\n@media(min-width:900px){ul{grid-template-columns:repeat(3,1fr);gap:18px}}\nli{border:1px solid var(--linea);border-radius:16px;overflow:hidden;background:var(--libre);display:flex;flex-direction:column}\nli.off{border-style:dashed}\n.art{margin:0;aspect-ratio:16/9;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 20% 30%,#fff 0 1px,transparent 2px),radial-gradient(circle at 78% 66%,#fff 0 1px,transparent 2px),radial-gradient(circle at 60% 18%,#ffffffaa 0 1px,transparent 2px),#0b1029}\n.dat{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}\n.hora{margin:0;font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums}\n.off .hora{color:var(--tenue);text-decoration:line-through;text-decoration-thickness:3px}\nh3{margin:2px 0 0;font-size:1.15rem;letter-spacing:.06em}\n.det{margin:0;color:var(--tenue);font-size:.92rem}\n.plazas{margin:10px 0 12px;font-size:.9rem;font-weight:700}\n.plazas::before{content:\"\";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--hielo);margin-right:7px}\n.off .plazas{color:var(--tenue)}\n.off .plazas::before{background:transparent;border:2px solid var(--tenue);border-radius:0;transform:rotate(45deg)}\n.dat .btn{margin-top:auto;margin-bottom:0}\n.sin{margin-top:auto;font-size:.9rem;color:var(--tenue);border:1px dashed var(--tenue);border-radius:99px;padding:9px 14px;text-align:center}\n.luna i{width:72px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 64%,#b9b493 0 7px,transparent 8px),radial-gradient(circle at 64% 38%,#b9b493 0 5px,transparent 6px),radial-gradient(circle at 58% 74%,#b9b493 0 3px,transparent 4px),radial-gradient(circle at 34% 30%,#fffdf0,#dcd7b8 62%,#a5a084);box-shadow:0 0 26px #f2c14e66}\n.sat i{width:60px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 30%,#f9e9c2,#d9a95f 62%,#8b6733);position:relative;box-shadow:0 0 26px #f2c14e44}\n.sat i::after{content:\"\";position:absolute;inset:-13px -31px;border:5px solid #ecdbb0;border-radius:50%;transform:rotate(-20deg)}\n.gem i{position:absolute;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 0 16px 5px var(--hielo),0 0 40px 14px #8ad7ec55}\n.gem i:nth-child(2){transform:translate(40px,28px);background:#fff4dd;box-shadow:0 0 16px 5px var(--oro),0 0 40px 14px #f2c14e55}\n.gem::before{content:\"\";position:absolute;width:74px;height:1px;background:linear-gradient(90deg,transparent,var(--hielo),transparent);transform:rotate(37deg)}\nfooter{margin-top:30px;border-top:1px solid var(--linea);padding-top:14px;color:var(--tenue);font-size:.9rem}\nfooter a{color:var(--oro)}\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n<header>\n<h1>ÓRBI<b>TA</b></h1>\n<p class=\"tag\">Observatorio. Tres sesiones cada sábado, sobre el mismo cielo y con el mismo telescopio.</p>\n</header>\n<h2>Elige tu sesión</h2>\n<p class=\"lede\">La hora guía la noche: al anochecer, la Luna; después, Saturno; al final, las Gemelas.</p>\n<aside class=\"pick\">\n<h2>Con plazas esta noche</h2>\n<a class=\"btn\" href=\"mailto:visitas@orbita.example\">Reservar 19:30 · Luna</a>\n<a class=\"btn\" href=\"mailto:visitas@orbita.example\">Reservar 22:30 · Gemelas</a>\n<p>Escríbenos a <a href=\"mailto:visitas@orbita.example\">visitas@orbita.example</a> con la sesión y el número de plazas.</p>\n</aside>\n<h2>Sesiones del sábado</h2>\n<ul>\n<li>\n<figure class=\"art luna\"><i></i></figure>\n<div class=\"dat\">\n<p class=\"hora\">19:30</p>\n<h3>Luna</h3>\n<p class=\"det\">Cráteres · 40 minutos</p>\n<p class=\"plazas\">6 plazas libres</p>\n<a class=\"btn\" href=\"mailto:visitas@orbita.example\">Reservar</a>\n</div>\n</li>\n<li class=\"off\">\n<figure class=\"art sat\"><i></i></figure>\n<div class=\"dat\">\n<p class=\"hora\">21:00</p>\n<h3>Saturno</h3>\n<p class=\"det\">Anillos · 50 minutos</p>\n<p class=\"plazas\">Agotada</p>\n<span class=\"sin\">Sin plazas</span>\n</div>\n</li>\n<li>\n<figure class=\"art gem\"><i></i><i></i></figure>\n<div class=\"dat\">\n<p class=\"hora\">22:30</p>\n<h3>Gemelas</h3>\n<p class=\"det\">Estrella doble · 30 minutos</p>\n<p class=\"plazas\">4 plazas libres</p>\n<a class=\"btn\" href=\"mailto:visitas@orbita.example\">Reservar</a>\n</div>\n</li>\n</ul>\n<footer>Órbita · Observatorio · Reservas: <a href=\"mailto:visitas@orbita.example\">visitas@orbita.example</a></footer>\n</div>\n</body>\n</html>",
+  "timeoutMs": 1800000,
+  "coreHash": "e4dc149c993dfc00c29b16d8dd8a1a348a4fe34be7756cc3264f3073f94de154",
+  "attempts": [
+    {
+      "condition": "with-skill",
+      "attempt": "r2",
+      "timestamp": 1797528695809,
+      "status": "timeout",
+      "error": "ETIMEDOUT",
+      "timeoutMs": 1800000,
+      "partialTools": [
+        {
+          "tool": "skill",
+          "status": "completed",
+          "target": "web-design-intelligence"
+        }
+      ]
+    },
+    {
+      "condition": "with-skill",
+      "attempt": "r3",
+      "timestamp": 1797529473594,
+      "status": "blocked",
+      "http": 429,
+      "error": "provider.free-limit",
+      "retryAfterMs": 3971000
+    },
+    {
+      "condition": "with-skill",
+      "attempt": "r4",
+      "timestamp": 1797606847863,
+      "status": "completed",
+      "elapsedMs": 941461,
+      "characters": 5684,
+      "fenced": false,
+      "extraText": false,
+      "tools": [
+        {
+          "tool": "skill",
+          "status": "error",
+          "target": ""
+        },
+        {
+          "tool": "skill",
+          "status": "completed",
+          "target": "web-design-intelligence"
+        }
+      ]
+    }
+  ]
+}

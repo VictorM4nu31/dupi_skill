@@ -11,6 +11,21 @@ Lee este archivo al elegir una identidad visual o revisar una composición compl
 
 Si la marca está definida, extrae su lógica antes de introducir cambios. Si no lo está y hay alternativas relevantes, compara dos conceptos con las mismas necesidades. Elige y explica; no generes una lista de estilos para que el usuario haga todo el trabajo de dirección.
 
+## Distinguir la página antes de leer la marca
+
+Prueba con dos encargos de igual extensión. Reduce sus capturas al ancho de una mano y oculta mentalmente nombres y color. Traza el recorrido con el dedo. Si en ambos saltas de una cabecera a tres rectángulos y luego a un botón, localiza qué relación propia del contenido se ha perdido.
+
+- Para una lectura simultánea, reúne elementos sobre el mismo soporte. Por ejemplo, en una guía de tejidos acerca los bordes hasta que se puedan comparar dos tramas sin desplazar la vista. Usa referencias cortas que vuelvan a aparecer junto al uso de cada tela.
+- Para una lectura sucesiva, construye un recorrido continuo. En un programa de danza, deja que los cambios de acto determinen las pausas, alinea las horas y coloca el acceso junto al acto que corresponde. Evita asignar distancias proporcionales si desconoces la duración.
+- Si la forma de un objeto explica su uso, dedica la superficie principal a esa forma. En un instrumento, acerca las anotaciones a sus partes. En móvil pueden pasar debajo conservando los indicadores.
+
+### Verificar la diferencia
+
+1. Revisa el contorno exterior del conjunto y el vacío entre piezas. El borde de cada tarjeta, por sí solo, no explica por qué van juntas.
+2. Mira los dibujos en gris al tamaño final. Verifica que un detalle interior esté anclado a su figura, que una superposición conserve las partes visibles y que los trazos finos no se fundan. En CSS comprueba el ancestro de posicionamiento, el recorte y el orden de las capas.
+3. Oculta temporalmente los dibujos. El visitante aún debe poder completar la tarea por los rótulos y acciones. Restitúyelos y comprueba que aportan una diferencia que resulte útil.
+4. En la revisión humana registra por separado reconocimiento del motivo, facilidad para elegir y preferencia. Si no se distingue nada, averigua en qué tamaño y qué piezas se confundieron antes de atribuirlo a una causa.
+
 ## De un detalle a una composición
 
 Para una identidad abierta, parte de una pieza real o de un ejemplo autorizado. Describe una acción visible, como seguir el hilo de un lomo, comparar dos versiones de un texto o localizar una parada. Prueba a organizar la página alrededor de esa acción.

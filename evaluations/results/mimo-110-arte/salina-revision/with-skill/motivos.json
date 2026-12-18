@@ -1,0 +1,65 @@
+{
+  "selector": ".tex",
+  "results": [
+    {
+      "width": 320,
+      "height": 800,
+      "documentHeight": 800,
+      "boxes": [
+        {
+          "x": 14,
+          "y": 301.390625,
+          "width": 95.328125,
+          "height": 105,
+          "bottom": 406.390625
+        },
+        {
+          "x": 111.328125,
+          "y": 301.390625,
+          "width": 95.328125,
+          "height": 105,
+          "bottom": 406.390625
+        },
+        {
+          "x": 208.65625,
+          "y": 301.390625,
+          "width": 97.34375,
+          "height": 105,
+          "bottom": 406.390625
+        }
+      ],
+      "visible": 3,
+      "span": 105
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "documentHeight": 818,
+      "boxes": [
+        {
+          "x": 100,
+          "y": 308,
+          "width": 358,
+          "height": 191,
+          "bottom": 499
+        },
+        {
+          "x": 460,
+          "y": 308,
+          "width": 358,
+          "height": 191,
+          "bottom": 499
+        },
+        {
+          "x": 820,
+          "y": 308,
+          "width": 360,
+          "height": 191,
+          "bottom": 499
+        }
+      ],
+      "visible": 3,
+      "span": 191
+    }
+  ]
+}

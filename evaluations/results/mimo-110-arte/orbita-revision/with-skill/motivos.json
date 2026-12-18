@@ -1,0 +1,65 @@
+{
+  "selector": ".astro",
+  "results": [
+    {
+      "width": 320,
+      "height": 800,
+      "documentHeight": 1035,
+      "boxes": [
+        {
+          "x": 56,
+          "y": 332.625,
+          "width": 64,
+          "height": 64,
+          "bottom": 396.625
+        },
+        {
+          "x": 56,
+          "y": 539.15625,
+          "width": 64,
+          "height": 64,
+          "bottom": 603.15625
+        },
+        {
+          "x": 56,
+          "y": 745.6875,
+          "width": 64,
+          "height": 64,
+          "bottom": 809.6875
+        }
+      ],
+      "visible": 2,
+      "span": 477.0625
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "documentHeight": 800,
+      "boxes": [
+        {
+          "x": 402,
+          "y": 252.609375,
+          "width": 64,
+          "height": 64,
+          "bottom": 316.609375
+        },
+        {
+          "x": 402,
+          "y": 345.609375,
+          "width": 64,
+          "height": 64,
+          "bottom": 409.609375
+        },
+        {
+          "x": 402,
+          "y": 438.609375,
+          "width": 64,
+          "height": 64,
+          "bottom": 502.609375
+        }
+      ],
+      "visible": 3,
+      "span": 250
+    }
+  ]
+}

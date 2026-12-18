@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salina · Sales artesanales</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:3vw 5vw;max-width:1440px;background:#f7f1dd;color:#431f16;font:1rem/1.4 Arial,sans-serif}
+header,footer,li{display:flex;justify-content:space-between;align-items:center;gap:1em}
+header,footer{flex-wrap:wrap;padding:1em 0;border-block:2px solid}
+header,b,figcaption{font:bold .85rem monospace;letter-spacing:.08em;text-transform:uppercase}
+h1{margin:.1em 0 .1em -.045em;font:normal min(26vw,330px)/.88 Georgia,serif;letter-spacing:-.055em;color:#ac351b}
+h1:after{content:"✳";font: .32em Georgia;vertical-align:top;margin-left:.1em}
+main{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:4vw;margin-bottom:3vw}
+figure,ol{padding:0;margin:0}
+figure{display:grid;grid-template-columns:repeat(3,1fr)}
+figure div{position:relative;height:clamp(200px,30vw,440px);overflow:hidden}
+figure div:before{position:absolute;content:"";inset:-50% -150%;transform:rotate(22deg)}
+.f{background:#ac351b}
+.f:before{background:linear-gradient(134deg,transparent 27%,#fffcdf 28% 46%,#e3b99c 47% 55%,transparent 56%) 0 0/30px 23px;transform:rotate(-13deg) skew(22deg)}
+.b{background:#604331}
+.b:before{background:radial-gradient(circle at 30% 30%,#fffbe3 11%,#dabe95 15%,transparent 17%) 0 0/39px 36px,radial-gradient(circle,#fffbe3 17%,#ba986c 20%,transparent 22%) 3px 6px/30px 31px}
+.a{background:#f3c37c}
+.a:before{background:radial-gradient(#582613 1px,transparent 1.5px) 0 0/5px 5px,radial-gradient(#fff7dc 1px,transparent 1.5px) 2px 2px/7px 6px}
+figcaption{grid-column:1/-1;display:flex;justify-content:space-around;padding:.8em 0}
+li{padding:1em 0;border-top:1px solid}
+h2{font:normal clamp(2rem,4vw,4rem)/1 Georgia,serif;margin:0 0 .12em;letter-spacing:-.05em}
+b{color:#a42e16}
+strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+a{color:inherit;font-weight:bold;padding:.6em 0;text-underline-offset:.25em}
+a:focus-visible{outline:3px solid #a42e16;outline-offset:4px}
+@media(min-width:821px){body{padding-block:1.2vw}h1{font-size:min(17vw,228px)}figure div{height:min(26vw,350px)}li{padding:.65em 0}main{margin-bottom:1.6vw}}
+@media(max-width:820px){main{display:block}figure div{height:40vw}li{gap:.4em}header{gap:.4em}strong{font-size:.94rem}}
+</style></head>
+<body>
+<header><span>Sales artesanales</span><span>Guía de uso</span></header>
+<h1>Salina</h1>
+<main>
+<figure aria-label="De izquierda a derecha, escamas, granos y polvo">
+<div class="f"></div><div class="b"></div><div class="a"></div>
+<figcaption><span>01</span><span>02</span><span>03</span></figcaption>
+</figure>
+<ol aria-label="Variedades">
+<li><div><b>01 · Escamas finas</b><h2>Flor</h2>Para terminar ensaladas</div><strong>80 g<br>95 pesos</strong></li>
+<li><div><b>02 · Grano grueso</b><h2>Bruma</h2>Para costra de pescado</div><strong>250 g<br>120 pesos</strong></li>
+<li><div><b>03 · Polvo fino</b><h2>Alba</h2>Para pan</div><strong>150 g<br>85 pesos</strong></li>
+</ol>
+</main>
+<footer>Pedidos por correo <a href="mailto:pedidos@salina.example">pedidos@salina.example</a></footer>
+</body></html>

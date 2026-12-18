@@ -1,0 +1,36 @@
+{
+  "client": "opencode v2.6.1",
+  "version": "1.1.0",
+  "model": "opencode/mimo-v2.6-flash-free",
+  "prompt": "Activa la skill web-design-intelligence antes de diseñar. Diseña una página web para Salina, salinas artesanales ficticias. Presenta tres sales con una ilustración CSS original para cada textura. Flor, escamas finas, 80 g, 95 pesos, para terminar ensaladas. Bruma, grano grueso, 250 g, 120 pesos, para costra de pescado. Alba, polvo fino, 150 g, 85 pesos, para pan. Ayuda a elegir por uso y ofrece pedir por correo a pedidos@salina.example. Crea una identidad propia del proyecto y facilita la elección a 320 y 1280 px. Devuelve sólo HTML completo en español con CSS interno, sin recursos externos, SVG, JavaScript ni explicaciones. Máximo 4400 caracteres. Revisa tu borrador con los resultados de la prueba. La entrega ocupa 4622 caracteres y las muestras se separan con bloques de texto. Elimina índice, textos repetidos, el aumento ×4 sin fundamento y la afirmación sobre cosecha de mar. Agrupa las tres texturas contiguas a escala común en una sola lámina, visibles a la vez a 320 px, sin fichas enmarcadas. Conecta cada recorte con su nombre, gramos, uso y precio. Refuerza la diferencia de escala y el contraste de la trama fina en gris. Conserva pedido y foco. Apunta a 3000 caracteres. Recorta lo que no se pidió. Entrega el documento completo corregido, sin explicar cambios. Borrador a corregir: <!doctype html>\n<html lang=\"es\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Salina · sales artesanales</title>\n<style>\nbody{margin:0;background:#f7f3ea;color:#17150f;font:16px/1.55 Georgia,\"Times New Roman\",serif}\n.w{max-width:1160px;margin:auto;padding:0 18px}\nheader{padding:26px 0 14px}\nh1{margin:0;font-size:clamp(44px,14vw,96px);font-weight:400;letter-spacing:.16em;text-transform:uppercase}\n.k{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:#6d6353;margin:8px 0 0}\n.surco{height:10px;background:repeating-linear-gradient(90deg,#17150f 0 2px,transparent 2px 9px);border-block:1px solid #17150f}\nh2{font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:#6d6353;margin:30px 0 10px}\na:focus-visible{outline:3px solid #b4552b;outline-offset:2px}\n.guia{list-style:none;margin:0;padding:0}\n.guia li{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;padding:10px 0;border-bottom:1px dotted #b9ad95}\n.guia a{color:#17150f;font-size:21px;text-decoration:none;border-bottom:2px solid #b4552b}\n.guia a:hover,.guia a:focus{background:#b4552b;color:#fff}\n.guia em{font-style:normal;margin-left:auto;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6d6353}\n.lamina{display:grid;grid-template-columns:1fr;border:2px solid #17150f;background:#fffdf8}\n.m{padding-bottom:16px;border-bottom:2px solid #17150f}\n.m:last-child{border-bottom:0}\n.cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 14px 8px}\n.cab h3{margin:0;font-size:30px;font-weight:400;letter-spacing:.1em;text-transform:uppercase}\n.p{font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}\n.tex{height:150px;border-block:2px solid #17150f}\n.f{background:repeating-linear-gradient(38deg,#fff 0 7px,transparent 7px 17px),repeating-linear-gradient(-46deg,#efe7d6 0 5px,transparent 5px 15px),#d6cbb2}\n.b{background-image:radial-gradient(circle,#fff 0 45%,transparent 50%),radial-gradient(circle,#efe8d7 0 45%,transparent 50%),radial-gradient(circle,#b5a789 0 45%,transparent 50%);background-size:36px 36px,23px 23px,15px 15px;background-position:0 0,13px 9px,5px 19px;background-color:#d9cfb6}\n.a{background-image:radial-gradient(circle,#fff 0 40%,transparent 46%),radial-gradient(circle,#e0d7c2 0 40%,transparent 46%);background-size:7px 7px,11px 11px;background-color:#f2ede1}\n.dl{margin:12px 14px 0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:15px}\n.dl dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6d6353;align-self:center}\n.dl dd{margin:0}\n.pedidos{margin:34px 0 44px;padding:16px 20px;border:2px solid #17150f;background:#17150f;color:#f7f3ea}\n.pedidos h2{margin:0 0 6px;color:#c9bda6}\n.pedidos p{margin:0}\n.pedidos a{color:#ffd9a8}\n@media(min-width:820px){\n.lamina{grid-template-columns:repeat(3,minmax(0,1fr))}\n.m{border-bottom:0;border-right:2px solid #17150f;padding-bottom:14px}\n.m:last-child{border-right:0}\n.tex{height:200px}\n}\n</style>\n</head>\n<body>\n<div class=\"w\">\n<header>\n<h1>Salina</h1>\n<p class=\"k\">Sales artesanales · cosecha de mar</p>\n</header>\n<div class=\"surco\" aria-hidden=\"true\"></div>\n\n<h2>Elige por uso</h2>\n<ul class=\"guia\">\n<li><a href=\"#flor\">Terminar ensaladas</a><em>Flor</em></li>\n<li><a href=\"#bruma\">Costra de pescado</a><em>Bruma</em></li>\n<li><a href=\"#alba\">Pan</a><em>Alba</em></li>\n</ul>\n\n<h2>Lámina de muestras · detalle ×4</h2>\n<section class=\"lamina\">\n<article class=\"m\" id=\"flor\">\n<div class=\"cab\"><h3>Flor</h3><span class=\"p\">95 pesos</span></div>\n<div class=\"tex f\" role=\"img\" aria-label=\"Textura de escamas finas e irregulares\"></div>\n<dl class=\"dl\">\n<dt>Textura</dt><dd>Escamas finas</dd>\n<dt>Peso</dt><dd>80 g</dd>\n<dt>Uso</dt><dd>Para terminar ensaladas</dd>\n</dl>\n</article>\n<article class=\"m\" id=\"bruma\">\n<div class=\"cab\"><h3>Bruma</h3><span class=\"p\">120 pesos</span></div>\n<div class=\"tex b\" role=\"img\" aria-label=\"Textura de grano grueso\"></div>\n<dl class=\"dl\">\n<dt>Textura</dt><dd>Grano grueso</dd>\n<dt>Peso</dt><dd>250 g</dd>\n<dt>Uso</dt><dd>Para costra de pescado</dd>\n</dl>\n</article>\n<article class=\"m\" id=\"alba\">\n<div class=\"cab\"><h3>Alba</h3><span class=\"p\">85 pesos</span></div>\n<div class=\"tex a\" role=\"img\" aria-label=\"Textura de polvo fino\"></div>\n<dl class=\"dl\">\n<dt>Textura</dt><dd>Polvo fino</dd>\n<dt>Peso</dt><dd>150 g</dd>\n<dt>Uso</dt><dd>Para pan</dd>\n</dl>\n</article>\n</section>\n\n<div class=\"pedidos\">\n<h2>Pedidos por correo</h2>\n<p>Escribe a <a href=\"mailto:pedidos@salina.example\">pedidos@salina.example</a> indicando la sal y los gramos.</p>\n</div>\n</div>\n</body>\n</html>",
+  "timeoutMs": 1800000,
+  "coreHash": "e4dc149c993dfc00c29b16d8dd8a1a348a4fe34be7756cc3264f3073f94de154",
+  "attempts": [
+    {
+      "condition": "with-skill",
+      "attempt": "r2",
+      "timestamp": 1797528746758,
+      "status": "blocked",
+      "http": 429,
+      "error": "provider.free-limit",
+      "retryAfterMs": 4236000
+    },
+    {
+      "condition": "with-skill",
+      "attempt": "r3",
+      "timestamp": 1797605895511,
+      "status": "completed",
+      "elapsedMs": 881913,
+      "characters": 3928,
+      "fenced": false,
+      "extraText": false,
+      "tools": [
+        {
+          "tool": "skill",
+          "status": "completed",
+          "target": "web-design-intelligence"
+        }
+      ]
+    }
+  ]
+}

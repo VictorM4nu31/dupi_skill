@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salina · sales artesanales</title>
+<style>
+body{margin:0;background:#f7f3ea;color:#17150f;font:16px/1.55 Georgia,"Times New Roman",serif}
+.w{max-width:1160px;margin:auto;padding:0 18px}
+header{padding:26px 0 14px}
+h1{margin:0;font-size:clamp(44px,14vw,96px);font-weight:400;letter-spacing:.16em;text-transform:uppercase}
+.k{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:#6d6353;margin:8px 0 0}
+.surco{height:10px;background:repeating-linear-gradient(90deg,#17150f 0 2px,transparent 2px 9px);border-block:1px solid #17150f}
+h2{font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:#6d6353;margin:30px 0 10px}
+a:focus-visible{outline:3px solid #b4552b;outline-offset:2px}
+.guia{list-style:none;margin:0;padding:0}
+.guia li{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;padding:10px 0;border-bottom:1px dotted #b9ad95}
+.guia a{color:#17150f;font-size:21px;text-decoration:none;border-bottom:2px solid #b4552b}
+.guia a:hover,.guia a:focus{background:#b4552b;color:#fff}
+.guia em{font-style:normal;margin-left:auto;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6d6353}
+.lamina{display:grid;grid-template-columns:1fr;border:2px solid #17150f;background:#fffdf8}
+.m{padding-bottom:16px;border-bottom:2px solid #17150f}
+.m:last-child{border-bottom:0}
+.cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 14px 8px}
+.cab h3{margin:0;font-size:30px;font-weight:400;letter-spacing:.1em;text-transform:uppercase}
+.p{font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tex{height:150px;border-block:2px solid #17150f}
+.f{background:repeating-linear-gradient(38deg,#fff 0 7px,transparent 7px 17px),repeating-linear-gradient(-46deg,#efe7d6 0 5px,transparent 5px 15px),#d6cbb2}
+.b{background-image:radial-gradient(circle,#fff 0 45%,transparent 50%),radial-gradient(circle,#efe8d7 0 45%,transparent 50%),radial-gradient(circle,#b5a789 0 45%,transparent 50%);background-size:36px 36px,23px 23px,15px 15px;background-position:0 0,13px 9px,5px 19px;background-color:#d9cfb6}
+.a{background-image:radial-gradient(circle,#fff 0 40%,transparent 46%),radial-gradient(circle,#e0d7c2 0 40%,transparent 46%);background-size:7px 7px,11px 11px;background-color:#f2ede1}
+.dl{margin:12px 14px 0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:15px}
+.dl dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6d6353;align-self:center}
+.dl dd{margin:0}
+.pedidos{margin:34px 0 44px;padding:16px 20px;border:2px solid #17150f;background:#17150f;color:#f7f3ea}
+.pedidos h2{margin:0 0 6px;color:#c9bda6}
+.pedidos p{margin:0}
+.pedidos a{color:#ffd9a8}
+@media(min-width:820px){
+.lamina{grid-template-columns:repeat(3,minmax(0,1fr))}
+.m{border-bottom:0;border-right:2px solid #17150f;padding-bottom:14px}
+.m:last-child{border-right:0}
+.tex{height:200px}
+}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<h1>Salina</h1>
+<p class="k">Sales artesanales · cosecha de mar</p>
+</header>
+<div class="surco" aria-hidden="true"></div>
+
+<h2>Elige por uso</h2>
+<ul class="guia">
+<li><a href="#flor">Terminar ensaladas</a><em>Flor</em></li>
+<li><a href="#bruma">Costra de pescado</a><em>Bruma</em></li>
+<li><a href="#alba">Pan</a><em>Alba</em></li>
+</ul>
+
+<h2>Lámina de muestras · detalle ×4</h2>
+<section class="lamina">
+<article class="m" id="flor">
+<div class="cab"><h3>Flor</h3><span class="p">95 pesos</span></div>
+<div class="tex f" role="img" aria-label="Textura de escamas finas e irregulares"></div>
+<dl class="dl">
+<dt>Textura</dt><dd>Escamas finas</dd>
+<dt>Peso</dt><dd>80 g</dd>
+<dt>Uso</dt><dd>Para terminar ensaladas</dd>
+</dl>
+</article>
+<article class="m" id="bruma">
+<div class="cab"><h3>Bruma</h3><span class="p">120 pesos</span></div>
+<div class="tex b" role="img" aria-label="Textura de grano grueso"></div>
+<dl class="dl">
+<dt>Textura</dt><dd>Grano grueso</dd>
+<dt>Peso</dt><dd>250 g</dd>
+<dt>Uso</dt><dd>Para costra de pescado</dd>
+</dl>
+</article>
+<article class="m" id="alba">
+<div class="cab"><h3>Alba</h3><span class="p">85 pesos</span></div>
+<div class="tex a" role="img" aria-label="Textura de polvo fino"></div>
+<dl class="dl">
+<dt>Textura</dt><dd>Polvo fino</dd>
+<dt>Peso</dt><dd>150 g</dd>
+<dt>Uso</dt><dd>Para pan</dd>
+</dl>
+</article>
+</section>
+
+<div class="pedidos">
+<h2>Pedidos por correo</h2>
+<p>Escribe a <a href="mailto:pedidos@salina.example">pedidos@salina.example</a> indicando la sal y los gramos.</p>
+</div>
+</div>
+</body>
+</html>
