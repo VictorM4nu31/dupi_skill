@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salina · Sal de mar</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:76rem;background:#fff8e9;color:#193c56;font:1rem/1.4 system-ui;padding:clamp(14px,4vw,60px)}
+header,article{border-top:1px solid;display:flex;align-items:center;justify-content:space-between;gap:3%;padding:1rem 0}
+header{border-top:5px double;padding:.6rem 0}
+h1,h2{font:normal clamp(2.1rem,7vw,6rem)/1 Georgia;letter-spacing:-.06em;margin:0}
+small{font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8e4025}
+header small{text-align:right}
+h2{font-size:clamp(1.65rem,3.5vw,4rem)}
+p{margin:.4rem 0}
+a{display:inline-block;padding:.6rem .85rem;background:#193c56;color:white;font-weight:600;border-radius:2rem;text-decoration:none}
+a:focus-visible{outline:3px solid #a93e18;outline-offset:3px}
+section{width:57%;overflow-wrap:anywhere}
+i{width:39%;aspect-ratio:1;border-radius:50%;background-color:#aa4d32;box-shadow:inset 6px 10px 12px #461e18aa,inset -3px -4px 4px #f59560,1px 2px 0 #7e321d,3px 7px 8px #71322133;display:grid;place-items:center}
+i span{width:86%;height:86%;border-radius:50%;box-shadow:inset 3px 6px 7px #54221788;transform:rotate(-18deg)}
+.flor span{background:repeating-linear-gradient(51deg,transparent 0 6px,#fffce9 6px 9px,transparent 9px 17px),repeating-linear-gradient(-35deg,#fffbe9 0 3px,#d8b895 4px 6px,#a36a47 6px 10px)}
+.bruma span{background:radial-gradient(circle at 29% 25%,ivory 12%,#e7d9b8 24%,#915b40 27%,transparent 30%),radial-gradient(circle at 78% 74%,ivory 9%,#ccb397 24%,transparent 27%) #73432e;background-size:17px 18px}
+.alba span{background:radial-gradient(#806040 10%,transparent 30%) 0 0/4px 4px,radial-gradient(ellipse at 38% 38%,white,#f8ebd3 45%,#be9475)}
+@media(min-width:48rem){main{display:flex;gap:4%}article{width:31%;display:block}i{width:91%;margin:1rem auto 2rem}section{width:auto}p{min-height:3em}header{margin-bottom:1rem}}
+</style>
+<header><h1>Salina</h1><small>Sal de mar<br>Artesanal</small></header>
+<main>
+<article><i class="flor" role="img" aria-label="Escamas finas"><span></span></i><section><small>01 · Flor</small><h2>Ensaladas</h2><p>Escamas finas para terminar<br>80 g · 95 pesos</p><a href="mailto:pedidos@salina.example?subject=Flor">Pedir Flor</a></section></article>
+<article><i class="bruma" role="img" aria-label="Grano grueso"><span></span></i><section><small>02 · Bruma</small><h2>Pescado</h2><p>Grano grueso para costra<br>250 g · 120 pesos</p><a href="mailto:pedidos@salina.example?subject=Bruma">Pedir Bruma</a></section></article>
+<article><i class="alba" role="img" aria-label="Polvo fino"><span></span></i><section><small>03 · Alba</small><h2>Pan</h2><p>Polvo fino<br>150 g · 85 pesos</p><a href="mailto:pedidos@salina.example?subject=Alba">Pedir Alba</a></section></article>
+</main></html>

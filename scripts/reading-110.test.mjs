@@ -7,6 +7,33 @@ import {checkHtmlBudget} from './html-budget.mjs';
 const base=new URL('../evaluations/results/',import.meta.url);
 const options={skip:!process.env.WDI_BROWSER&&!process.env.WDI_TEST_BROWSER};
 
+test('Órbita local muestra la jornada y permite reservar sólo las sesiones disponibles',options,async t=>{
+  const {chromium}=await import('playwright');
+  const browser=await chromium.launch({executablePath:process.env.WDI_BROWSER||undefined});
+  t.after(()=>browser.close());
+  const page=await browser.newPage({offline:true,javaScriptEnabled:false});
+  const url=new URL('mimo-110-longitud/orbita/corregido/index.html',base);
+  assert.ok(checkHtmlBudget(readFileSync(url,'utf8'),4400).ok);
+  await page.goto(url.href);
+  const expected=[['19:30','Luna','40 minutos','6 plazas'],['21:00','Saturno','50 minutos','Agotada'],['22:30','Gemelas','30 minutos','4 plazas']];
+  for(const [i,values] of expected.entries()){
+    const row=page.locator('li').nth(i);
+    for(const value of values)assert.ok((await row.innerText()).includes(value));
+    assert.equal(await row.locator('a').count(),i===1?0:1);
+    if(i!==1)assert.equal(decodeURIComponent(await row.locator('a').getAttribute('href')),
+      'mailto:visitas@orbita.example?subject=Reserva '+values[1]+' '+values[0]);
+  }
+  for(const width of [320,390,831,832,1280]){
+    await page.setViewportSize({width,height:800});
+    for(const percent of [100,150,200]){
+      await page.evaluate(n=>document.documentElement.style.fontSize=n+'%',percent);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+      if(percent===100)assert.ok(await page.locator('.art,a').evaluateAll(nodes=>
+        nodes.every(n=>n.getBoundingClientRect().bottom<=innerHeight)));
+    }
+  }
+});
+
 test('La ficha de lectura carga los tres estudios, sus cuatro capturas y sus enlaces locales',options,async t=>{
   const {chromium}=await import('playwright');
   const browser=await chromium.launch({executablePath:process.env.WDI_BROWSER||undefined});

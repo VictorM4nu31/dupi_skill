@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nudo · cuadernos para dibujar sin pauta</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2ece1;color:#191713;font:16px/1.55 Georgia,serif}
+a{color:#191713}
+header{padding:16px;border-bottom:4px solid #191713}
+h1{margin:0;font-size:clamp(46px,15vw,92px);line-height:.9;letter-spacing:-.05em}
+.et{display:block;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.lead{margin:10px 0 0;max-width:36em;font-size:18px}
+.cinta{height:16px;margin-top:14px;border:2px solid #191713}
+main{max-width:1120px;margin:0 auto;padding:18px 14px;display:grid;gap:18px}
+.ficha{border:2px solid #191713;background:#fbf7f0;padding:12px;display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:start}
+.tapa{position:relative;aspect-ratio:3/4;border:2px solid #191713;box-shadow:6px 6px 0 #191713}
+.tapa::after{content:"";position:absolute;top:0;bottom:0;left:0;width:12px;background:#191713}
+.chip{position:absolute;left:16px;right:6px;bottom:8px;background:#191713;color:#f2ece1;font-size:12px;padding:4px;text-align:center}
+.trenza{background-color:#c9603a;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.7) 0 6px,transparent 6px 14px),repeating-linear-gradient(-45deg,rgba(25,23,19,.65) 0 6px,transparent 6px 14px)}
+.marea{background-color:#256b86;background-image:repeating-radial-gradient(ellipse at 50% 118%,rgba(255,255,255,.75) 0 3px,transparent 3px 16px)}
+.patio{background-color:#e9dfc6;background-image:repeating-linear-gradient(0deg,rgba(25,23,19,.7) 0 2px,transparent 2px 24px),repeating-linear-gradient(90deg,rgba(25,23,19,.7) 0 2px,transparent 2px 24px)}
+h2{margin:0;font-size:27px;letter-spacing:-.02em}
+.rasgo{margin:2px 0 10px;font-style:italic;color:#4a443c}
+.linea{display:block;border-top:1px solid #cfc5b4;padding-top:6px;margin-top:6px}
+.precio{font-size:28px;font-weight:bold}
+.barra{height:10px;border:2px solid #191713;background:#e7ded0;margin-top:8px}
+.barra i{display:block;height:100%;background:#191713}
+.pedir{display:inline-block;margin-top:12px;background:#191713;color:#f2ece1;text-decoration:none;padding:10px 14px;font-size:16px}
+.pedir:hover,.pedir:focus{background:#c9603a;color:#191713}
+footer{border-top:4px solid #191713;margin-top:6px;padding:16px 14px;font-size:18px}
+@media(min-width:860px){main{grid-template-columns:repeat(3,1fr)}.ficha{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<span class="et">Encuadernadora</span>
+<h1>Nudo</h1>
+<p class="lead">Compara las tres cubiertas y elige el cuaderno para dibujar sin pauta. La barra mide sus páginas.</p>
+<div class="cinta trenza"></div>
+</header>
+<main>
+<article class="ficha">
+<div class="tapa trenza"><span class="chip">Trenza</span></div>
+<div>
+<h2>Trenza</h2>
+<p class="rasgo">Diagonales cruzadas</p>
+<span class="linea">96 páginas rayadas</span>
+<span class="linea precio">180 pesos</span>
+<div class="barra"><i style="width:80%"></i></div>
+<a class="pedir" href="mailto:taller@nudo.example?subject=Pedido%20Trenza">Pedir por correo</a>
+</div>
+</article>
+<article class="ficha">
+<div class="tapa marea"><span class="chip">Marea</span></div>
+<div>
+<h2>Marea</h2>
+<p class="rasgo">Ondas</p>
+<span class="linea">120 páginas lisas</span>
+<span class="linea precio">230 pesos</span>
+<div class="barra"><i style="width:100%"></i></div>
+<a class="pedir" href="mailto:taller@nudo.example?subject=Pedido%20Marea">Pedir por correo</a>
+</div>
+</article>
+<article class="ficha">
+<div class="tapa patio"><span class="chip">Patio</span></div>
+<div>
+<h2>Patio</h2>
+<p class="rasgo">Cuadrícula</p>
+<span class="linea">80 páginas punteadas</span>
+<span class="linea precio">160 pesos</span>
+<div class="barra"><i style="width:67%"></i></div>
+<a class="pedir" href="mailto:taller@nudo.example?subject=Pedido%20Patio">Pedir por correo</a>
+</div>
+</article>
+</main>
+<footer>Pide el tuyo: <a href="mailto:taller@nudo.example">taller@nudo.example</a></footer>
+</body>
+</html>

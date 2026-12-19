@@ -1,0 +1,720 @@
+{
+  "budget": {
+    "limit": 4400,
+    "characters": 4043,
+    "remaining": 357,
+    "issues": [],
+    "ok": true
+  },
+  "samples": [
+    {
+      "width": 320,
+      "scroll": 320,
+      "height": 1385,
+      "tabs": [
+        {
+          "href": "mailto:taller@nudo.example?subject=Pedido%20Trenza",
+          "outline": "1px auto rgb(16, 16, 16)",
+          "visible": true
+        },
+        {
+          "href": "mailto:taller@nudo.example?subject=Pedido%20Marea",
+          "outline": "1px auto rgb(16, 16, 16)",
+          "visible": true
+        },
+        {
+          "href": "mailto:taller@nudo.example?subject=Pedido%20Patio",
+          "outline": "1px auto rgb(16, 16, 16)",
+          "visible": true
+        },
+        {
+          "href": "mailto:taller@nudo.example",
+          "outline": "1px auto rgb(16, 16, 16)",
+          "visible": true
+        }
+      ],
+      "reading": {
+        "minTextPx": 12,
+        "minTaskPx": 16,
+        "taskNodes": 6
+      },
+      "textures": {
+        "count": 3,
+        "painted": 3,
+        "distinct": 3
+      },
+      "focusChecks": [
+        {
+          "failed": {
+            "nodes": 1,
+            "distinct": 1,
+            "pairs": [
+              {
+                "foreground": "#191713",
+                "background": "#c9603a",
+                "ratio": 4.44,
+                "expected": "4.5:1",
+                "count": 1,
+                "example": [
+                  "article:nth-child(1) > div:nth-child(2) > .pedir"
+                ]
+              }
+            ]
+          },
+          "incomplete": {
+            "nodes": 3,
+            "distinct": 1,
+            "pairs": [
+              {
+                "foreground": null,
+                "background": null,
+                "ratio": null,
+                "expected": "4.5:1",
+                "count": 3,
+                "example": [
+                  ".trenza.tapa > .chip"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "failed": {
+            "nodes": 1,
+            "distinct": 1,
+            "pairs": [
+              {
+                "foreground": "#191713",
+                "background": "#c9603a",
+                "ratio": 4.44,
+                "expected": "4.5:1",
+                "count": 1,
+                "example": [
+                  "article:nth-child(2) > div:nth-child(2) > .pedir"
+                ]
+              }
+            ]
+          },
+          "incomplete": {
+            "nodes": 3,
+            "distinct": 1,
+            "pairs": [
+              {
+                "foreground": null,
+                "background": null,
+                "ratio": null,
+                "expected": "4.5:1",
+                "count": 3,
+                "example": [
+                  ".trenza.tapa > .chip"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "failed": {
+            "nodes": 1,
+            "distinct": 1,
+            "pairs": [
+              {
+                "foreground": "#191713",
+                "background": "#c9603a",
+                "ratio": 4.44,
+                "expected": "4.5:1",
+                "count": 1,
+                "example": [
+                  "article:nth-child(3) > div:nth-child(2) > .pedir"
+                ]
+              }
+            ]
+          },
+          "incomplete": {
+            "nodes": 3,
+            "distinct": 1,
+            "pairs": [
+              {
+                "foreground": null,
+                "background": null,
+                "ratio": null,
+                "expected": "4.5:1",
+                "count": 3,
+                "example": [
+                  ".trenza.tapa > .chip"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "failed": {
+            "nodes": 0,
+            "distinct": 0,
+            "pairs": []
+          },
+          "incomplete": {
+            "nodes": 3,
+            "distinct": 1,
+            "pairs": [
+              {
+                "foreground": null,
+                "background": null,
+                "ratio": null,
+                "expected": "4.5:1",
+                "count": 3,
+                "example": [
+                  ".trenza.tapa > .chip"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "height": 1183,
+      "tabs": [
+        {
+          "href": "mailto:taller@nudo.example?subject=Pedido%20Trenza",
+          "outline": "1px auto rgb(16, 16, 16)",
+          "visible": true
+        },
+        {
+          "href": "mailto:taller@nudo.example?subject=Pedido%20Marea",
+          "outline": "1px auto rgb(16, 16, 16)",
+          "visible": true
+        },
+        {
+          "href": "mailto:taller@nudo.example?subject=Pedido%20Patio",
+          "outline": "1px auto rgb(16, 16, 16)",
+          "visible": true
+        },
+        {
+          "href": "mailto:taller@nudo.example",
+          "outline": "1px auto rgb(16, 16, 16)",
+          "visible": true
+        }
+      ],
+      "reading": {
+        "minTextPx": 12,
+        "minTaskPx": 16,
+        "taskNodes": 6
+      },
+      "textures": {
+        "count": 3,
+        "painted": 3,
+        "distinct": 3
+      }
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "height": 1185,
+      "tabs": [
+        {
+          "href": "mailto:taller@nudo.example?subject=Pedido%20Trenza",
+          "outline": "1px auto rgb(16, 16, 16)",
+          "visible": true
+        },
+        {
+          "href": "mailto:taller@nudo.example?subject=Pedido%20Marea",
+          "outline": "1px auto rgb(16, 16, 16)",
+          "visible": true
+        },
+        {
+          "href": "mailto:taller@nudo.example?subject=Pedido%20Patio",
+          "outline": "1px auto rgb(16, 16, 16)",
+          "visible": true
+        },
+        {
+          "href": "mailto:taller@nudo.example",
+          "outline": "1px auto rgb(16, 16, 16)",
+          "visible": true
+        }
+      ],
+      "reading": {
+        "minTextPx": 12,
+        "minTaskPx": 16,
+        "taskNodes": 6
+      },
+      "textures": {
+        "count": 3,
+        "painted": 3,
+        "distinct": 3
+      }
+    },
+    {
+      "width": 1280,
+      "scroll": 1280,
+      "height": 1054,
+      "tabs": [
+        {
+          "href": "mailto:taller@nudo.example?subject=Pedido%20Trenza",
+          "outline": "1px auto rgb(16, 16, 16)",
+          "visible": true
+        },
+        {
+          "href": "mailto:taller@nudo.example?subject=Pedido%20Marea",
+          "outline": "1px auto rgb(16, 16, 16)",
+          "visible": true
+        },
+        {
+          "href": "mailto:taller@nudo.example?subject=Pedido%20Patio",
+          "outline": "1px auto rgb(16, 16, 16)",
+          "visible": true
+        },
+        {
+          "href": "mailto:taller@nudo.example",
+          "outline": "1px auto rgb(16, 16, 16)",
+          "visible": true
+        }
+      ],
+      "reading": {
+        "minTextPx": 12,
+        "minTaskPx": 16,
+        "taskNodes": 6
+      },
+      "textures": {
+        "count": 3,
+        "painted": 3,
+        "distinct": 3
+      },
+      "focusChecks": [
+        {
+          "failed": {
+            "nodes": 1,
+            "distinct": 1,
+            "pairs": [
+              {
+                "foreground": "#191713",
+                "background": "#c9603a",
+                "ratio": 4.44,
+                "expected": "4.5:1",
+                "count": 1,
+                "example": [
+                  "article:nth-child(1) > div:nth-child(2) > .pedir"
+                ]
+              }
+            ]
+          },
+          "incomplete": {
+            "nodes": 3,
+            "distinct": 1,
+            "pairs": [
+              {
+                "foreground": null,
+                "background": null,
+                "ratio": null,
+                "expected": "4.5:1",
+                "count": 3,
+                "example": [
+                  ".trenza.tapa > .chip"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "failed": {
+            "nodes": 1,
+            "distinct": 1,
+            "pairs": [
+              {
+                "foreground": "#191713",
+                "background": "#c9603a",
+                "ratio": 4.44,
+                "expected": "4.5:1",
+                "count": 1,
+                "example": [
+                  "article:nth-child(2) > div:nth-child(2) > .pedir"
+                ]
+              }
+            ]
+          },
+          "incomplete": {
+            "nodes": 3,
+            "distinct": 1,
+            "pairs": [
+              {
+                "foreground": null,
+                "background": null,
+                "ratio": null,
+                "expected": "4.5:1",
+                "count": 3,
+                "example": [
+                  ".trenza.tapa > .chip"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "failed": {
+            "nodes": 1,
+            "distinct": 1,
+            "pairs": [
+              {
+                "foreground": "#191713",
+                "background": "#c9603a",
+                "ratio": 4.44,
+                "expected": "4.5:1",
+                "count": 1,
+                "example": [
+                  "article:nth-child(3) > div:nth-child(2) > .pedir"
+                ]
+              }
+            ]
+          },
+          "incomplete": {
+            "nodes": 3,
+            "distinct": 1,
+            "pairs": [
+              {
+                "foreground": null,
+                "background": null,
+                "ratio": null,
+                "expected": "4.5:1",
+                "count": 3,
+                "example": [
+                  ".trenza.tapa > .chip"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "failed": {
+            "nodes": 0,
+            "distinct": 0,
+            "pairs": []
+          },
+          "incomplete": {
+            "nodes": 3,
+            "distinct": 1,
+            "pairs": [
+              {
+                "foreground": null,
+                "background": null,
+                "ratio": null,
+                "expected": "4.5:1",
+                "count": 3,
+                "example": [
+                  ".trenza.tapa > .chip"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "attempt": {
+    "condition": "with-skill",
+    "attempt": "r1",
+    "timestamp": 1797702510182,
+    "status": "completed",
+    "elapsedMs": 412690,
+    "characters": 4043,
+    "fenced": false,
+    "extraText": false,
+    "tools": [
+      {
+        "tool": "skill",
+        "status": "completed",
+        "target": "web-design-intelligence"
+      }
+    ]
+  },
+  "revision": false,
+  "coreHash": "29c62ec3e7e9b731638eec81b2d9d5d29099841a3d6ac2141a2aebcce28c395f",
+  "inventory": {
+    "client": "opencode v2.6.1",
+    "control": {
+      "installed": false,
+      "sha256": null,
+      "samples": [
+        {
+          "ms": 346,
+          "ids": []
+        },
+        {
+          "ms": 1102,
+          "ids": [
+            "opencode",
+            "report"
+          ]
+        },
+        {
+          "ms": 1997,
+          "ids": [
+            "browser",
+            "opencode",
+            "report"
+          ]
+        },
+        {
+          "ms": 2716,
+          "ids": [
+            "browser",
+            "opencode",
+            "report"
+          ]
+        },
+        {
+          "ms": 3428,
+          "ids": [
+            "browser",
+            "opencode",
+            "report"
+          ]
+        }
+      ]
+    },
+    "treatment": {
+      "installed": true,
+      "sha256": "29c62ec3e7e9b731638eec81b2d9d5d29099841a3d6ac2141a2aebcce28c395f",
+      "samples": [
+        {
+          "ms": 253,
+          "ids": []
+        },
+        {
+          "ms": 1039,
+          "ids": [
+            "opencode",
+            "report"
+          ]
+        },
+        {
+          "ms": 1768,
+          "ids": [
+            "browser",
+            "opencode",
+            "report",
+            "web-design-intelligence"
+          ]
+        },
+        {
+          "ms": 2476,
+          "ids": [
+            "browser",
+            "opencode",
+            "report",
+            "web-design-intelligence"
+          ]
+        },
+        {
+          "ms": 3195,
+          "ids": [
+            "browser",
+            "opencode",
+            "report",
+            "web-design-intelligence"
+          ]
+        }
+      ]
+    },
+    "method": "GET /api/skill",
+    "timestamp": "2026-12-19T17:41:35.889Z"
+  },
+  "promptMatches": true,
+  "accessibility": {
+    "schemaVersion": 1,
+    "mode": "accessibility",
+    "file": "index.html",
+    "browser": "159.0.8154.112",
+    "widths": [
+      320,
+      1280
+    ],
+    "status": "pendiente",
+    "checks": [
+      {
+        "id": "axe",
+        "width": 320,
+        "method": "navegador",
+        "status": "aprobado",
+        "observed": {
+          "engine": "4.10.3",
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "impact": "serious",
+              "targets": [
+                [
+                  ".trenza.tapa > .chip"
+                ],
+                [
+                  ".marea > .chip"
+                ],
+                [
+                  ".patio > .chip"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "revisión-manual",
+        "width": 320,
+        "method": "axe",
+        "status": "pendiente",
+        "observed": [
+          "color-contrast"
+        ]
+      },
+      {
+        "id": "axe",
+        "width": 1280,
+        "method": "navegador",
+        "status": "aprobado",
+        "observed": {
+          "engine": "4.10.3",
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "impact": "serious",
+              "targets": [
+                [
+                  ".trenza.tapa > .chip"
+                ],
+                [
+                  ".marea > .chip"
+                ],
+                [
+                  ".patio > .chip"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "revisión-manual",
+        "width": 1280,
+        "method": "axe",
+        "status": "pendiente",
+        "observed": [
+          "color-contrast"
+        ]
+      }
+    ]
+  },
+  "patterns": {
+    "schemaVersion": 1,
+    "mode": "compare",
+    "file": "index.html",
+    "browser": "159.0.8154.112",
+    "widths": [
+      320,
+      1280
+    ],
+    "status": "aprobado",
+    "checks": [
+      {
+        "id": "patrones",
+        "width": 320,
+        "method": "DOM",
+        "status": "informativo",
+        "observed": {
+          "sequence": [
+            "heading+text+action",
+            "heading+text+action",
+            "heading+text+action"
+          ],
+          "truncated": false,
+          "opening": {
+            "alignment": "start",
+            "left": 1,
+            "width": 9,
+            "weight": "700"
+          },
+          "typography": {
+            "contrast": 2.67,
+            "mixedFamilies": false,
+            "weightDelta": 300,
+            "tracking": -5
+          },
+          "layout": [
+            "stack",
+            "stack"
+          ],
+          "groups": [],
+          "groupsTruncated": false,
+          "colors": [
+            "rgb(25, 23, 19)",
+            "rgb(74, 68, 60)",
+            "rgb(242, 236, 225)"
+          ],
+          "scale": 3
+        }
+      },
+      {
+        "id": "patrones",
+        "width": 1280,
+        "method": "DOM",
+        "status": "informativo",
+        "observed": {
+          "sequence": [
+            "heading+text+action",
+            "heading+text+action",
+            "heading+text+action"
+          ],
+          "truncated": false,
+          "opening": {
+            "alignment": "start",
+            "left": 0,
+            "width": 10,
+            "weight": "700"
+          },
+          "typography": {
+            "contrast": 5.11,
+            "mixedFamilies": false,
+            "weightDelta": 300,
+            "tracking": -5
+          },
+          "layout": [
+            "row",
+            "row"
+          ],
+          "groups": [],
+          "groupsTruncated": false,
+          "colors": [
+            "rgb(25, 23, 19)",
+            "rgb(74, 68, 60)",
+            "rgb(242, 236, 225)"
+          ],
+          "scale": 5.75
+        }
+      }
+    ]
+  },
+  "review": {
+    "rules": {
+      "samePrompt": true,
+      "installed": true,
+      "activated": true,
+      "htmlOnly": true,
+      "length": true,
+      "fits": true,
+      "keyboard": true,
+      "axe": true,
+      "textures": true,
+      "focusContrast": false
+    },
+    "failed": [
+      "focusContrast"
+    ],
+    "incomplete": [
+      320,
+      1280
+    ]
+  }
+}

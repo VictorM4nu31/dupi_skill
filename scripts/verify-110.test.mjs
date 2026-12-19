@@ -3,6 +3,21 @@ import assert from 'node:assert/strict';
 import {reviewChecks} from './verify-110.mjs';
 import {readFileSync} from 'node:fs';
 import {checkHtmlBudget} from './html-budget.mjs';
+import {focusFeedback} from './deepseek-110.mjs';
+
+test('Un fallo sólo con foco conserva la medición inicial y genera una crítica específica',()=>{
+  const r=report();
+  for(const s of r.samples)s.focusChecks=[{failed:{nodes:0,pairs:[]}}];
+  assert.deepEqual(reviewChecks(r,'orbita').failed,[]);
+  assert.equal(focusFeedback(r),'');
+  r.samples[0].focusChecks[0].failed={nodes:1,pairs:[
+    {foreground:'#191713',background:'#c9603a',ratio:4.44,expected:'4.5:1'}
+  ]};
+  assert.deepEqual(reviewChecks(r,'orbita').failed,['focusContrast']);
+  assert.match(focusFeedback(r),/4\.44:1.*#191713.*#c9603a.*4\.5:1/);
+  r.samples[0].focusChecks=[];
+  assert.deepEqual(reviewChecks(r,'orbita').failed,['focusContrast']);
+});
 
 function report(){
   const coreHash='a'.repeat(64);

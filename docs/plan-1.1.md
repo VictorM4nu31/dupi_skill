@@ -4,6 +4,8 @@ En desarrollo desde el 16 de diciembre de 2026. La última distribución estable
 
 **19 de diciembre · 1.1.0-preview.2**. [Prueba visual de los tres estudios](../evaluations/results/deepseek-110/revision.html) · [Resultados de DeepSeek](../evaluations/results/deepseek-110/README.md) · [Blender en OpenCode](blender-opencode.md).
 
+**Séptima ronda · 19 de diciembre**. [Comparar MiMo y Codex](../evaluations/results/mimo-110-longitud/revision.html) · [Resultados y capturas](../evaluations/results/mimo-110-longitud/README.md). El núcleo en el repositorio incluye ajustes posteriores a la distribución preliminar.
+
 ## Punto de partida
 
 - [x] La 1.0 ya permite comparar agrupaciones a 320 px, revisar sin color y distinguir continuidad de marca y repetición entre proyectos. Véanse [Ronda](../.agents/skills/web-design-intelligence/assets/ronda.html) y [el comparador](../scripts/patterns.mjs).
@@ -94,7 +96,7 @@ El [comparador](../scripts/patterns.mjs) devuelve `similarTypography` por ancho.
 - [x] Verificar las [texturas de Salina](../evaluations/results/mimo-110-lectura/revision.html) en el navegador. La revisión de MiMo dejaba vacías las tres muestras. La [copia corregida](../evaluations/results/mimo-110-lectura/salina-revision/corregido/index.html) recupera los degradados, mantiene los datos a 16 px y ocupa 3034 caracteres. Se añadió una prueba de regresión y se actualizó el núcleo después del ensayo.
 - [x] Comprobar que [Órbita revisada](../evaluations/results/mimo-110-lectura/orbita-revision/with-skill/index.html) pasó de 5814 a 4010 caracteres y superó los controles de página. La herramienta de activación no apareció en esa ejecución. Se registra como revisión de MiMo sin activación confirmada.
 - [x] Probar la instrucción CSS en [Nudo](../evaluations/results/mimo-110-lectura/nudo/with-skill/index.html), un encargo inédito. MiMo activó la skill y produjo tres cubiertas con degradados distintos. Pasaron ancho, teclado y axe. Se completaron 70 pruebas sin omisiones.
-- [ ] Resolver el límite de longitud sin intervención. Nudo usó 5060 caracteres de 4400. En móvil sólo se ve una cubierta completa al abrir y las ondas de Marea son tenues. La 1.1 sigue en desarrollo.
+- [x] Resolver el límite de longitud de Nudo sin intervención en la séptima ronda. Pasó de 5060 a 4043 caracteres en el primer intento. Órbita sigue pendiente.
 
 ### Sexta evaluación · Longitud y conservación del diseño
 
@@ -106,5 +108,19 @@ El [comparador](../scripts/patterns.mjs) devuelve `similarTypography` por ancho.
 - [x] Comprobar las 12 capturas y los enlaces de la ficha de lectura. Conservar los datos de Salina, Órbita y Nudo a siete anchos entre 320 y 1280 px y con letra al 100 %, 150 % y 200 %. Pasaron 73 pruebas sin omisiones.
 - [x] Generar en `dist/` una segunda distribución preliminar de la skill y el evaluador. Verificar la integridad de ambos ZIP y comparar su contenido con los 15 y 23 archivos de origen, respectivamente. Las huellas figuran en el [registro local](../evaluations/results/deepseek-110/README.md#distribución-preliminar).
 - [x] Comprobar [Blender 5.3 con OpenCode](blender-opencode.md) en este equipo. El servidor anunció 13 herramientas y respondió a `get_scene_info` con una cámara, una luz y una malla. Esta integración es opcional e independiente de los ZIP.
+
+### Séptima evaluación · MiMo gratuito y contraste al enfocar
+
+- [x] Guardar la sexta ronda en `f5c65c5`. Repetir [Nudo](../evaluations/results/mimo-110-longitud/README.md) con MiMo gratuito sin indicaciones adicionales. La primera respuesta completa ocupa 4043 caracteres. Se ven dos cubiertas completas al abrir a 320 × 800 px y se distinguen las ondas de Marea en gris.
+- [x] Añadir al piloto un control de contraste con cada enlace enfocado. Detectó 4,44 a 1 en los enlaces de pedido de Nudo. La comprobación inicial de axe no detectaba este fallo.
+
+- [x] Recibir tres primeras respuestas de MiMo gratuito con activación confirmada. Salina ocupó 4359 caracteres y Nudo 4043. Órbita ocupó 5096. Conservar el mensaje íntegro y distinguir la primera medición de cada revisión.
+- [x] Revisar Nudo y Órbita. El foco de Nudo alcanzó 4,96 a 1 con 4097 caracteres. Órbita corrigió el contraste del correo en el reintento, pero usó 5187 caracteres. Mantener el [ajuste local](../evaluations/results/mimo-110-longitud/orbita/corregido/index.html) de 3040 caracteres separado de las métricas del modelo.
+- [x] Crear [Salina](../evaluations/results/mimo-110-longitud/salina/codex/index.html) y [Órbita](../evaluations/results/mimo-110-longitud/orbita/codex/index.html) con Codex para comparar las mismas tareas. Ambas muestran las tres opciones completas en el primer tramo de 320 × 800 px, cumplen el límite y pasan las comprobaciones de ancho, teclado y contraste.
+- [x] Sustituir la primera ficha que el usuario no pudo ver por una comparación con 16 capturas incrustadas, lectura sin JavaScript y controles de gris y tamaño real. Incluir las comparaciones móviles directamente en el informe.
+- [x] Incorporar al núcleo la comprobación de enlaces sobre fondos oscuros, el contraste con foco y puntero, y la revisión del contenido visible a 320 × 800 antes de desplazarse.
+- [x] Ejecutar 78 pruebas sin fallos ni omisiones y validar la skill con ambos validadores y el comprobador de integridad.
+- [x] Registrar la [valoración humana de la comparación abierta](../evaluations/results/mimo-110-longitud/revision-usuario.json). Al usuario le costó más interpretar las propuestas de MiMo que las de Codex. No especificó el motivo, los anchos revisados ni los resultados por tarea.
+- [ ] Verificar el núcleo actualizado en una entrega nueva de Órbita sin edición local, dentro de 4400 caracteres. Confirmar por ancho las tareas de la revisión visual antes de publicar.
 
 Para cerrar la versión, exigir que las tareas esenciales sigan siendo posibles con teclado y en móvil. Si las dos páginas parecen intercambiables al ocultar la marca, revisar la decisión compartida antes de publicar. Una preferencia aislada sólo describe ese encargo.

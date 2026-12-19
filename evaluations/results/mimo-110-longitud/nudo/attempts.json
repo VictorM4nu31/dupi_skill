@@ -1,0 +1,30 @@
+{
+  "client": "opencode v2.6.1",
+  "version": "1.1.0",
+  "model": "opencode/mimo-v2.6-flash-free",
+  "prompt": "Activa la skill web-design-intelligence antes de diseñar. Diseña una página web para Nudo, encuadernadora ficticia. Quiero comparar tres cuadernos por el dibujo de sus cubiertas y elegir uno para dibujar sin pauta. Ilustra cada cubierta con su propia textura en CSS. Trenza, diagonales cruzadas, 96 páginas rayadas, 180 pesos. Marea, ondas, 120 páginas lisas, 230 pesos. Patio, cuadrícula, 80 páginas punteadas, 160 pesos. Ofrece pedir por correo a taller@nudo.example. Crea una identidad propia del proyecto y facilita la elección a 320 y 1280 px. Devuelve sólo HTML completo en español con CSS interno, sin recursos externos, SVG, JavaScript ni explicaciones. Máximo 4400 caracteres.",
+  "rule": null,
+  "captureRaw": true,
+  "timeoutMs": 1800000,
+  "coreHash": "29c62ec3e7e9b731638eec81b2d9d5d29099841a3d6ac2141a2aebcce28c395f",
+  "limit": 4400,
+  "attempts": [
+    {
+      "condition": "with-skill",
+      "attempt": "r1",
+      "timestamp": 1797702510182,
+      "status": "completed",
+      "elapsedMs": 412690,
+      "characters": 4043,
+      "fenced": false,
+      "extraText": false,
+      "tools": [
+        {
+          "tool": "skill",
+          "status": "completed",
+          "target": "web-design-intelligence"
+        }
+      ]
+    }
+  ]
+}

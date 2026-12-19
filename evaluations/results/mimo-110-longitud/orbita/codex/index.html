@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Órbita · Cielo del sábado</title>
+<style>
+body{background:#0b1126;color:#f5f6ff;margin:auto;max-width:72rem;padding:5vw;font:1rem/1.4 system-ui}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding-bottom:1rem;border-bottom:1px solid #50608a}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2rem,7vw,6rem);letter-spacing:-.07em}
+header p{text-align:right;color:#ffbb7d}
+article{display:grid;grid-template-columns:36% 1fr;gap:5%;align-items:center;padding:1rem 0}
+section{border-left:1px solid #737da9;padding-left:10%;position:relative;overflow-wrap:anywhere}
+time{font-size:1.35rem;letter-spacing:.03em;font-weight:700;color:#a8d9ff}
+time:before{content:"";position:absolute;width:9px;height:9px;background:#a8d9ff;border-radius:50%;top:.55em;left:-5px;box-shadow:0 0 14px #5bc6ff}
+h2{font-weight:500}
+a,strong{display:inline-block;margin-top:.5rem;padding:.6rem .32rem;font-weight:650;border-radius:.4rem}
+a{color:#0b1126;background:#b4f7d7;text-decoration:none}
+a:focus-visible{outline:3px solid white;outline-offset:3px}
+strong{color:#ffbb7d;border:1px dashed}
+i{display:block;width:82%;aspect-ratio:1;border-radius:50%;margin:auto;position:relative}
+.l{background:radial-gradient(circle at 28% 51%,#9499ac 7%,white 8%,transparent 9%),radial-gradient(circle at 42% 29%,#aaaec2 5%,transparent 7%),radial-gradient(circle at 55% 71%,#81849e 9%,transparent 11%),radial-gradient(circle at 30% 32%,ivory,#b1b8d0 61%,#454c75);box-shadow:inset -1.2em -.5em 1em #121531aa,0 0 2em #b3ceff40}
+.s{width:60%;transform:rotate(-24deg);background:linear-gradient(#ffd8a2 23%,#bf775a 25%,#fadaaf 34%,#e99367 46%,#e3a06c 60%,#ffe0a7 65%,#b96848);box-shadow:inset -1em -.4em 1em #472839aa}
+.s:after{content:"";position:absolute;inset:24% -49%;border:.38rem double #ffdda6;border-radius:50%;mask:linear-gradient(90deg,black 24%,transparent 25% 75%,black 76%),linear-gradient(transparent 49%,black 50%)}
+.g{background:radial-gradient(closest-side,white 24%,#8ceaff 34%,#3161b3 48%,transparent) 0 0/65% 65% no-repeat,radial-gradient(closest-side,white 17%,#ffd07f 29%,#a64c26 44%,transparent) bottom right/55% 55% no-repeat}
+@media(min-width:50rem){main{display:flex;gap:5%}article{width:30%;display:block}figure{display:grid;align-items:center;height:25vw;max-height:21rem;margin:0}section{margin-top:1em}}
+figure{margin:0}
+</style>
+<header><h1>Órbita</h1><p>Observatorio<br>Sábado</p></header>
+<main>
+<article><figure><i class="l"></i></figure><section><time>19:30</time><h2>Luna</h2><p>Cráteres · 40 minutos</p><a href="mailto:visitas@orbita.example?subject=Luna">6 plazas · Reservar</a></section></article>
+<article><figure><i class="s"></i></figure><section><time>21:00</time><h2>Saturno</h2><p>Anillos · 50 minutos</p><strong>Agotada</strong></section></article>
+<article><figure><i class="g"></i></figure><section><time>22:30</time><h2>Gemelas</h2><p>Estrella doble · 30 minutos</p><a href="mailto:visitas@orbita.example?subject=Gemelas">4 plazas · Reservar</a></section></article>
+</main></html>

@@ -5,6 +5,27 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {runRonda,parseReply,partialToolSummary,generate,deepSeekFree} from './run-ronda.mjs';
+import {checkHtmlBudget} from './html-budget.mjs';
+
+test('MiMo mide el mensaje íntegro aunque el documento extraído sí quepa',t=>{
+  const folder=mkdtempSync(join(tmpdir(),'mimo-longitud-'));
+  t.after(()=>rmSync(folder,{recursive:true,force:true}));
+  const source=fileURLToPath(new URL('../.agents/skills/web-design-intelligence/',import.meta.url));
+  const version=readFileSync(join(source,'SKILL.md'),'utf8').match(/^  version: "([^"]+)"/m)[1];
+  const file=join(folder,'attempts.json');
+  writeFileSync(file,JSON.stringify({model:'opencode/mimo-v2.6-flash-free',version,prompt:'Nudo',captureRaw:true,attempts:[]}));
+  const html='<!doctype html><html>'+ 'a'.repeat(4372) +'</html>';
+  const answer=' '+html;
+  runRonda(folder,source,({cwd})=>{
+    t.after(()=>rmSync(cwd,{recursive:true,force:true}));
+    return [{type:'text',timestamp:1,part:{text:answer}},{type:'step_finish',timestamp:2,part:{reason:'stop'}}];
+  },['with-skill']);
+  const raw=readFileSync(join(folder,'with-skill/response.txt'),'utf8');
+  assert.equal(JSON.parse(readFileSync(file,'utf8')).attempts[0].attempt,'r1');
+  assert.equal(raw,answer);
+  assert.equal(checkHtmlBudget(raw,4400).remaining,-1);
+  assert.equal(checkHtmlBudget(readFileSync(join(folder,'with-skill/index.html'),'utf8'),4400).remaining,0);
+});
 
 test('DeepSeek gratuito requiere selección explícita y conserva la respuesta íntegra',t=>{
   const folder=mkdtempSync(join(tmpdir(),'deepseek-110-'));

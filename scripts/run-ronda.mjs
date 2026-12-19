@@ -6,7 +6,8 @@ import {basename,join,resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 
 const root=fileURLToPath(new URL('..',import.meta.url));
-const defaultModel='opencode/mimo-v2.6-flash-free';
+export const mimoFree='opencode/mimo-v2.6-flash-free';
+const defaultModel=mimoFree;
 export const deepSeekFree='opencode/deepseek-v4.1-flash-free#low';
 function requireFreeModel(model){
   if(model!==defaultModel&&model!==deepSeekFree)throw Error('Modelo fuera del piloto gratuito');
@@ -73,7 +74,8 @@ export function runRonda(folder,source,execute=generate,selected=conditions,mode
   if(last?.retryAfterMs && Date.now()<last.timestamp+last.retryAfterMs){
     throw Error('Espera indicada por el proveedor hasta '+new Date(last.timestamp+last.retryAfterMs).toISOString());
   }
-  const attempt='r'+(1+Math.max(model===deepSeekFree?0:1,...record.attempts.map(a=>Number(a.attempt?.slice(1)??1))));
+  const fullResponse=model===deepSeekFree||record.captureRaw===true;
+  const attempt='r'+(1+Math.max(fullResponse?0:1,...record.attempts.map(a=>Number(a.attempt?.slice(1)??1))));
   for(const condition of selected){
     const output=join(folder,condition,'index.html');
     if(record.attempts.some(a=>a.condition===condition&&a.status==='completed')){
@@ -103,7 +105,7 @@ export function runRonda(folder,source,execute=generate,selected=conditions,mode
     if(failure){
       const {type,status,retryAfterMs}=failure.error;
       Object.assign(entry,{status:'blocked',http:status,error:type,retryAfterMs});
-      if(model===deepSeekFree)entry.partialTools=toolSummary(events);
+      if(fullResponse)entry.partialTools=toolSummary(events);
     }else{
       if(end.part?.reason!=='stop') throw Error('Respuesta incompleta en '+condition);
       const raw=events.filter(e=>e.type==='text').map(e=>e.part.text).join('\n');
@@ -115,7 +117,7 @@ export function runRonda(folder,source,execute=generate,selected=conditions,mode
       }
       const tools=toolSummary(events);
       mkdirSync(join(folder,condition),{recursive:true});
-      if(model===deepSeekFree)writeFileSync(join(folder,condition,'response.txt'),raw,{flag:'wx'});
+      if(fullResponse)writeFileSync(join(folder,condition,'response.txt'),raw,{flag:'wx'});
       if(fenced) writeFileSync(join(folder,condition,'response.md'),text,{flag:'wx'});
       writeFileSync(output,html,{flag:'wx'});
       Object.assign(entry,{status:'completed',elapsedMs:end.timestamp-events[0].timestamp,

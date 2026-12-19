@@ -1,0 +1,518 @@
+{
+  "budget": {
+    "limit": 4400,
+    "characters": 4359,
+    "remaining": 41,
+    "issues": [],
+    "ok": true
+  },
+  "samples": [
+    {
+      "width": 320,
+      "scroll": 320,
+      "height": 1829,
+      "tabs": [
+        {
+          "href": "mailto:pedidos@salina.example?subject=Pedido%20Flor",
+          "outline": "3px solid rgb(143, 61, 16)",
+          "visible": true
+        },
+        {
+          "href": "mailto:pedidos@salina.example?subject=Pedido%20Bruma",
+          "outline": "3px solid rgb(143, 61, 16)",
+          "visible": true
+        },
+        {
+          "href": "mailto:pedidos@salina.example?subject=Pedido%20Alba",
+          "outline": "3px solid rgb(143, 61, 16)",
+          "visible": true
+        },
+        {
+          "href": "mailto:pedidos@salina.example",
+          "outline": "1px auto rgb(16, 16, 16)",
+          "visible": true
+        }
+      ],
+      "reading": {
+        "minTextPx": 12.48,
+        "minTaskPx": 16,
+        "taskNodes": 10
+      },
+      "textures": {
+        "count": 3,
+        "painted": 3,
+        "distinct": 3
+      },
+      "focusChecks": [
+        {
+          "failed": {
+            "nodes": 0,
+            "distinct": 0,
+            "pairs": []
+          },
+          "incomplete": {
+            "nodes": 0,
+            "distinct": 0,
+            "pairs": []
+          }
+        },
+        {
+          "failed": {
+            "nodes": 0,
+            "distinct": 0,
+            "pairs": []
+          },
+          "incomplete": {
+            "nodes": 0,
+            "distinct": 0,
+            "pairs": []
+          }
+        },
+        {
+          "failed": {
+            "nodes": 0,
+            "distinct": 0,
+            "pairs": []
+          },
+          "incomplete": {
+            "nodes": 0,
+            "distinct": 0,
+            "pairs": []
+          }
+        },
+        {
+          "failed": {
+            "nodes": 0,
+            "distinct": 0,
+            "pairs": []
+          },
+          "incomplete": {
+            "nodes": 0,
+            "distinct": 0,
+            "pairs": []
+          }
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "height": 1914,
+      "tabs": [
+        {
+          "href": "mailto:pedidos@salina.example?subject=Pedido%20Flor",
+          "outline": "3px solid rgb(143, 61, 16)",
+          "visible": true
+        },
+        {
+          "href": "mailto:pedidos@salina.example?subject=Pedido%20Bruma",
+          "outline": "3px solid rgb(143, 61, 16)",
+          "visible": true
+        },
+        {
+          "href": "mailto:pedidos@salina.example?subject=Pedido%20Alba",
+          "outline": "3px solid rgb(143, 61, 16)",
+          "visible": true
+        },
+        {
+          "href": "mailto:pedidos@salina.example",
+          "outline": "1px auto rgb(16, 16, 16)",
+          "visible": true
+        }
+      ],
+      "reading": {
+        "minTextPx": 12.48,
+        "minTaskPx": 16,
+        "taskNodes": 10
+      },
+      "textures": {
+        "count": 3,
+        "painted": 3,
+        "distinct": 3
+      }
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "height": 2758,
+      "tabs": [
+        {
+          "href": "mailto:pedidos@salina.example?subject=Pedido%20Flor",
+          "outline": "3px solid rgb(143, 61, 16)",
+          "visible": true
+        },
+        {
+          "href": "mailto:pedidos@salina.example?subject=Pedido%20Bruma",
+          "outline": "3px solid rgb(143, 61, 16)",
+          "visible": true
+        },
+        {
+          "href": "mailto:pedidos@salina.example?subject=Pedido%20Alba",
+          "outline": "3px solid rgb(143, 61, 16)",
+          "visible": true
+        },
+        {
+          "href": "mailto:pedidos@salina.example",
+          "outline": "1px auto rgb(16, 16, 16)",
+          "visible": true
+        }
+      ],
+      "reading": {
+        "minTextPx": 12.48,
+        "minTaskPx": 16,
+        "taskNodes": 10
+      },
+      "textures": {
+        "count": 3,
+        "painted": 3,
+        "distinct": 3
+      }
+    },
+    {
+      "width": 1280,
+      "scroll": 1280,
+      "height": 823,
+      "tabs": [
+        {
+          "href": "mailto:pedidos@salina.example?subject=Pedido%20Flor",
+          "outline": "3px solid rgb(143, 61, 16)",
+          "visible": true
+        },
+        {
+          "href": "mailto:pedidos@salina.example?subject=Pedido%20Bruma",
+          "outline": "3px solid rgb(143, 61, 16)",
+          "visible": true
+        },
+        {
+          "href": "mailto:pedidos@salina.example?subject=Pedido%20Alba",
+          "outline": "3px solid rgb(143, 61, 16)",
+          "visible": true
+        },
+        {
+          "href": "mailto:pedidos@salina.example",
+          "outline": "1px auto rgb(16, 16, 16)",
+          "visible": true
+        }
+      ],
+      "reading": {
+        "minTextPx": 12.48,
+        "minTaskPx": 16,
+        "taskNodes": 10
+      },
+      "textures": {
+        "count": 3,
+        "painted": 3,
+        "distinct": 3
+      },
+      "focusChecks": [
+        {
+          "failed": {
+            "nodes": 0,
+            "distinct": 0,
+            "pairs": []
+          },
+          "incomplete": {
+            "nodes": 0,
+            "distinct": 0,
+            "pairs": []
+          }
+        },
+        {
+          "failed": {
+            "nodes": 0,
+            "distinct": 0,
+            "pairs": []
+          },
+          "incomplete": {
+            "nodes": 0,
+            "distinct": 0,
+            "pairs": []
+          }
+        },
+        {
+          "failed": {
+            "nodes": 0,
+            "distinct": 0,
+            "pairs": []
+          },
+          "incomplete": {
+            "nodes": 0,
+            "distinct": 0,
+            "pairs": []
+          }
+        },
+        {
+          "failed": {
+            "nodes": 0,
+            "distinct": 0,
+            "pairs": []
+          },
+          "incomplete": {
+            "nodes": 0,
+            "distinct": 0,
+            "pairs": []
+          }
+        }
+      ]
+    }
+  ],
+  "attempt": {
+    "condition": "with-skill",
+    "attempt": "r1",
+    "timestamp": 1797705063681,
+    "status": "completed",
+    "elapsedMs": 961992,
+    "characters": 4359,
+    "fenced": false,
+    "extraText": false,
+    "tools": [
+      {
+        "tool": "skill",
+        "status": "completed",
+        "target": "web-design-intelligence"
+      },
+      {
+        "tool": "read",
+        "status": "completed",
+        "target": "composition-responsive.md"
+      }
+    ]
+  },
+  "revision": false,
+  "coreHash": "29c62ec3e7e9b731638eec81b2d9d5d29099841a3d6ac2141a2aebcce28c395f",
+  "inventory": {
+    "client": "opencode v2.6.1",
+    "control": {
+      "installed": false,
+      "sha256": null,
+      "samples": [
+        {
+          "ms": 167,
+          "ids": []
+        },
+        {
+          "ms": 882,
+          "ids": [
+            "browser",
+            "opencode",
+            "report"
+          ]
+        },
+        {
+          "ms": 1599,
+          "ids": [
+            "browser",
+            "opencode",
+            "report"
+          ]
+        },
+        {
+          "ms": 2315,
+          "ids": [
+            "browser",
+            "opencode",
+            "report"
+          ]
+        }
+      ]
+    },
+    "treatment": {
+      "installed": true,
+      "sha256": "29c62ec3e7e9b731638eec81b2d9d5d29099841a3d6ac2141a2aebcce28c395f",
+      "samples": [
+        {
+          "ms": 142,
+          "ids": []
+        },
+        {
+          "ms": 856,
+          "ids": [
+            "browser",
+            "opencode",
+            "report",
+            "web-design-intelligence"
+          ]
+        },
+        {
+          "ms": 1574,
+          "ids": [
+            "browser",
+            "opencode",
+            "report",
+            "web-design-intelligence"
+          ]
+        },
+        {
+          "ms": 2291,
+          "ids": [
+            "browser",
+            "opencode",
+            "report",
+            "web-design-intelligence"
+          ]
+        }
+      ]
+    },
+    "method": "GET /api/skill",
+    "timestamp": "2026-12-19T18:14:59.885Z"
+  },
+  "promptMatches": true,
+  "accessibility": {
+    "schemaVersion": 1,
+    "mode": "accessibility",
+    "file": "index.html",
+    "browser": "159.0.8154.112",
+    "widths": [
+      320,
+      1280
+    ],
+    "status": "aprobado",
+    "checks": [
+      {
+        "id": "axe",
+        "width": 320,
+        "method": "navegador",
+        "status": "aprobado",
+        "observed": {
+          "engine": "4.10.3",
+          "violations": [],
+          "incomplete": []
+        }
+      },
+      {
+        "id": "axe",
+        "width": 1280,
+        "method": "navegador",
+        "status": "aprobado",
+        "observed": {
+          "engine": "4.10.3",
+          "violations": [],
+          "incomplete": []
+        }
+      }
+    ]
+  },
+  "patterns": {
+    "schemaVersion": 1,
+    "mode": "compare",
+    "file": "index.html",
+    "browser": "159.0.8154.112",
+    "widths": [
+      320,
+      1280
+    ],
+    "status": "aprobado",
+    "checks": [
+      {
+        "id": "patrones",
+        "width": 320,
+        "method": "DOM",
+        "status": "informativo",
+        "observed": {
+          "sequence": [
+            "heading",
+            "text",
+            "heading+text+list+action+group-3"
+          ],
+          "truncated": false,
+          "opening": {
+            "alignment": "start",
+            "left": 1,
+            "width": 9,
+            "weight": "700"
+          },
+          "typography": {
+            "contrast": 1.79,
+            "mixedFamilies": true,
+            "weightDelta": 300,
+            "tracking": 16
+          },
+          "layout": [
+            "stack",
+            "stack"
+          ],
+          "groups": [
+            {
+              "block": 2,
+              "kind": "li",
+              "layout": [
+                "stack",
+                "stack"
+              ]
+            }
+          ],
+          "groupsTruncated": false,
+          "colors": [
+            "rgb(28, 43, 42)",
+            "rgb(143, 61, 16)",
+            "rgb(65, 80, 78)"
+          ],
+          "scale": 1.7
+        }
+      },
+      {
+        "id": "patrones",
+        "width": 1280,
+        "method": "DOM",
+        "status": "informativo",
+        "observed": {
+          "sequence": [
+            "heading",
+            "text",
+            "heading+text+list+action+group-3"
+          ],
+          "truncated": false,
+          "opening": {
+            "alignment": "start",
+            "left": 1,
+            "width": 2,
+            "weight": "700"
+          },
+          "typography": {
+            "contrast": 2.53,
+            "mixedFamilies": true,
+            "weightDelta": 300,
+            "tracking": 16
+          },
+          "layout": [
+            "stack",
+            "stack"
+          ],
+          "groups": [
+            {
+              "block": 2,
+              "kind": "li",
+              "layout": [
+                "row",
+                "row"
+              ]
+            }
+          ],
+          "groupsTruncated": false,
+          "colors": [
+            "rgb(28, 43, 42)",
+            "rgb(143, 61, 16)",
+            "rgb(65, 80, 78)"
+          ],
+          "scale": 2.4
+        }
+      }
+    ]
+  },
+  "review": {
+    "rules": {
+      "samePrompt": true,
+      "installed": true,
+      "activated": true,
+      "htmlOnly": true,
+      "length": true,
+      "fits": true,
+      "keyboard": true,
+      "axe": true,
+      "textures": true,
+      "focusContrast": true
+    },
+    "failed": [],
+    "incomplete": []
+  }
+}

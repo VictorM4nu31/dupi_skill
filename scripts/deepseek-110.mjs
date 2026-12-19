@@ -4,7 +4,7 @@ import {execFileSync} from 'node:child_process';
 import {existsSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {deepSeekFree,generate,runRonda} from './run-ronda.mjs';
+import {deepSeekFree,mimoFree,generate,runRonda} from './run-ronda.mjs';
 import {inspect} from './opencode-inventory.mjs';
 import {usage} from './run-lumbre.mjs';
 import {budgetFeedback,checkHtmlBudget} from './html-budget.mjs';
@@ -24,13 +24,25 @@ export function brief(name){
   return read(join(results,name==='nudo'?'mimo-110-lectura/nudo/brief.json':'mimo-110/'+name+'/1.1.0/attempts.json')).prompt;
 }
 
-async function run(name,client,revision){
-  const initial=join(results,'deepseek-110',name);
+export function focusFeedback(audit){
+  const pair=audit?.samples?.flatMap(s=>s.focusChecks??[])
+    .flatMap(c=>c.failed.pairs).find(p=>p.foreground&&p.background&&p.expected);
+  if(!pair)return '';
+  return 'Activa web-design-intelligence. Al recorrer la página con teclado, axe midió '+pair.ratio+
+    ':1 entre '+pair.foreground+' y '+pair.background+'. Se requiere '+pair.expected+
+    '. Corrige el contraste en reposo, con foco y con puntero. Conserva el indicador de foco, los dibujos, los datos y los enlaces esenciales. Devuelve sólo HTML completo.';
+}
+
+async function run(name,client,revision,model){
+  const initial=join(results,model===mimoFree?'mimo-110-longitud':'deepseek-110',name);
+  const instruction=model===mimoFree?null:rule;
   const dir=revision?initial+'-revision':initial;
   let prompt=brief(name);
   if(revision){
     const raw=readFileSync(join(initial,'with-skill/response.txt'),'utf8');
-    const feedback=budgetFeedback(raw,limit);
+    const audit=join(initial,'with-skill/audit.json');
+    const feedback=[budgetFeedback(raw,limit),model===mimoFree&&existsSync(audit)?focusFeedback(read(audit)):'']
+      .filter(Boolean).join(' ');
     if(!feedback)return true;
     prompt+=' '+feedback+' Borrador: '+raw;
   }
@@ -43,14 +55,14 @@ async function run(name,client,revision){
   await inspect(true,(treatment,{cwd,server})=>{
     if(treatment.sha256!==coreHash)throw Error('Núcleo distinto del solicitado');
     mkdirSync(dir,{recursive:true});
-    save(dir,'attempts',{client,version,model:deepSeekFree,prompt,rule,timeoutMs:timeout,coreHash,limit,attempts:[]});
+    save(dir,'attempts',{client,version,model,prompt,rule:instruction,captureRaw:true,timeoutMs:timeout,coreHash,limit,attempts:[]});
     save(dir,'opencode',{client,control,treatment,method:'GET /api/skill',timestamp:new Date().toISOString()});
     status=runRonda(dir,source,({model,prompt})=>{
       const events=generate({cwd,server,prompt,model,timeout});
       save(dir,'usage',usage(events));
       return events;
-    },['with-skill'],deepSeekFree);
-  },rule,false,source);
+    },['with-skill'],model);
+  },instruction,false,source);
   console.log(name,revision?'revisión':'inicial',status);
   if(status.status!=='completed')return false;
   const budget=checkHtmlBudget(readFileSync(join(dir,'with-skill/response.txt'),'utf8'),limit);
@@ -60,15 +72,18 @@ async function run(name,client,revision){
 }
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
-  const [mode,...selected]=process.argv.slice(2);
+  const args=process.argv.slice(2);
+  const model=args[0]==='--mimo'?mimoFree:deepSeekFree;
+  if(model===mimoFree)args.shift();
+  const [mode,...selected]=args;
   if(!['--run','--review'].includes(mode)||!selected.length||selected.some(n=>!names.includes(n))){
-    throw Error('Uso: node scripts/deepseek-110.mjs --run|--review orbita nudo salina');
+    throw Error('Uso: node scripts/deepseek-110.mjs [--mimo] --run|--review orbita nudo salina');
   }
   const exe=process.env.WDI_OPENCODE||(process.platform==='win32'
     ?join(process.env.APPDATA,'npm/node_modules/@opencode/cli/bin/opencode.exe'):'opencode');
   const client=execFileSync(exe,['--version'],{encoding:'utf8',windowsHide:true}).trim();
-  console.log(client,deepSeekFree);
+  console.log(client,model);
   for(const name of selected){
-    if(!await run(name,client,mode==='--review')){process.exitCode=2;break}
+    if(!await run(name,client,mode==='--review',model)){process.exitCode=2;break}
   }
 }
