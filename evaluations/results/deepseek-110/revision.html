@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pruebas de lectura · Estudios locales</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eaeae6;color:#152520;font:1rem/1.45 system-ui}
+main{margin:auto;max-width:1400px;padding:clamp(12px,3vw,42px)}
+h1{font:normal clamp(2rem,5vw,4rem)/1.1 Georgia;margin:.4em 0}
+nav,div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+nav{border-top:1px solid;padding-top:1rem;justify-content:space-between}
+button,a{font:inherit;color:inherit;border:1px solid;padding:10px;background:none;cursor:pointer}
+[aria-pressed=true]{background:#193f37;color:white}
+:focus-visible{outline:3px solid #ba421c;outline-offset:2px}
+figure{max-height:75vh;overflow:auto;margin:0;background:#d5d7d2}
+img{display:block;margin:auto;max-width:100%}
+.real img{max-width:none}
+</style>
+<main>
+<small>1.1 / ESTUDIOS LOCALES · SIN GENERACIÓN DE DEEPSEEK</small>
+<h1>Pruebas de lectura</h1>
+<nav aria-label="Estudios">
+<div><button data-project="salina">Salina</button><button data-project="orbita">Órbita</button><button data-project="nudo">Nudo</button></div>
+<div><button data-size="320">320 px</button><button data-size="1280">1280 px</button><button data-gray>En gris</button><button data-real>Tamaño real</button></div>
+<a>Abrir página</a>
+</nav>
+<p aria-live="polite"></p>
+<figure tabindex="0" aria-label="Captura desplazable"><img alt=""></figure>
+</main>
+<script>
+const q=s=>document.querySelector(s),view={project:'nudo',size:'320',gray:false,real:false};
+const tasks={nudo:'¿Qué cuaderno elegirías para dibujar sin pauta? Encuentra su precio y abre la página para localizar el pedido.',salina:'¿Qué sal usarías para pan? Localiza el peso y el precio.',orbita:'¿Cuál es la última sesión con plazas? Identifica la agotada y localiza cómo reservar.'};
+function show(){
+  const {project,size,gray,real}=view;
+  const base='../mimo-110-lectura/'+project+'/estudio/';
+  q('a').href=base+'index.html';
+  q('p').textContent=tasks[project];
+  q('figure').classList.toggle('real',real);
+  q('figure').scrollTo(0,0);
+  q('img').src=base+size+(gray?'-gris':'')+'.png';
+  q('img').alt=project+' a '+size+' px'+(gray?' en gris':'');
+  for(const b of document.querySelectorAll('button')){
+    const [key,value]=Object.entries(b.dataset)[0];
+    b.setAttribute('aria-pressed',value?view[key]===value:view[key]);
+    b.onclick=()=>{view[key]=value||!view[key];show()};
+  }
+}
+show();
+</script></html>

@@ -2,7 +2,18 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {checkHtmlBudget} from './html-budget.mjs';
+import {checkHtmlBudget,budgetFeedback} from './html-budget.mjs';
+
+test('La devolución de longitud incluye el exceso real y conserva margen al revisar',()=>{
+  const html='<!doctype html><html>🌕</html>';
+  assert.equal(budgetFeedback(html,[...html].length),null);
+  const feedback=budgetFeedback(html+' '.repeat(5060-[...html].length),4400);
+  assert.match(feedback,/5060 caracteres/);
+  assert.match(feedback,/por 660/);
+  assert.match(feedback,/3740 caracteres/);
+  assert.match(feedback,/1320/);
+  assert.doesNotMatch(budgetFeedback('~~~'+html+'~~~',4400),/Excede/);
+});
 
 test('Cuenta puntos de código, conserva espacios y permite el límite exacto', () => {
   const html = '<!DOCTYPE html><html>🌕</html>\r\n';

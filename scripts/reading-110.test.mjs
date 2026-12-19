@@ -7,6 +7,30 @@ import {checkHtmlBudget} from './html-budget.mjs';
 const base=new URL('../evaluations/results/',import.meta.url);
 const options={skip:!process.env.WDI_BROWSER&&!process.env.WDI_TEST_BROWSER};
 
+test('La ficha de lectura carga los tres estudios, sus cuatro capturas y sus enlaces locales',options,async t=>{
+  const {chromium}=await import('playwright');
+  const browser=await chromium.launch({executablePath:process.env.WDI_BROWSER||undefined});
+  t.after(()=>browser.close());
+  const page=await browser.newPage({offline:true});
+  await page.goto(new URL('deepseek-110/revision.html',base).href);
+  for(const width of [320,1280]){
+    await page.setViewportSize({width,height:800});
+    await page.click('[data-size="'+width+'"]');
+    for(const name of ['nudo','salina','orbita']){
+      await page.click('[data-project="'+name+'"]');
+      const dir=new URL('mimo-110-lectura/'+name+'/estudio/',base);
+      assert.equal(await page.locator('a').evaluate(a=>a.href),new URL('index.html',dir).href);
+      for(const suffix of ['-gris','']){
+        await page.click('[data-gray]');
+        const src=await page.locator('img').evaluate(async i=>{await i.decode();return i.src});
+        assert.equal(src,new URL(width+suffix+'.png',dir).href);
+        await page.click('[data-real]');
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+      }
+    }
+  }
+});
+
 test('Salina detecta fondos multicapa descartados aunque las cajas tengan dimensiones',options,async t=>{
   const {chromium}=await import('playwright');
   const browser=await chromium.launch({executablePath:process.env.WDI_BROWSER||undefined});
@@ -37,18 +61,25 @@ test('Las adaptaciones de lectura conservan los datos y el tamaño de letra sin 
   const {chromium}=await import('playwright');
   const browser=await chromium.launch({executablePath:process.env.WDI_BROWSER||undefined});
   t.after(()=>browser.close());
-  for(const name of ['orbita','salina']){
+  for(const name of ['orbita','salina','nudo']){
     const page=await browser.newPage({offline:true,javaScriptEnabled:false,viewport:{width:320,height:800}});
     const url=new URL('mimo-110-lectura/'+name+'/estudio/index.html',base);
     assert.ok(checkHtmlBudget(readFileSync(url,'utf8'),4400).ok);
     await page.goto(url.href);
     const rows=await page.locator('li').allInnerTexts();
-    const expected=name==='salina'
+    const expected=name==='nudo'
+      ? [['Trenza','96 páginas rayadas','180 pesos'],['Marea','120 páginas lisas','230 pesos'],['Patio','80 páginas punteadas','160 pesos']]
+      : name==='salina'
       ? [['Flor','ensaladas','80 g','95 pesos'],['Bruma','pescado','250 g','120 pesos'],['Alba','pan','150 g','85 pesos']]
       : [['19:30','Luna','40 minutos','6 plazas'],['21:00','Saturno','50 minutos','Agotada'],['22:30','Gemelas','30 minutos','4 plazas']];
     assert.equal(rows.length,expected.length);
     for(const [i,values] of expected.entries())for(const value of values)assert.ok(rows[i].includes(value),value);
-    for(const width of [320,390,759,760,1280]){
+    if(name==='nudo'){
+      assert.equal(await page.getByRole('link',{name:'Pedir Marea'}).getAttribute('href'),'mailto:taller@nudo.example?subject=Marea');
+      assert.deepEqual(await page.evaluate(measureTextures,'.cub'),{count:3,painted:3,distinct:3});
+      assert.ok(await page.locator('.cub').evaluateAll(els=>els.every(el=>el.getBoundingClientRect().bottom<=innerHeight)));
+    }
+    for(const width of [320,390,759,760,895,896,1280]){
       await page.setViewportSize({width,height:800});
       for(const percent of [100,150,200]){
         await page.evaluate(size=>document.documentElement.style.fontSize=size+'%',percent);

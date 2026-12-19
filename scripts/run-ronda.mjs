@@ -6,7 +6,11 @@ import {basename,join,resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 
 const root=fileURLToPath(new URL('..',import.meta.url));
-const model='opencode/mimo-v2.6-flash-free';
+const defaultModel='opencode/mimo-v2.6-flash-free';
+export const deepSeekFree='opencode/deepseek-v4.1-flash-free#low';
+function requireFreeModel(model){
+  if(model!==defaultModel&&model!==deepSeekFree)throw Error('Modelo fuera del piloto gratuito');
+}
 const timeoutMs=900000;
 const conditions=['without-skill','with-skill','core-only'];
 const skill='web-design-intelligence';
@@ -28,7 +32,8 @@ export function partialToolSummary(stdout){
   }));
 }
 
-export function generate({cwd,prompt,server,timeout=timeoutMs}){
+export function generate({cwd,prompt,server,timeout=timeoutMs,model=defaultModel}){
+  requireFreeModel(model);
   if(!Number.isSafeInteger(timeout)||timeout<1||timeout>1800000) throw Error('Tiempo de generación inválido');
   const exe=process.env.WDI_OPENCODE || (process.platform==='win32'
     ? join(process.env.APPDATA,'npm/node_modules/@opencode/cli/bin/opencode.exe'):'opencode');
@@ -57,7 +62,8 @@ export function parseReply(text){
   return {html,fenced,extraText:block?!!body.slice(block[0].length).trim():false};
 }
 
-export function runRonda(folder,source,execute=generate,selected=conditions){
+export function runRonda(folder,source,execute=generate,selected=conditions,model=defaultModel){
+  requireFreeModel(model);
   if(!selected.length || selected.some(name=>!conditions.includes(name))) throw Error('Condición de Ronda desconocida');
   const file=join(folder,'attempts.json');
   const record=JSON.parse(readFileSync(file,'utf8'));
@@ -67,7 +73,7 @@ export function runRonda(folder,source,execute=generate,selected=conditions){
   if(last?.retryAfterMs && Date.now()<last.timestamp+last.retryAfterMs){
     throw Error('Espera indicada por el proveedor hasta '+new Date(last.timestamp+last.retryAfterMs).toISOString());
   }
-  const attempt='r'+(1+Math.max(1,...record.attempts.map(a=>Number(a.attempt?.slice(1)??1))));
+  const attempt='r'+(1+Math.max(model===deepSeekFree?0:1,...record.attempts.map(a=>Number(a.attempt?.slice(1)??1))));
   for(const condition of selected){
     const output=join(folder,condition,'index.html');
     if(record.attempts.some(a=>a.condition===condition&&a.status==='completed')){
@@ -81,7 +87,7 @@ export function runRonda(folder,source,execute=generate,selected=conditions){
     if(condition==='core-only') cpSync(join(source,'SKILL.md'),join(target,'SKILL.md'));
     let events;
     try {
-      events=execute({cwd,prompt:record.prompt,condition});
+      events=execute({cwd,prompt:record.prompt,condition,model});
     } catch(error) {
       if(error.code!=='ETIMEDOUT') throw error;
       const entry={condition,attempt,timestamp:Date.now(),status:'timeout',error:error.code,timeoutMs:error.timeoutMs??timeoutMs};
@@ -97,9 +103,11 @@ export function runRonda(folder,source,execute=generate,selected=conditions){
     if(failure){
       const {type,status,retryAfterMs}=failure.error;
       Object.assign(entry,{status:'blocked',http:status,error:type,retryAfterMs});
+      if(model===deepSeekFree)entry.partialTools=toolSummary(events);
     }else{
       if(end.part?.reason!=='stop') throw Error('Respuesta incompleta en '+condition);
-      const text=events.filter(e=>e.type==='text').map(e=>e.part.text).join('\n').trim();
+      const raw=events.filter(e=>e.type==='text').map(e=>e.part.text).join('\n');
+      const text=raw.trim();
       const {html,fenced,extraText}=parseReply(text);
       if(!/<html\b/i.test(html)||/<script|<iframe|<object|<embed|https?:|javascript:|\son\w+=|url\(|@import|http-equiv/i.test(html)){
         writeFileSync(join(cwd,'respuesta.txt'),text,{flag:'wx'});
@@ -107,6 +115,7 @@ export function runRonda(folder,source,execute=generate,selected=conditions){
       }
       const tools=toolSummary(events);
       mkdirSync(join(folder,condition),{recursive:true});
+      if(model===deepSeekFree)writeFileSync(join(folder,condition,'response.txt'),raw,{flag:'wx'});
       if(fenced) writeFileSync(join(folder,condition,'response.md'),text,{flag:'wx'});
       writeFileSync(output,html,{flag:'wx'});
       Object.assign(entry,{status:'completed',elapsedMs:end.timestamp-events[0].timestamp,

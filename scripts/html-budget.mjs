@@ -14,6 +14,20 @@ export function checkHtmlBudget(source, limit) {
   return {limit, characters, remaining:limit-characters, issues, ok:!issues.length};
 }
 
+// Una sola devolución al modelo. Nunca corta ni normaliza el archivo recibido.
+export function budgetFeedback(source,limit){
+  const result=checkHtmlBudget(source,limit);
+  if(result.ok)return null;
+  const excess=Math.max(0,-result.remaining);
+  const target=Math.floor(limit*0.85);
+  return [
+    'La respuesta completa mide '+result.characters+' caracteres. El límite es '+limit+'.',
+    excess?'Excede el máximo por '+excess+'. Apunta a '+target+' caracteres y elimina al menos '+(result.characters-target)+' para dejar margen.':'',
+    'Activa web-design-intelligence y revisa el borrador. Quita duplicados y decoración antes de reducir datos o legibilidad.',
+    'Conserva las ilustraciones visibles, los datos y los enlaces. Devuelve sólo el HTML completo, desde <!doctype html> hasta </html>, sin Markdown.'
+  ].filter(Boolean).join(' ');
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const [file, limit, ...rest] = process.argv.slice(2);

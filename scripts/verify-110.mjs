@@ -4,6 +4,7 @@ import {resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {checkHtmlBudget} from './html-budget.mjs';
 import {audit} from './design.mjs';
+import {deepSeekFree,parseReply} from './run-ronda.mjs';
 
 const results=fileURLToPath(new URL('../evaluations/results/',import.meta.url));
 const addresses={salina:'pedidos@salina.example',orbita:'visitas@orbita.example',nudo:'taller@nudo.example'};
@@ -75,27 +76,31 @@ export function measureTextures(selector){
 
 async function verify(name,revision,round,study,fix){
   if(!Object.hasOwn(addresses,name)) throw Error('Elige salina, orbita o nudo');
-  if(name==='nudo'&&(round!=='mimo-110-lectura'||revision||study))throw Error('Usa nudo --lectura');
+  const deep=round==='deepseek-110';
+  if(name==='nudo'&&!deep&&(round!=='mimo-110-lectura'||revision))throw Error('Usa nudo --lectura o --deepseek');
   const initial=join(results,round,name);
   const dir=revision?initial+'-revision':initial;
-  const original=name==='nudo'?read(join(initial,'brief.json')):read(join(results,'mimo-110',name,'1.1.0','attempts.json'));
+  const original=name==='nudo'?read(join(results,'mimo-110-lectura/nudo/brief.json')):read(join(results,'mimo-110',name,'1.1.0','attempts.json'));
   const record=study?null:read(join(dir,'attempts.json'));
   const attempt=record?.attempts.at(-1);
   if(!study&&attempt?.status!=='completed') throw Error('Sin entrega completa');
   const folder=join(dir,fix?'corregido':study?'estudio':'with-skill');
   const file=join(folder,'index.html');
   const html=readFileSync(file,'utf8');
-  const raw=attempt?.fenced?readFileSync(join(folder,'response.md'),'utf8'):html;
+  const raw=deep?readFileSync(join(folder,'response.txt'),'utf8'):
+    attempt?.fenced?readFileSync(join(folder,'response.md'),'utf8'):html;
   const report={budget:checkHtmlBudget(raw,4400),samples:[]};
+  if(deep&&parseReply(raw.trim()).html!==html)throw Error('El HTML difiere de la respuesta de DeepSeek');
   if(study)report.origin=fix?'corrección-local':'estudio-local';
   else{
     const matches=revision
       ? record.prompt.startsWith(original.prompt+' ') &&
-        record.prompt.endsWith(readFileSync(join(initial,'with-skill','index.html'),'utf8').replaceAll('\r\n','\n'))
+        record.prompt.endsWith(deep?readFileSync(join(initial,'with-skill','response.txt'),'utf8'):
+          readFileSync(join(initial,'with-skill','index.html'),'utf8').replaceAll('\r\n','\n'))
       : original.prompt===record.prompt;
     const inventoryFile=inventoryForAttempt(record.attempts.length);
     Object.assign(report,{attempt,revision,coreHash:record.coreHash,inventory:read(join(dir,inventoryFile)),
-      promptMatches:matches&&original.model===record.model});
+      promptMatches:matches&&(deep?deepSeekFree:original.model)===record.model});
   }
   const {chromium}=await import('playwright');
   const browser=await chromium.launch({executablePath:process.env.WDI_BROWSER||undefined});
@@ -108,8 +113,8 @@ async function verify(name,revision,round,study,fix){
         width:innerWidth,scroll:document.documentElement.scrollWidth,
         height:document.documentElement.scrollHeight,tabs:[]
       }));
+      if(round==='mimo-110-lectura'||deep)sample.reading=await page.evaluate(measureReading);
       if(round==='mimo-110-lectura'){
-        sample.reading=await page.evaluate(measureReading);
         if(name==='salina')sample.textures=await page.evaluate(measureTextures,study&&!fix?'figure div':'.sw');
         if(name==='nudo')sample.textures=await page.evaluate(measureTextures,'.cub');
       }
@@ -152,9 +157,11 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const fix=flags.includes('--corregido');
   const study=flags.includes('--estudio')||fix;
   const reading=flags.includes('--lectura');
+  const deep=flags.includes('--deepseek');
+  if(deep&&(study||reading||flags.includes('--arte')))throw Error('Modo de DeepSeek incompatible');
   if(fix&&(!reading||process.argv[2]!=='salina'||flags.includes('--estudio')))throw Error('Corrección local desconocida');
-  if(flags.some(flag=>!['--revision','--arte','--estudio','--lectura','--corregido'].includes(flag))||
+  if(flags.some(flag=>!['--revision','--arte','--estudio','--lectura','--corregido','--deepseek'].includes(flag))||
      (study&&flags.includes('--revision'))||(reading&&flags.includes('--arte')))throw Error('Modo de revisión desconocido');
-  const round=reading?'mimo-110-lectura':flags.includes('--arte')||study?'mimo-110-arte':'mimo-110-verificacion';
+  const round=deep?'deepseek-110':reading?'mimo-110-lectura':flags.includes('--arte')||study?'mimo-110-arte':'mimo-110-verificacion';
   await verify(process.argv[2],flags.includes('--revision')||fix,round,study,fix);
 }

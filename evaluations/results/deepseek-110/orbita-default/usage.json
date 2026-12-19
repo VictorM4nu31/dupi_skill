@@ -1,0 +1,70 @@
+{
+  "steps": [
+    {
+      "tokens": {
+        "input": 1104,
+        "output": 40,
+        "reasoning": 229,
+        "cache": {
+          "read": 256,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 3719,
+        "output": 207,
+        "reasoning": 1102,
+        "cache": {
+          "read": 1536,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 9784,
+        "output": 0,
+        "reasoning": 32005,
+        "cache": {
+          "read": 6400,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 344,
+        "output": 0,
+        "reasoning": 32001,
+        "cache": {
+          "read": 15872,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    {
+      "tokens": {
+        "input": 376,
+        "output": 0,
+        "reasoning": 32004,
+        "cache": {
+          "read": 15872,
+          "write": 0
+        }
+      },
+      "cost": 0
+    }
+  ],
+  "input": 15327,
+  "output": 247,
+  "cacheRead": 39936,
+  "cacheWrite": 0,
+  "reasoning": 97341,
+  "cost": 0
+}

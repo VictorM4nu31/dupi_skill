@@ -4,7 +4,36 @@ import {readFileSync,writeFileSync,mkdtempSync,existsSync,rmSync} from 'node:fs'
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
-import {runRonda,parseReply,partialToolSummary,generate} from './run-ronda.mjs';
+import {runRonda,parseReply,partialToolSummary,generate,deepSeekFree} from './run-ronda.mjs';
+
+test('DeepSeek gratuito requiere selección explícita y conserva la respuesta íntegra',t=>{
+  const folder=mkdtempSync(join(tmpdir(),'deepseek-110-'));
+  t.after(()=>rmSync(folder,{recursive:true,force:true}));
+  const source=fileURLToPath(new URL('../.agents/skills/web-design-intelligence/',import.meta.url));
+  const version=readFileSync(join(source,'SKILL.md'),'utf8').match(/^  version: "([^"]+)"/m)[1];
+  writeFileSync(join(folder,'attempts.json'),JSON.stringify({version,model:deepSeekFree,prompt:'Ejemplo',attempts:[]}));
+  const raw='  <!doctype html><html>🌕</html>\r\n';
+  const simulate=({model,cwd})=>{
+    t.after(()=>rmSync(cwd,{recursive:true,force:true}));
+    assert.equal(model,deepSeekFree);
+    return [{type:'text',timestamp:1,part:{text:raw}},{type:'step_finish',timestamp:2,part:{reason:'stop'}}];
+  };
+  assert.throws(()=>generate({model:'opencode/deepseek-v4.1-flash'}),/gratuito/);
+  assert.throws(()=>runRonda(folder,source,simulate,['with-skill']),/incompatibles/);
+  const blocked=runRonda(folder,source,({cwd})=>{
+    t.after(()=>rmSync(cwd,{recursive:true,force:true}));
+    return [
+      {type:'tool_use',part:{tool:'skill',state:{status:'completed',input:{id:'web-design-intelligence'}}}},
+      {type:'error',timestamp:1,error:{type:'output-limit'}}
+    ];
+  },['with-skill'],deepSeekFree);
+  assert.equal(blocked.attempt,'r1');
+  assert.equal(blocked.partialTools[0].target,'web-design-intelligence');
+  assert.equal(existsSync(join(folder,'with-skill/response.txt')),false);
+  runRonda(folder,source,simulate,['with-skill'],deepSeekFree);
+  assert.equal(readFileSync(join(folder,'with-skill/response.txt'),'utf8'),raw);
+  assert.equal(readFileSync(join(folder,'with-skill/index.html'),'utf8'),raw.trim());
+});
 
 test('El diagnóstico rechaza esperas inválidas antes de lanzar OpenCode',()=>{
   for(const timeout of [0,-1,1.2,NaN,1800001]){

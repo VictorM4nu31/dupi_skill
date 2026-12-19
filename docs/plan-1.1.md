@@ -2,6 +2,8 @@
 
 En desarrollo desde el 16 de diciembre de 2026. La última distribución estable es la 1.0.0. Una casilla marcada indica trabajo comprobado, no una preferencia estética demostrada.
 
+**19 de diciembre · 1.1.0-preview.2**. [Prueba visual de los tres estudios](../evaluations/results/deepseek-110/revision.html) · [Resultados de DeepSeek](../evaluations/results/deepseek-110/README.md) · [Blender en OpenCode](blender-opencode.md).
+
 ## Punto de partida
 
 - [x] La 1.0 ya permite comparar agrupaciones a 320 px, revisar sin color y distinguir continuidad de marca y repetición entre proyectos. Véanse [Ronda](../.agents/skills/web-design-intelligence/assets/ronda.html) y [el comparador](../scripts/patterns.mjs).
@@ -93,5 +95,16 @@ El [comparador](../scripts/patterns.mjs) devuelve `similarTypography` por ancho.
 - [x] Comprobar que [Órbita revisada](../evaluations/results/mimo-110-lectura/orbita-revision/with-skill/index.html) pasó de 5814 a 4010 caracteres y superó los controles de página. La herramienta de activación no apareció en esa ejecución. Se registra como revisión de MiMo sin activación confirmada.
 - [x] Probar la instrucción CSS en [Nudo](../evaluations/results/mimo-110-lectura/nudo/with-skill/index.html), un encargo inédito. MiMo activó la skill y produjo tres cubiertas con degradados distintos. Pasaron ancho, teclado y axe. Se completaron 70 pruebas sin omisiones.
 - [ ] Resolver el límite de longitud sin intervención. Nudo usó 5060 caracteres de 4400. En móvil sólo se ve una cubierta completa al abrir y las ondas de Marea son tenues. La 1.1 sigue en desarrollo.
+
+### Sexta evaluación · Longitud y conservación del diseño
+
+- [x] Guardar la quinta ronda en `b07f96f`. En el [núcleo](../.agents/skills/web-design-intelligence/SKILL.md), presupuestar el armazón, el CSS común y el coste de cada dibujo y ficha antes de repetirlos. Para tres piezas con tope de 4400 caracteres, la referencia inicial es 3200.
+- [x] Conservar la respuesta completa de DeepSeek y [contar](../scripts/html-budget.mjs) sus puntos de código antes de quitar espacios o delimitadores. Si falla el formato o el límite, permitir una sola revisión con el borrador y el recuento exacto. Mantener separados los resultados de ambos intentos.
+
+- [x] Registrar los [cuatro intentos de DeepSeek gratuito](../evaluations/results/deepseek-110/README.md#generaciones). Órbita se probó dos veces, Nudo y Salina una vez cada uno. Los cuatro terminaron con `output-limit` antes de entregar HTML. La indicación de recuento externo tampoco resolvió el bloqueo. El evaluador ya conserva las herramientas completadas antes del fallo para futuras ejecuciones.
+- [x] Resolver la presentación móvil en el [estudio local de Nudo](../evaluations/results/mimo-110-lectura/nudo/estudio/index.html). Ocupa 2502 caracteres en el archivo auditado. Las tres cubiertas se ven completas a 320 × 800 y las ondas se distinguen en gris. La [auditoría](../evaluations/results/mimo-110-lectura/nudo/estudio/audit.json) verificó el enlace de pedido, el ancho y las tres tramas. El original de MiMo se conserva por separado.
+- [x] Comprobar las 12 capturas y los enlaces de la ficha de lectura. Conservar los datos de Salina, Órbita y Nudo a siete anchos entre 320 y 1280 px y con letra al 100 %, 150 % y 200 %. Pasaron 73 pruebas sin omisiones.
+- [x] Generar en `dist/` una segunda distribución preliminar de la skill y el evaluador. Verificar la integridad de ambos ZIP y comparar su contenido con los 15 y 23 archivos de origen, respectivamente. Las huellas figuran en el [registro local](../evaluations/results/deepseek-110/README.md#distribución-preliminar).
+- [x] Comprobar [Blender 5.3 con OpenCode](blender-opencode.md) en este equipo. El servidor anunció 13 herramientas y respondió a `get_scene_info` con una cámara, una luz y una malla. Esta integración es opcional e independiente de los ZIP.
 
 Para cerrar la versión, exigir que las tareas esenciales sigan siendo posibles con teclado y en móvil. Si las dos páginas parecen intercambiables al ocultar la marca, revisar la decisión compartida antes de publicar. Una preferencia aislada sólo describe ese encargo.
