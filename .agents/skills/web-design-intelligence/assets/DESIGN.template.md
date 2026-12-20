@@ -37,6 +37,27 @@
 | Recurso | Procedencia | Uso / autorización | Pendientes |
 |---|---|---|---|
 
+## Escena 3D, si corresponde
+
+- Función del volumen y alternativa sin visor:
+- Original editable, exportación, imagen estática y materiales:
+- Cámara, gesto, teclado y movimiento reducido:
+- Recorrido al hacer scroll, puntos de mira, retroceso, salida y evidencia temporal:
+- Capítulos, continuidad entre escenas, planos de enfoque y alternativa sin posprocesado:
+- Silueta en móvil y escritorio, mapas de superficie, luz y geometría que distingue cada lugar:
+- Procedencia PBR y HDRI, UV, superficies de apoyo, prueba de sombras y reapertura del editable:
+- Entrega 3D, si aplica (códec, KTX2 por canal, LOD, umbrales, capítulos, caché y alternativa estática):
+- Comparación por dispositivo (referencia, bytes iniciales y totales, tiempo hasta render, repeticiones, diferencias visibles y límites):
+- Móvil 3D (señales de GPU y red, perfiles y recuperación, predicción, ahorro de datos, límite de residencia, liberación al retroceder, hardware real o simulado):
+- Dispositivo físico y referencia (modelo, navegador, pantalla, DPR, red, brillo, temperatura, alimentación, orden y repeticiones):
+- Responsividad en teléfono (anchos y orientaciones, texto más largo, altura disponible, áreas táctiles, desbordamiento, encuadre y pasos para abrir y cerrar fichas):
+- Visibilidad sin desplazar (controles previstos y visibles por estado, obstáculos, área útil, foco y giro):
+- Movimiento natural (causa, unidades, pivote, inercia, velocidad, límites, contacto, pausa y movimiento reducido):
+- Variantes independientes (tarea, silueta, jerarquía, encuadre y gesto que distinguen cada diseño en teléfono y escritorio):
+- Verificación temporal (intervalo, distancia o ángulo esperado y medido, inversión y continuidad al cambiar de frecuencia):
+- Telemetría (origen del FPS, p95 y pausa máxima, memoria gráfica y alcance, intervalo de batería, unidades, capturas, limitaciones y muestras):
+- Coste del modelo, visor y vista inicial, indicando el método de medición:
+
 ## Evidencia
 
 | Check | Ruta y estado | Método / entorno / fecha | Resultado | Evidencia | Límite |

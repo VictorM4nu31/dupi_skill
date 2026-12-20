@@ -2,6 +2,12 @@
 
 Adapta los checks a las rutas y comportamientos modificados. Usa las herramientas existentes del proyecto o del cliente. No inventes comandos `design audit` ni instales una suite completa para una corrección pequeña.
 
+## Pantalla inicial y movimiento
+
+Para [teléfonos](telefono.md), anota por estado el tamaño del viewport visual y los controles previstos. Mide antes de hacer foco o pulsar. Verifica que todos los controles estén presentes, sean legibles y se puedan usar sin desplazar la página ni sus contenedores. Repite después de cambiar la orientación y cargar las fuentes. Comprueba que el dedo no tape la información que la acción modifica.
+
+Para [movimiento natural](motion.md#movimiento-natural), registra al menos una secuencia con tiempo y posición. Compara velocidad, trayectoria y punto de apoyo con la mecánica prevista. Comprueba la interrupción, la pausa y el estado reducido, además del encuadre inicial y final.
+
 ## Antes de entregar un archivo autocontenido
 
 Contrasta la fuente final con el DOM. Si un rótulo se superpone a un patrón, revisa primero si una etiqueta quedó cortada y el navegador desplazó el texto a otro contenedor. Comprueba los números, las notas y las etiquetas sobre los tonos más claros y oscuros de la imagen. Cuando el fondo varíe, una superficie opaca bajo el texto puede conservar el dibujo sin perder legibilidad.

@@ -33,7 +33,7 @@ Para el título prueba primero el texto completo con la fuente de reserva. Si qu
 
 Determina la retícula por el espacio útil de la pieza. Mide el ancho que necesita una columna con el contenido más exigente. Añade el espacio entre columnas y los márgenes antes de decidir dónde caben dos. Usa unidades relativas para que crezcan los mínimos al aumentar la fuente. Prueba justo a ambos lados del cambio y dentro de contenedores más estrechos que la ventana.
 
-En [Pausa](../assets/pausa.html), cada verso empieza en el margen y una línea de continuación lleva sangría. Compara Aire y Eco con y sin subrayados. Amplía el texto y sustituye la fuente. Si el verso largo necesita otra línea, respeta la división original y deja que crezca la altura. Evita reducir la letra para conservar una silueta.
+Respeta los saltos intencionales en texto editorial. Marca de forma consistente las continuaciones y prueba con otra fuente y con texto ampliado. Permite que la altura crezca cuando lo necesite la lectura.
 
 En el evaluador visual, revisa typography.lines por ancho. Un cambio en el número de líneas sólo indica dónde mirar. Verifica en la captura si altera la lectura, oculta un control o simplemente adapta el párrafo.
 

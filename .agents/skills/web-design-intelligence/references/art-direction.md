@@ -43,7 +43,7 @@ En una pieza interactiva, distingue explorar de elegir. Un cambio de foco o de p
 
 ### Ejercicio opcional de escala
 
-Abre [Pliegue](../assets/pliegue.html) sin conexión. En «Comparar», los lomos alineados y los orificios a la misma altura permiten contrastar la trayectoria del hilo. En «Ver detalle», sigue los seis travesaños de Escalera a 320 px. Las dos vistas usan los mismos dibujos y pies. Prueba a identificar la costura sin recurrir al color de la cubierta.
+Al comparar detalles físicos, alinea referencias equivalentes, conserva la escala relativa y prueba si los rasgos distintivos se reconocen en una pantalla estrecha sin depender del color.
 
 Aplica el criterio a otro medio. En un archivo sonoro, por ejemplo, alinea fragmentos de igual duración para comparar y amplía un pasaje con su transcripción para estudiarlo. Usa datos del audio disponible y evita simular una señal como si fuera una medición.
 
@@ -69,7 +69,7 @@ Cuando falta una imagen que explique el trabajo, elige una relación observable 
 
 Identifica las representaciones del proceso. Evita que números de piezas, áreas o colores sugieran métricas inventadas. Si hay azar, fija una semilla para reproducir las pruebas. Mantén una explicación textual accesible. Descarta el gráfico si no ayuda a explicar la decisión o desplaza la acción principal.
 
-Para comparar dos formas de ordenar el mismo contenido, consulta [Archivo de semillas](../assets/seed-archive.html). Cada muestra conserva su identificador y su dibujo al cambiar de grupo. Adapta la regla al contenido real y comprueba si el visitante reconoce las relaciones sin ayuda del movimiento.
+Al cambiar la agrupación de una colección conserva los identificadores y comprueba que la nueva relación se reconoce incluso con movimiento reducido.
 
 ### Cuando el motivo se pierde al reducirlo
 
@@ -87,7 +87,7 @@ Dibuja el primer pantallazo con tres masas de gris para texto, imagen y espacio.
 | Archivo sonoro, comparar duraciones | Alinea tiempos con cifras tabulares. Reserva líneas flexibles para los nombres y separa las sesiones con silencio visual. | Un nombre largo ocupa dos líneas sin desplazar las cifras de su columna. |
 | Edición gráfica, reconocer una obra | Aísla la estampa, subordina el número al nombre y repite en el margen la proporción del papel. | La pieza se reconoce en miniatura antes de leer su nombre. |
 
-Cambia la tarea dentro del mismo sector para comprobar la hipótesis. En [Relieve](../assets/relieve.html), alterna entre mirar una estampa y comparar las tres. En gris, localiza el centro vacío de Cráter y luego compara los formatos. Observa cómo cambian el espacio entre piezas y la voz del título. Las curvas son ilustraciones ficticias, sin valor cartográfico. Reutiliza el razonamiento y crea tu propio motivo.
+Cambia la tarea dentro del mismo sector. Compara cómo varían el espacio, la escala y la jerarquía entre inspeccionar una pieza y comparar varias. Comprueba la composición en escala de grises.
 
 ## Detectar una idea intercambiable
 
@@ -146,7 +146,7 @@ A 320 px, oculta mentalmente las diferencias de estilo y sigue una tarea concret
 
 ### Ejercicio de comparación
 
-En [Ronda](../assets/ronda.html), busca la primera función disponible, luego una película por su título y por último las funciones de una sola sala. Alterna la vista para cada tarea y activa «Ver en gris». Observa qué información deja de competir por atención, qué distancia separa las alternativas y cuánto tienes que desplazarte en móvil. Usa las preguntas en tu proyecto sin copiar la identidad del ejemplo.
+Prueba la búsqueda por nombre, disponibilidad y ubicación. Comprueba qué información resulta prioritaria en cada vista y qué acciones siguen visibles al girar el teléfono.
 
 ## Diferenciación entre propuestas
 
@@ -164,6 +164,23 @@ Lee la secuencia de bloques, la posición del título, la escala y los colores. 
 Evita cambiar estilos sólo para reducir la semejanza medida. Una secuencia distinta tampoco garantiza originalidad. Registra qué se conserva y qué cambia por una razón del brief.
 
 Desde la 1.1, consulta también `similarTypography` por ancho. Si coincide junto con la estructura entre dos proyectos, prueba otra relación de lectura que ayude a la tarea, por ejemplo pasar de un titular aislado a un índice que alinee datos. Comprueba qué párrafo se midió y descarta la señal si no representa el texto corriente. Un resultado distinto tampoco demuestra originalidad.
+
+## Dirección independiente por experiencia
+
+1. Describe qué quiere observar o hacer la persona y qué detalle le permite decidir. Elige un recurso protagonista y una relación espacial concreta entre él, el título y los controles.
+2. Dibuja la silueta de cada página a dos tamaños. Decide qué domina al entrar, dónde se detiene la mirada y cómo se recorre la interfaz con el pulgar. Varía la estructura, la escala tipográfica, la distribución del espacio vacío y la forma de manipular el objeto. Los cambios de color o de nombre por sí solos dejan la misma plantilla.
+3. Haz que la iluminación y el encuadre respondan a los materiales y al movimiento que se quiere entender. Coloca el control donde pueda usarse sin tapar el efecto. Mantén las convenciones comunes de accesibilidad, pausa y navegación. Si el usuario pide una familia de marca, conserva también los rasgos compartidos que haya especificado.
+4. Compara las capturas sin logotipos ni color y los recorridos sin texto. Si dos propuestas se confunden al reducirlas, cambia la composición o la tarea dominante. Repite esta revisión en vertical, donde una columna genérica puede borrar las diferencias de escritorio.
+5. Registra qué decisión distingue cada interfaz y qué acción la justifica. Muestra las variantes en tamaños equivalentes con sus controles funcionales, conservando sus respectivas proporciones.
+
+## Comparar proyectos
+
+Para encargos de identidad abierta, esboza dos distribuciones breves con los mismos datos antes de pulir una. Contrasta dónde empieza la lectura y qué debe quedar junto al control. Una lista alineada ayuda a comparar cifras, una escena compartida explica relaciones y una división asimétrica permite consultar un índice sin perder la referencia visual. Elige por la tarea. No conviertas estos ejemplos en plantillas por sector.
+
+1. **Recurso.** Retira la imagen mentalmente y señala qué se pierde. Si importa verificar aspecto o textura, prioriza fotografías autorizadas. Si importa reconocer una marca, considera rotulación o ilustración. Si interesa una relación, prueba un diagrama con etiquetas. Cuando la tarea depende de leer datos, prueba una versión puramente tipográfica. Conserva imágenes que aporten información o identidad y comprueba la lectura sin ellas.
+2. **Tipografía.** Compara dos tratamientos con el nombre más largo, tildes, precios y horas reales. Revisa anchura, contraste, ritmo, alineación de cifras y legibilidad a tamaño final. Considera fuentes locales del proyecto o familias con licencia compatible. Conserva licencias al distribuirlas. Comprueba los saltos con la fuente de reserva y al ampliar el texto.
+3. **Revisión cruzada.** Para cada proyecto anota en una línea entrada visual, agrupación, posición de la acción, recurso dominante y transformación móvil. Compara en gris a 320 y 1280 px. Si se repite la secuencia de título, tres imágenes y tres botones en tareas distintas, cambia primero cómo se consulta la información. Verifica que la nueva distribución conserve el orden del teclado y las opciones visibles. Si repetir ayuda a comparar o mantiene una convención de marca, explica por qué se conserva.
+4. **Prueba de revisión.** Conserva el original y usa los mismos textos, acciones y tamaños de ventana. Distingue los cambios de recursos de los de estructura. Anota tanto las mejoras como las pérdidas. Diferenciar siluetas por sí solo no demuestra mejor usabilidad.
 
 ## Fundamento
 
