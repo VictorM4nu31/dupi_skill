@@ -54,6 +54,13 @@ Reutiliza el visor existente si lo hay. Carga sólo lo visible, comparte mallas 
 
 **Prueba comparativa.** Conserva los mismos datos y registra qué recursos se reutilizaron. Captura cada entorno y los puntos de mezcla en ambos sentidos. Comprueba que se oculta o libera el entorno saliente y que los cambios de capítulo no acumulan recursos. Compara un detalle de material con y sin mapas. Registra peso adicional, limitaciones y si algún cambio dificulta consultar las opciones.
 
+## Revisión de realismo
+
+1. Decide qué rasgo debe poder juzgarse en la entrega. Define una medida de referencia y comprueba proporciones, espesor, radios de canto, juntas y apoyos desde una segunda cámara. Modela las piezas que cambian la silueta o proyectan sombras. Reserva los mapas para detalle superficial.
+2. Ajusta la respuesta física por material. En vidrio verifica volumen cerrado, paredes interior y exterior, índice de refracción, nivel del líquido y absorción según espesor. En metal distingue acabado y recubrimiento, orienta el cepillado. En tejidos y piel comprueba escala del grano, compresión en los apoyos y tensión de las costuras. Aplica sólo los criterios pertinentes.
+3. Examina un plano general y un detalle a luz rasante. Mueve una fuente alargada y sigue su reflejo sobre los bordes. Corrige normales, reflejos discontinuos, intersecciones, repetición de texturas y sombras separadas. Mantén el sujeto enfocado y conserva detalle en brillos y negros. Evita añadir ruido o desenfoque general para disimular defectos.
+4. Compara el render de referencia y la entrega final al tamaño real de teléfono y escritorio. Verifica textura tras compresión, contacto y separación del fondo. Si una mejora desaparece, modifica encuadre o iluminación antes de subir polígonos y resolución. Declara materiales procedurales, recursos externos, aproximaciones y límites del visor. Para una petición de 3D interactivo comprueba el cambio de perspectiva real con el modelo cargado.
+
 ## Producción fotográfica en Blender
 
 1. **Adquisición.** Elige recursos fotográficos o escaneados según el acabado, la escala y la distancia de cámara. Guarda autor o proveedor, URL, licencia, tamaño y transformaciones por recurso. Verifica el permiso de redistribución antes de empaquetar. Identifica cualquier sustituto visual. Una textura de roca terrestre no acredita precisión lunar. Si no hay mapas fotográficos disponibles, explica el límite de los sustitutos.

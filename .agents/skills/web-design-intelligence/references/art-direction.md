@@ -167,6 +167,10 @@ Compara la jerarquía tipográfica por ancho. Toma el primer título visible del
 
 ## Dirección independiente por experiencia
 
+Antes de modelar, escribe por propuesta una fila con tarea, silueta, encuadre, entrada de lectura, posición de la acción y cambio al girar el teléfono. Elige cada decisión por la información necesaria para el visitante. Si el usuario pide diversidad, diferencia la relación entre escena y texto y al menos otros dos rasgos estructurales por pareja. Evita repartir estilos al azar por sector.
+
+Compara las miniaturas sin nombres ni color a ambos tamaños. Si dos conservan la misma distribución, cambia la escala del sujeto, el recorrido de lectura o la manera de revelar información. Repite en teléfono, donde apilar todas las propuestas en el mismo orden puede borrar sus diferencias. Si la prioridad explícita es la continuidad de marca o una comparación controlada, conserva los elementos comunes y registra qué variable se estudia.
+
 1. Describe qué quiere observar o hacer la persona y qué detalle le permite decidir. Elige un recurso protagonista y una relación espacial concreta entre él, el título y los controles.
 2. Dibuja la silueta de cada página a dos tamaños. Decide qué domina al entrar, dónde se detiene la mirada y cómo se recorre la interfaz con el pulgar. Varía la estructura, la escala tipográfica, la distribución del espacio vacío y la forma de manipular el objeto. Los cambios de color o de nombre por sí solos dejan la misma plantilla.
 3. Haz que la iluminación y el encuadre respondan a los materiales y al movimiento que se quiere entender. Coloca el control donde pueda usarse sin tapar el efecto. Mantén las convenciones comunes de accesibilidad, pausa y navegación. Si el usuario pide una familia de marca, conserva también los rasgos compartidos que haya especificado.
