@@ -1,10 +1,20 @@
 # Composición y responsive
 
+## R21 · Ordena las secciones por la decisión del visitante
+
+Define el orden de secciones por las preguntas del visitante, la acción principal y las pruebas disponibles. Elige retícula, tipografía, color e imágenes en conjunto. Si al sustituir la marca y los títulos la propuesta sirve igual para otro oficio, revisa la pieza principal con material específico del proyecto. Respeta los patrones compartidos de una identidad existente. Ninguna paleta, fuente, bento, hero o estilo minimalista es un resultado obligatorio.
+
 ## Diseña desde las preguntas del visitante
 
 Escribe el propósito de cada sección antes de elegir su forma. Para una landing puede ser entender la oferta, ver evidencia y decidir el siguiente paso; para un portafolio, explorar trabajos y entender el rol del autor. No impongas una secuencia universal de hero, logos, tres tarjetas, testimonios y FAQ.
 
 Define un punto focal por grupo y una jerarquía que sobreviva sin efectos. Usa escala, agrupación, alineación y espacio para expresar relaciones. El espacio vacío debe mejorar lectura o énfasis; si aleja el contexto necesario para decidir, redúcelo.
+
+Cuando la tarea sea elegir, haz que se comparen las diferencias decisivas. El uso, el horario o la disponibilidad pueden ordenar la lectura. Identifica los estados con palabras. Elige el soporte y la distribución según lo que se compara. Si una alternativa se agota, conserva la información y retira la acción de reserva.
+
+Para tres opciones breves comprueba tanto a 320 × 800 como a 1280 × 800 si se ven los datos y acciones de las tres, en especial la recomendada. Si falta espacio, quita repeticiones y ajusta el recorte antes de reducir el texto. Mantén los datos cerca de 1rem y permite desplazarse al ampliar. En escritorio, evita que el ancho infle la altura de la pieza principal. Usa el espacio lateral para las alternativas y comprueba que ninguna flecha quede sola en una línea. Conserva el detalle que distingue cada ilustración.
+
+## R22 · Comprueba la retícula a ambos lados del cambio
 
 ## Verifica el cambio de columnas
 
@@ -12,41 +22,4 @@ Cuando la intención sea comparar piezas en paralelo, prueba con datos reales a 
 
 En una vista agrupada por categoría verifica que la cabecera siga junto a sus elementos y que cada pieza aparezca una sola vez. Una lista vertical deliberada puede ser la mejor elección para leer nombres largos. Aplica el cambio de columnas sólo a la vista que lo necesita.
 
-## Retícula y tipografía
-
-- Reutiliza contenedores y tokens existentes. En proyectos nuevos, crea roles semánticos para fondo, texto, acción, borde y foco.
-- Elige columnas según el contenido; no conserves una retícula de escritorio encogiendo todo en móvil.
-- Prefiere unidades fluidas y límites de lectura frente a anchos rígidos. Usa Grid, Flexbox o container queries cuando resuelvan el problema del stack.
-- Prueba títulos largos, acentos y contenido real. Evita saltos de línea manuales que sólo funcionan en una captura.
-- Distingue jerarquía con pocos niveles claros. Comprueba texto pequeño, enlaces y estados secundarios, no sólo el título.
-- En proyectos con tokens propios, apunta a su fuente. Considera intercambio [DTCG](https://www.designtokens.org/tr/2025.10/format/) sólo si hay un consumidor; no migres el sistema por rutina.
-
-En prosa extensa, prueba unas 45–75 letras y espacios por línea como punto de partida. Ajusta con la fuente real. Una imagen puede usar más ancho que el párrafo. En móvil comprueba título y cuerpo por separado, sin forzar la misma proporción que en escritorio.
-
-Si una etiqueta secundaria pierde legibilidad, agrupa incidencias por texto y fondo. Identifica el token que las origina y vuelve a medir también sus usos aprobados. Mantén la jerarquía mediante peso, espacio o posición. Para categorías y estados acompaña el color con texto, forma o patrón.
-
-## Componer con el texto real
-
-Empieza por la unidad que el lector necesita comparar. En una tabla de horarios, alinea las horas y deja espacio a la parada más larga. En una edición bilingüe, alinea el inicio de cada pasaje y deja que cada lengua ocupe sus propias líneas. Si las traducciones se alejan, reúne cada pareja antes de apilar la siguiente. Comprueba que el orden del documento siga teniendo sentido sin estilos.
-
-Para el título prueba primero el texto completo con la fuente de reserva. Si queda una palabra aislada, ensaya un ancho distinto o equilibrio de líneas. Reserva los cortes explícitos para divisiones del contenido. Para el cuerpo ajusta la medida y el interlineado con un párrafo real. Para notas y controles verifica acentos, cifras y foco al ampliar el texto.
-
-Determina la retícula por el espacio útil de la pieza. Mide el ancho que necesita una columna con el contenido más exigente. Añade el espacio entre columnas y los márgenes antes de decidir dónde caben dos. Usa unidades relativas para que crezcan los mínimos al aumentar la fuente. Prueba justo a ambos lados del cambio y dentro de contenedores más estrechos que la ventana.
-
-Respeta los saltos intencionales en texto editorial. Marca de forma consistente las continuaciones y prueba con otra fuente y con texto ampliado. Permite que la altura crezca cuando lo necesite la lectura.
-
-Revisa el número y la longitud de las líneas de texto en cada ancho. Un cambio en el número de líneas sólo indica dónde mirar. Verifica en la captura si altera la lectura, oculta un control o simplemente adapta el párrafo.
-
-## Transformación móvil
-
-Decide el orden de lectura antes de reordenar visualmente. Conserva una secuencia DOM coherente con navegación por teclado. Especifica qué se apila, cambia de encuadre, pasa a divulgación o permanece visible.
-
-Prueba inicialmente un ancho estrecho y otro amplio, y amplía a los tamaños objetivo del proyecto. Si no existen objetivos, usa como puntos de muestreo 320, 390, 768 y 1440 CSS px; no son breakpoints obligatorios ni prueba exhaustiva.
-
-Investiga el origen del overflow. No lo ocultes globalmente para tapar un elemento roto. Un área con desplazamiento deliberado debe ser identificable y utilizable.
-
-## Estados que afectan el layout
-
-Comprueba menú abierto, foco, mensajes de validación, texto extenso y recursos ausentes cuando esos estados existan. Un sticky header no debe cubrir destinos de anclas ni controles enfocados. Un formulario necesita etiquetas y feedback con espacio suficiente, no sólo placeholders.
-
-Apoya la revisión técnica en los criterios aplicables de [WCAG 2.2](https://www.w3.org/WAI/WCAG22/quickref/); la inspección de layout por sí sola no determina conformidad.
+Consulta [tipografía](typography.md) para ajustar textos y [adaptación responsive](responsive.md) para cambiar de formato.

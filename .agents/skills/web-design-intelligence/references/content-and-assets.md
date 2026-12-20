@@ -1,5 +1,9 @@
 # Contenido y recursos
 
+## R19 · Comprueba qué información existe y cómo se usa
+
+Separa las instrucciones de producción del texto público. Aplica las marcas de formato y las restricciones de autoría sin explicarlas en la página, salvo que sean información útil para el visitante. Conserva el texto literal solicitado.
+
 ## Inventario mínimo
 
 Clasifica lo disponible: texto confirmado, texto provisional, imágenes propias, marcas, fuentes, datos y destinos reales de acciones. No pidas de nuevo información que ya está en el proyecto.
@@ -15,6 +19,8 @@ Para cada recurso incorporado registra origen, uso y estado de autorización cua
 - Contacto: muestra un canal aportado o un estado explícito de configuración pendiente.
 
 No fabriques clientes, testimonios, premios, cifras de impacto, precios ni disponibilidad como si fueran reales. Puedes proponer copy editorial a partir del brief. Marca los datos sintéticos de una demo y evita mezclarlos con afirmaciones de una marca real.
+
+## R20 · Selecciona los recursos por su función y procedencia
 
 ## Imágenes y tipografía
 

@@ -1,0 +1,26 @@
+# Rendimiento 3D
+
+## R57 · Compara niveles de detalle y entrega progresiva
+
+Cuando el proyecto pida optimización 3D, aplica entrega progresiva y calidad visual. Conserva una referencia PBR, implementa Meshopt o Draco, KTX2, niveles adaptativos y carga por capítulos. Compara la primera vista y el recorrido completo con capturas y mediciones reproducibles.
+
+## Entrega progresiva y calidad visual
+
+1. Congela la versión de referencia y los originales de Blender. Lista los elementos persistentes y los exclusivos de cada capítulo. Define el presupuesto de bytes, tiempo y detalle por dispositivo según el encargo. Conserva el contenido HTML y un póster accesible si falla WebGL, WASM o un recurso.
+2. Exporta el sujeto y cada entorno por separado. Elimina los descendientes y buffers ajenos a cada archivo. Conserva nombres de anclajes, grupos, UV, normales y atributos animados. Aplica Meshopt o Draco según el visor, distribuye su decodificador y reabre cada binario con él. Verifica la extensión requerida, el recuento de triángulos y los límites espaciales.
+3. Comparte mapas KTX2 con mipmaps entre capítulos y niveles. Codifica el albedo en sRGB y los datos en lineal. Valida orientación, tangentes, canales de rugosidad y metal, y renormaliza las normales. Compara ETC1S y UASTC si aparecen bloques, brillos inestables o pérdida de relieve. Detecta los formatos de GPU antes de transcodificar. Cuenta también el coste del trabajador y de WASM. Mantén el rango dinámico al reducir el HDRI.
+4. Simplifica una copia por nivel, protegiendo siluetas, costuras y detalles funcionales. Elige el nivel inicial por tamaño proyectado o área visible y preferencias de ahorro. Usa umbrales distintos al subir y bajar. Mantén cámara, interacción y materiales al intercambiar niveles. Prueba redimensionado en ambos sentidos y rechaza respuestas obsoletas.
+5. Solicita primero el contenido común y el escenario visible. Anticipa el siguiente cerca de la transición, conserva el último fotograma válido y sincroniza el texto con la imagen. Deduplica peticiones y limita la caché según el presupuesto. Libera geometría, texturas, trabajadores y objetivos de render al salir. Comprueba saltos, retroceso rápido, movimiento reducido y fallos de carga.
+6. Repite ambas versiones con idénticos encuadres, escala, iluminación de referencia y puntos de desplazamiento, incluidas transiciones. Inspecciona al 100 % contornos, material, sombras y reflejos. Una métrica de imagen global puede ocultar errores locales. Registra navegador, dispositivo, red, caché, repeticiones y mediana. Separa bytes iniciales y totales, tiempo hasta la primera vista 3D y fluidez durante el desplazamiento. Identifica qué se midió y qué quedó pendiente. Evita extrapolar tiempos locales a una red móvil o deducir FPS del peso del archivo.
+
+## R58 · Ajusta la calidad a las condiciones observadas
+
+En experiencias 3D para móviles, aplica calidad adaptativa, anticipación y memoria. Define qué cambia con la GPU y la conexión, protege la lectura y comprueba el coste de avanzar y volver atrás. Distingue emulación de pruebas en hardware físico.
+
+## Calidad adaptativa, anticipación y memoria
+
+1. Separa el coste de obtener datos del coste de dibujar. Considera los límites WebGL, los intervalos sostenidos durante movimiento, el ahorro de datos y el caudal observado. Usa las señales de conexión solo si existen. Si faltan, arranca con un presupuesto prudente y permite recuperarse. Evita identificar al usuario por el modelo de GPU.
+2. Documenta los niveles y los umbrales. Ajusta tamaño de mapas, HDRI y geometría antes de descargar. Ajusta la escala interna del lienzo si se acumulan fotogramas lentos. Mantén textos y controles a resolución nativa. Usa una ventana más larga para subir de nivel y omite muestras en reposo o con la pestaña oculta. No descargues dos juegos completos de texturas por cada cambio de red.
+3. Proyecta la dirección del gesto, velocidad, destino de navegación y tiempo de descarga hasta la siguiente transición. Precarga como máximo el vecino probable. Evita especular con ahorro de datos. Deduplica solicitudes, cancela las que pierdan prioridad, ignora respuestas obsoletas y permite reintentar una carga necesaria. Conserva la imagen anterior mientras llega el capítulo.
+4. Limita la residencia según el presupuesto. Durante una transición protege los dos escenarios visibles. Al expulsar un escenario, retira sus referencias de la escena y las cachés, libera geometrías y materiales exclusivos y conserva mapas compartidos mientras tengan usuarios. Revisa niveles sustituidos, trabajadores, objetivos de render y pérdida de contexto. Comprueba ida, vuelta, salto y cambios de visibilidad.
+5. Compara con la versión inmediatamente anterior. Declara ancho, alto, DPR, red, latencia, caché, equipo, repeticiones y señales simuladas. Aísla red y GPU cuando atribuyas efectos. Mide bytes solicitados, tiempo hasta vista útil, cuadros o posiciones durante el gesto, espera en transiciones y recursos activos tras volver. Distingue conteos de objetos WebGL de bytes de VRAM. Compara capturas del visor a igual pose y examina zonas con relieve y reflejos. Documenta también regresiones y perfiles donde conservar calidad cuesta más.

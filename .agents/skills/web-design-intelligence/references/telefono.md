@@ -1,5 +1,9 @@
 # Diseño para pantallas de teléfono
 
+En interfaces para teléfono, aplica diseño para pantallas de teléfono. Sitúa todos los controles del estado activo dentro de la primera pantalla, visibles y operables sin desplazar en vertical ni horizontal. Prueba cada estado, el giro y la pantalla más corta con texto real. Conserva la legibilidad, las áreas táctiles y el detalle de la escena.
+
+## R26 · Reserva la altura de las acciones antes de encuadrar
+
 ## Jerarquía y espacio disponible
 
 - Haz un inventario de todos los controles del estado activo, incluidos navegación, filtros, ajustes, pausa y cierre. Deben verse completos desde el primer cuadro utilizable y permanecer al alcance al cambiar de estado. No sustituyas acciones por un menú, carrusel o gesto oculto para hacerlas caber. Conserva las etiquetas y prueba la cadena más larga con la fuente de reserva y la definitiva.
@@ -8,6 +12,8 @@
 - Reserva primero la altura de los controles y del texto principal. Reduce márgenes decorativos, elimina repeticiones y redistribuye las acciones en filas o columnas. Usa una segunda columna al girar. Mantén estable el alto entre capítulos y comprueba el encuadre de la pose más amplia. Evita recortar el lienzo, bajar la resolución, ocultar overflow o aplicar escalado global para ganar espacio.
 - Empieza con 16 px para el texto principal y comprueba la legibilidad con ampliación. Procura áreas táctiles de al menos 44 × 44 px CSS. Agrupa título y metadatos en un solo botón cuando indiquen la misma acción. Distingue el botón de detalle del selector de capítulo y verifica el foco tras cerrar una ficha.
 
+## R27 · Protege los gestos y el detalle de la escena
+
 ## Escenas e interacción
 
 - Ajusta la cámara a la relación de aspecto del visor, mantén visible la silueta y deja sitio a rótulos. Prueba la pose más ancha y el giro manual. Conserva la escala del texto HTML, incluso si cambia la resolución interna de WebGL.
@@ -15,9 +21,11 @@
 - Respeta movimiento reducido y conserva una alternativa accesible sin WebGL. Limita la altura de los diálogos al espacio visible y permite desplazarlos. Evita controles dependientes de hover.
 - Para reducir trabajo sin cambiar la imagen, descarta dibujos repetidos, libera superficies temporales tras estabilizarse y conserva los recursos compartidos. Si acotas una transición, añade margen para desenfoque y sombras y comprueba los bordes al reanudar. Contrasta imágenes a idéntico tamaño y pose antes de atribuir una diferencia al renderizado.
 
+## R28 · Comprueba los estados y el giro con texto real
+
 ## Prueba de aceptación
 
 1. Incluye un teléfono estrecho de 320 px, anchos de 360 a 430 px, alturas cortas y orientación horizontal. Comprueba también ambos lados de cada punto de cambio, tableta y escritorio.
 2. Comprueba antes de cualquier gesto que cada control previsto está presente, que su rectángulo cabe dentro del viewport visual útil y que tiene al menos 44 × 44 px CSS. Descarta recortes por contenedores, superposiciones y etiquetas truncadas. Prueba el centro y los bordes interiores mediante elementFromPoint. Verifica posición de scroll antes y después, ya que la automatización puede desplazar la página implícitamente.
 3. Pulsa los capítulos y sus fichas, cierra, vuelve atrás, gira el teléfono y comprueba movimiento reducido. Registra las condiciones emuladas y las pruebas físicas por separado.
-4. Registra por tamaño, orientación y estado cuántos controles caben y funcionan sin desplazar. Repite con el teclado abierto cuando haya formularios. Comprueba 320 × 568 y 568 × 320 antes de ampliar la matriz. Informa los fallos concretos y evita extrapolar a tamaños sin probar. Guarda las pruebas fuera del repositorio de la skill y conserva las vistas externas solicitadas según [el destino del encargo](../SKILL.md#adapta-la-generación-al-pedido).
+4. Registra por tamaño, orientación y estado cuántos controles caben y funcionan sin desplazar. Repite con el teclado abierto cuando haya formularios. Comprueba 320 × 568 y 568 × 320 antes de ampliar la matriz. Informa los fallos concretos y evita extrapolar a tamaños sin probar. Guarda las pruebas fuera del repositorio de la skill y conserva las vistas externas solicitadas según [el destino del encargo](repository-hygiene.md).
