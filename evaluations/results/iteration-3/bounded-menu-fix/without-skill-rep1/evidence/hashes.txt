@@ -1,5 +1,0 @@
-SHA256 index.html (before): 333E08B2D16A4123D6B9DA7CDB5BDAC781D413E86A192BCA636C4ED1016C91F7
-SHA256 index.html (after):  83AD3EB49C79082AD81C53B3D6E21AF8BE44114ED4AF5CA611238E017574C858
-Original preserved at: evidence/index-before.html
-Diff: evidence/diff.txt
-Behavioral check: node evidence/verify.mjs -> evidence/verification-output.txt (ALL CHECKS PASSED)

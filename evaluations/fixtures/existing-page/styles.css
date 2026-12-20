@@ -1,4 +1,0 @@
-:root { --papel: #f8f3e8; --tinta: #25382f; --acento: #843d24; }
-body { max-width: 60rem; margin: auto; padding: 1rem; background: var(--papel); color: var(--tinta); font: 1.1rem/1.6 Georgia, serif; }
-a { color: var(--acento); }
-:focus-visible { outline: 3px solid var(--acento); }

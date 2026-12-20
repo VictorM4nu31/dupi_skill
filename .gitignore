@@ -1,1 +1,19 @@
+# Distribuciones y dependencias locales
 /dist/
+/build/
+node_modules/
+*.zip
+
+# Salidas de pruebas y material de demostración
+/evaluations/
+/examples/
+/ejemplos/
+/screenshots/
+/capturas/
+/test-results/
+/playwright-report/
+*.log
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db

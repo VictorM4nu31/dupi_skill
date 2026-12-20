@@ -60,6 +60,9 @@
 
 ## Evidencia
 
+- [ ] Verificar integridad, recursos, enlaces y límite de caracteres cuando proceda.
+- [ ] Registrar por ancho las acciones previstas, el foco, las columnas, los solapamientos, el contraste y el estado tras corregir.
+
 | Check | Ruta y estado | Método / entorno / fecha | Resultado | Evidencia | Límite |
 |---|---|---|---|---|---|
 

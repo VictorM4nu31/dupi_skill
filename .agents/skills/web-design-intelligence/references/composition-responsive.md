@@ -35,7 +35,7 @@ Determina la retícula por el espacio útil de la pieza. Mide el ancho que neces
 
 Respeta los saltos intencionales en texto editorial. Marca de forma consistente las continuaciones y prueba con otra fuente y con texto ampliado. Permite que la altura crezca cuando lo necesite la lectura.
 
-En el evaluador visual, revisa typography.lines por ancho. Un cambio en el número de líneas sólo indica dónde mirar. Verifica en la captura si altera la lectura, oculta un control o simplemente adapta el párrafo.
+Revisa el número y la longitud de las líneas de texto en cada ancho. Un cambio en el número de líneas sólo indica dónde mirar. Verifica en la captura si altera la lectura, oculta un control o simplemente adapta el párrafo.
 
 ## Transformación móvil
 

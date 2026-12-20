@@ -134,7 +134,7 @@ Escribe para ti qué se compara, qué ocupa el primer plano y dónde se encuentr
 
 Para dos propuestas solicita evidencia de diferencias independientes. Revisa el orden y las agrupaciones en una pasada. En otra, compara la proporción entre texto e imagen, el tamaño de los elementos y las alineaciones. Si el diseño cambia sólo al modificar los estilos superficiales, vuelve a la pregunta de entrada. Si una estructura fija es parte del encargo, limita la exploración a los grados de libertad acordados.
 
-Con el evaluador, distingue una coincidencia en el orden general de otra dentro de una lista. Una galería puede pasar de retícula a filas sin alterar el orden de las secciones. Examina cada ancho y confirma el cambio en pantalla antes de valorar su utilidad.
+Distingue una coincidencia en el orden general de otra dentro de una lista. Una galería puede pasar de retícula a filas sin alterar el orden de las secciones. Examina cada ancho y confirma el cambio en pantalla antes de valorar su utilidad.
 
 ### Revisar la lectura en móvil
 
@@ -150,7 +150,7 @@ Prueba la búsqueda por nombre, disponibilidad y ubicación. Comprueba qué info
 
 ## Diferenciación entre propuestas
 
-Compara diseños sólo cuando el encargo requiera distinguir propuestas o mantener una identidad. Si está instalado el evaluador WDI y tienes dos HTML locales de confianza, ejecuta `node scripts/design.mjs compare a.html b.html --scope cross-project --widths 390,1440`. Para rutas de una misma marca usa `--scope same-site`. Si las relaciones son distintas, separa las comparaciones.
+Compara diseños sólo cuando el encargo requiera distinguir propuestas o mantener una identidad. Compara las rutas de una misma marca por separado de los proyectos independientes. Revisa cada pareja en el mismo ancho de teléfono y de escritorio, con idéntica escala. Distingue la secuencia global de secciones de la distribución de piezas dentro de cada grupo. Si faltan elementos comparables, registra la limitación.
 
 Lee la secuencia de bloques, la posición del título, la escala y los colores. Una coincidencia sostenida invita a revisar la razón de la estructura. Examina los renders y vincula cada cambio con una diferencia del contenido. Si faltan datos, compara manualmente las acciones y la evidencia que necesita el visitante.
 
@@ -163,7 +163,7 @@ Lee la secuencia de bloques, la posición del título, la escala y los colores. 
 
 Evita cambiar estilos sólo para reducir la semejanza medida. Una secuencia distinta tampoco garantiza originalidad. Registra qué se conserva y qué cambia por una razón del brief.
 
-Desde la 1.1, consulta también `similarTypography` por ancho. Si coincide junto con la estructura entre dos proyectos, prueba otra relación de lectura que ayude a la tarea, por ejemplo pasar de un titular aislado a un índice que alinee datos. Comprueba qué párrafo se midió y descarta la señal si no representa el texto corriente. Un resultado distinto tampoco demuestra originalidad.
+Compara la jerarquía tipográfica por ancho. Toma el primer título visible del contenido principal o de su cabecera y el primer párrafo representativo. Observa la relación de tamaños, el contraste de pesos, el espaciado del título en em y la combinación de familias. Si coincide junto con la estructura entre dos proyectos, prueba otra relación de lectura que ayude a la tarea, por ejemplo pasar de un titular aislado a un índice que alinee datos. Comprueba qué párrafo se midió y descarta la señal si no representa el texto corriente. Un resultado distinto tampoco demuestra originalidad.
 
 ## Dirección independiente por experiencia
 

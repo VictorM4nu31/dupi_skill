@@ -1,8 +1,0 @@
-PASS: Fuera del <script>, el HTML es byte a byte id├®ntico al original (colores, tipograf├¡a, textos y estructura conservados)
-PASS: estado inicial: men├║ oculto y aria-expanded="false"
-PASS: bot├│n abre el men├║ y aria-expanded="true"
-PASS: clic en enlace "Proyectos" cierra el men├║ y aria-expanded="false"
-PASS: el bot├│n vuelve a abrir el men├║ (toggle conservado)
-PASS: clic en enlace "Contacto" cierra el men├║ y aria-expanded="false"
-PASS: toggle del bot├│n sigue cerrando y sincronizando aria-expanded
-ALL CHECKS PASSED

@@ -1,1 +1,0 @@
-Cuando el encargo sea diseñar o implementar una página web de presentación, una landing o un portafolio, o comparar alternativas visuales de esas páginas, activa primero la skill web-design-intelligence si está disponible. Respeta el formato de salida solicitado. Omite esta regla en tareas aisladas de backend, ERP o 3D.

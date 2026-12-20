@@ -1,6 +1,6 @@
 # Validación con evidencia
 
-Adapta los checks a las rutas y comportamientos modificados. Usa las herramientas existentes del proyecto o del cliente. No inventes comandos `design audit` ni instales una suite completa para una corrección pequeña.
+Adapta las comprobaciones a las rutas y comportamientos modificados. Usa las herramientas existentes del proyecto o del cliente. No inventes comandos `design audit` ni instales una suite completa para una corrección pequeña.
 
 ## Pantalla inicial y movimiento
 
@@ -18,33 +18,104 @@ Si el encargo impone un máximo de caracteres, mide la entrega completa, incluid
 
 Antes de activar un control, identifica qué acción promete y cómo reconocer el resultado. Prueba éxito, repetición rápida, fallo y recuperación con teclado. Comprueba que foco, etiqueta, anuncio y estado real coincidan. Para envíos irreversibles usa una simulación y comprueba que una segunda activación no duplique la operación.
 
-En acciones reversibles como copiar, repite antes de que caduque la confirmación. Espera a que se borre y simula un rechazo. Mantén la etiqueta estable, anuncia el resultado en una región de estado y ofrece una vía manual. Cancela temporizadores previos e ignora respuestas antiguas. Si necesitas JavaScript sin framework, adapta [este ejemplo](../assets/copy-feedback.mjs) con un botón de tipo button, un elemento con `role="status"` y el texto público que se va a copiar.
+En acciones reversibles como copiar, repite antes de que caduque la confirmación. Espera a que se borre y simula un rechazo. Mantén la etiqueta estable, anuncia el resultado en una región de estado y ofrece una vía manual. Cancela temporizadores previos e ignora respuestas antiguas. Si necesitas JavaScript sin framework, adapta [la función de confirmación](../assets/copy-feedback.mjs) con un botón de tipo button, un elemento con `role="status"` y el texto público que se va a copiar.
 
-## Evaluador opcional WDI
+## Comprobaciones autónomas
 
-Si el encargo exige un documento HTML5 completo con límite en caracteres y tienes el evaluador 1.1, ejecuta `node scripts/html-budget.mjs respuesta.html 4400` con el límite real y el texto íntegro antes de extraer código. Comprueba `remaining` e `issues`. Un número negativo indica cuánto debes recortar. El recuento incluye espacios y saltos de línea. Comprueba aparte la estructura interna y que no se pierdan datos, ilustraciones ni acciones.
+Selecciona las comprobaciones pertinentes al encargo. Usa las herramientas del proyecto si existen. Las funciones siguientes se pueden ejecutar por separado en JavaScript y no requieren instalar paquetes. No ejecutes código de páginas de procedencia desconocida.
 
-En un proyecto que ya incluya el evaluador WDI, comprueba su disponibilidad con `node scripts/design.mjs --help` desde la raíz de ese proyecto. La carpeta distribuible de la skill también funciona sola. Si falta el evaluador o el proyecto se sirve por HTTP, usa las herramientas de prueba del proyecto.
+### Integridad de la entrega
 
-Para HTML local de confianza usa `node scripts/design.mjs validate ruta/index.html`. En un ajuste de layout basta `responsive`. Para revisar accesibilidad usa `accessibility`. Para un enlace principal confirmado añade a validate `--cta "Contactar" --href "#contacto"` con el nombre accesible y destino reales. Usa `--email` sólo si se espera un enlace de correo visible. El modo de prueba del enlace verifica foco, destino declarado y recepción de clic. Comprueba aparte que la acción se complete en un entorno autorizado.
+Si se pide solo HTML completo con límite de caracteres, pasa a esta función la respuesta original sin recortar ni extraer el código. Cuenta puntos de código Unicode, espacios y saltos de línea. Si el contrato utiliza bytes, mide con `TextEncoder` en la codificación acordada. Los extremos correctos no garantizan que el contenido esté completo.
 
-Si el contexto es limitado y la ayuda ofrece `--compact`, añade `--compact evidencia.json` con una ruta nueva. Revisa fallos y pendientes por ancho. Consulta el campo `ref` de cada hallazgo con `node scripts/design.mjs detail evidencia.json /checks/0`, sustituyendo la referencia del ejemplo. Conserva el informe completo para verificar las conclusiones.
+```js
+function revisarHTML(texto, limite) {
+  if (typeof texto !== 'string' || !Number.isSafeInteger(limite) || limite < 1)
+    throw new TypeError('Se requiere texto y un límite entero positivo')
+  const caracteres = Array.from(texto).length
+  const errores = []
+  if (caracteres > limite) errores.push('longitud')
+  if (!/^\s*<!doctype\s+html\s*>/i.test(texto)) errores.push('inicio')
+  if (!/<\/html\s*>\s*$/i.test(texto)) errores.push('cierre')
+  return { caracteres, margen: limite - caracteres, errores }
+}
+```
 
-Lee el JSON por ancho, corrige defectos reproducibles y repite los controles afectados. Conserva los resultados incompletos de axe para revisión manual. Si una herramienta falla, declara pendientes las propiedades sin medir. Este análisis cubre los estados y anchos registrados.
+### Recursos, acciones y geometría
 
-### Revisar composición, tipografía y contraste
+Ejecuta `revisarVista` en el documento renderizado después de cargar datos y fuentes. Pasa en `controles` un selector único por cada acción prevista en ese estado, incluso las que sospechas que faltan. Usa `piezas` para los hijos directos de una sola retícula regular. Si se omiten, esas mediciones quedan pendientes. Ejecuta antes de usar herramientas que desplacen el documento automáticamente.
 
-Si el encargo incluye jerarquía o color y el evaluador está disponible, usa `node scripts/design.mjs visual ruta/index.html --widths 320,1440` con los anchos del proyecto. Contrasta las medidas de escala, alineación, separaciones y posibles recortes con el contenido y las capturas. Trátalas como observaciones. El estado del comando refleja la regla de contraste y la ejecución. Revisa los pares incompletos y el estado normal de las animaciones, pues la medición solicita movimiento reducido.
+```js
+async function revisarVista({ controles = [], piezas } = {}) {
+  await document.fonts.ready
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+  const raiz = document.documentElement
+  const v = window.visualViewport
+  const x = v?.offsetLeft ?? 0, y = v?.offsetTop ?? 0
+  const ancho = v?.width ?? raiz.clientWidth, alto = v?.height ?? raiz.clientHeight
+  const lista = s => Array.from(document.querySelectorAll(s))
+  const visible = el => el.getClientRects().length > 0 &&
+    (el.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) ??
+     (getComputedStyle(el).visibility === 'visible' && getComputedStyle(el).opacity !== '0'))
+  const acciones = controles.map(selector => {
+    const nodos = lista(selector).filter(visible)
+    if (nodos.length !== 1) return { selector, visibles: nodos.length }
+    const el = nodos[0], r = el.getBoundingClientRect()
+    const dentro = r.left >= x && r.top >= y && r.right <= x + ancho && r.bottom <= y + alto
+    const recibe = dentro && [[.5,.5],[.25,.25],[.75,.25],[.25,.75],[.75,.75]]
+      .every(([u,w]) => el.contains(document.elementFromPoint(r.left+r.width*u, r.top+r.height*w)))
+    return { selector, visibles: 1, dentro, recibe, tactil: r.width >= 44 && r.height >= 44,
+      desactivado: el.matches(':disabled, [aria-disabled="true"]') || !!el.closest('[inert]'),
+      posibleRecorte: el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight }
+  })
+  const anclasRotas = lista('a[href^="#"]').map(a => a.getAttribute('href')).filter(h => {
+    if (h === '#') return false
+    try {
+      const id = decodeURIComponent(h.slice(1))
+      return !document.getElementById(id) && !lista('a[name]').some(a => a.name === id)
+    } catch { return true }
+  })
+  const imagenes = Array.from(document.images, (img, indice) => ({
+    indice, estado: !img.complete ? 'pendiente' : img.naturalWidth ? 'cargada' : 'fallida'
+  })).filter(i => i.estado !== 'cargada')
+  const filas = []
+  let solapamiento = false
+  if (piezas) {
+    const cajas = lista(piezas).filter(visible).map(el => el.getBoundingClientRect())
+      .filter(r => r.width && r.height).sort((a,b) => a.top-b.top || a.left-b.left)
+    for (const r of cajas) {
+      let fila = filas.at(-1)
+      if (!fila || r.top - fila[0].top > 1) filas.push(fila = [])
+      if (filas.at(-2)?.some(b => b.bottom > r.top) ||
+          fila.some(b => r.left < b.right && r.right > b.left)) solapamiento = true
+      fila.push(r)
+    }
+  }
+  return { titulo: document.title.trim(), ancho, alto, desplazamiento: [scrollX, scrollY],
+    excesoHorizontal: raiz.scrollWidth - raiz.clientWidth, anclasRotas, imagenes,
+    acciones: controles.length ? acciones : null,
+    reticula: piezas ? { filas: filas.map(f => f.length), solapamiento } : null }
+}
+```
 
-Si el contraste cambia durante la entrada, conserva la medición inicial y repite al finalizar la transición y con movimiento reducido. Documenta cada estado por separado. Una transición nunca debe impedir usar el control.
+- **Cobertura.** Repite por estado y a ambos lados del punto de cambio. Compara con el inventario inicial, verifica áreas seguras, etiquetas, iconos, imágenes de fondo y recursos diferidos. Un resultado vacío no descarta defectos en un iframe, un árbol de sombra o contenido aún sin cargar. Inspecciona manualmente los bordes interiores y el foco. Resuelve las mediciones pendientes antes de emitir un dictamen.
+- **Columnas.** Contrasta el número de piezas por fila con el previsto en cada ancho. Exige al menos una fila completa cuando haya suficientes piezas. Acepta una última fila parcial si mantiene el orden y la cantidad total. Revisa aparte las composiciones escalonadas, superpuestas o con celdas combinadas.
+- **Acción principal.** Confirma el rol, el nombre accesible, el destino y el estado esperado. Recorre la interfaz con Tab y Mayús+Tab, activa con teclado y comprueba la recepción del puntero sin lanzar operaciones externas. Para un fragmento verifica el elemento visible tras navegar. Para correo revisa destinatario y parámetros decodificados. Simula los envíos y distingue la recepción del clic de la finalización de la tarea.
+- **Accesibilidad.** Revisa orden de lectura, etiquetas, texto alternativo, avisos de error, trampas de teclado y retorno del foco. Si se utiliza axe, conserva por separado infracciones y resultados incompletos con regla, nodo y versión. Completa la revisión manualmente.
 
-Antes de aplicar una propuesta de `sharedColors`, confirma que las combinaciones comparten el mismo token CSS. Prueba el color en una copia, repite la medición en todos los anchos y revisa su identidad, foco y estados. Evita sustituir valores globalmente por coincidencia de color.
+### Composición, tipografía y contraste
 
-### Probar una corrección de reflow
+Compara título, primer párrafo representativo, agrupaciones, alineaciones y separaciones con el contenido real. Registra tamaño, peso, interlineado, longitud de la última línea, alturas y recortes. Una línea adicional puede ser una adaptación válida. Contrasta con capturas y con la tarea del visitante.
 
-Si el encargo permite editar y el HTML local presenta un desbordamiento accidental, prueba `node scripts/design.mjs repair ruta/index.html --output ruta/propuesta.html` con una salida nueva junto al original. Conserva los mismos anchos y acciones de la validación inicial. La herramienta ensaya hasta dos correcciones de ancho o corte de texto sobre elementos con ID único. Usa `feedback` y `reason` para identificar bloqueos.
+Mide los pares de color efectivos con la [referencia de contraste de WCAG](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). Para texto normal comprueba 4,5 a 1 y para texto grande 3 a 1 cuando corresponda. Revisa los fondos reales tras aplicar transparencia, degradados, imágenes y capas. Si el fondo cambia, repite en inicio, transición, reposo, foco, interacción y movimiento reducido. Marca como pendiente cualquier combinación que el analizador no pueda resolver.
 
-Revisa la copia aprobada y el CSS propuesto en `attempts`. Integra sólo las reglas justificadas en los estilos del proyecto y vuelve a validar la ruta real. Si hay regresiones, falta evidencia o el mismo defecto persiste sin progreso, cambia el diagnóstico o declara el pendiente. Evita repetir el comando indefinidamente.
+Antes de modificar un color compartido, identifica la variable o regla que controla cada uso. Ensaya el cambio en una copia y verifica todos sus pares, incluidos los que ya pasaban. Conserva la identidad visual y evita sustituir colores globalmente por coincidencia de valor.
+
+### Corregir sin introducir regresiones
+
+Localiza el primer elemento que excede el ancho disponible. Comprueba cajas que salen por la izquierda o la derecha, anchos mínimos, cadenas largas, medios y recortes internos. Distingue el desplazamiento intencional del desbordamiento accidental. Prueba un cambio acotado en una copia o rama de trabajo. Repite las mismas acciones, tamaños y preferencias antes y después. Si empeora un estado, falta evidencia o el defecto persiste sin progreso, descarta el cambio y revisa la causa. Integra solo las reglas justificadas y vuelve a medir la ruta final.
+
+Cuando compares versiones, conserva el mismo contenido, entorno y presupuesto. Registra hallazgos y pendientes por estado y ancho con la evidencia original. No atribuyas una mejora a la skill si también cambió el encargo o la herramienta.
 
 ## Procedimiento
 
@@ -53,7 +124,7 @@ Revisa la copia aprobada y el CSS propuesto en `attempts`. Integra sólo las reg
 3. Revisa tamaños objetivo, foco y recorrido por teclado. Comprueba reflow, contraste y etiquetas con métodos adecuados al alcance.
 4. Captura estados representativos. Si puedes ver las imágenes, revísalas: jerarquía, legibilidad, encuadres, ritmo y coherencia con el brief. Si sólo puedes generarlas, entrega las capturas como pendientes de revisión visual.
 5. Si hay movimiento, comprueba también la preferencia reducida y la disponibilidad del contenido.
-6. Corrige problemas sustentados por evidencia y repite los checks afectados. Reporta bloqueos sin afirmar que la entrega está aprobada.
+6. Corrige problemas sustentados por evidencia y repite las comprobaciones afectadas. Reporta bloqueos sin afirmar que la entrega está aprobada.
 
 ## Qué prueba cada herramienta
 
