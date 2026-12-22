@@ -6,6 +6,8 @@ Consulta esta guía al analizar, añadir o modificar movimiento. No introduzcas 
 
 ## Interacción
 
+Evalúa cada movimiento por su función. En una transición de interfaz debe entenderse el cambio de estado. En una animación expresiva identifica qué ritmo o deformación pertenece a la identidad y verifica que siga legible la acción principal. En una escena mixta evalúa por separado el mecanismo físico, el efecto gráfico y los controles.
+
 Define para cada comportamiento: propósito, disparador, elemento afectado, estado final, interrupción y alternativa con movimiento reducido. Usa CSS o capacidades existentes; incorpora otra dependencia cuando una necesidad concreta lo justifique.
 
 | Propósito | Comportamiento posible | Alternativa reducida |
@@ -29,4 +31,4 @@ Cuando se interrumpa una transición, continúa desde la posición visible. Cons
 
 Si reorganizas una lista, conserva la identidad de los elementos y sincroniza el DOM con el orden visible. Deja los controles fuera del grupo que se mueve. Comprueba interrupción con Escape, teclado y movimiento reducido.
 
-Para animar objetos físicos consulta [movimiento natural](motion-realism.md).
+Para objetos físicos consulta [movimiento natural](motion-realism.md). Para flujos o agentes consulta [movimiento orgánico](organic-motion.md).

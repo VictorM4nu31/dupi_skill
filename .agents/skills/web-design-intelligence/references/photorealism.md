@@ -2,6 +2,13 @@
 
 ## R39 · Revisa proporciones, uniones y respuesta a la luz
 
+### Decide qué detalle merece modelarse
+
+- Elige una superficie dominante y una de contraste. Registra qué distingue cada acabado a la distancia de uso, la dirección del proceso de fabricación y una medida observable del detalle. Inspecciona una referencia autorizada si está disponible. Declara si sólo se aproxima el acabado.
+- Trabaja en tres escalas. Modela las discontinuidades que recortan la silueta, añade relieve a juntas y poros, y controla con rugosidad las marcas que se leen al mover la luz. Orienta las vetas y el cepillado según la pieza. Limita desgaste y huellas a zonas plausibles de contacto. Si el objeto debe parecer nuevo, conserva ese estado.
+- Examina una franja de reflejo durante el giro. Si el patrón se desliza, comprueba UV y coordenadas locales. Si parpadea en móvil, revisa filtrado, niveles de textura y frecuencia antes de aumentar el coste. Una veta debe conservar su dirección y escala al cambiar de cámara.
+- Separa penumbra, contacto y rebote. Comprueba que la sombra nace en cada apoyo y se despega al elevarlo. Desactiva temporalmente la oclusión añadida para descubrir halos, manchas duplicadas y sombras pintadas que permanecen cuando el objeto cambia de posición.
+
 ## Revisión de realismo
 
 1. Decide qué rasgo debe poder juzgarse en la entrega. Define una medida de referencia y comprueba proporciones, espesor, radios de canto, juntas y apoyos desde una segunda cámara. Modela las piezas que cambian la silueta o proyectan sombras. Reserva los mapas para detalle superficial.
@@ -10,6 +17,8 @@
 4. Compara el render de referencia y la entrega final al tamaño real de teléfono y escritorio. Verifica textura tras compresión, contacto y separación del fondo. Si una mejora desaparece, modifica encuadre o iluminación antes de subir polígonos y resolución. Declara materiales procedurales, recursos externos, aproximaciones y límites del visor. Para una petición de 3D interactivo comprueba el cambio de perspectiva real con el modelo cargado.
 
 ## R40 · Contrasta el resultado con la referencia fotográfica
+
+En una mejora, conserva una toma de control con la cámara, exposición y pose originales. Activa por separado material, iluminación y entorno cuando necesites atribuir el cambio. Revisa a tamaño de entrega y en detalle. Si también cambia la composición final, presenta la comparación global como resultado combinado. Registra qué se percibe, qué se pierde al reducir y qué sigue siendo una aproximación.
 
 Para entornos completos de Blender, materiales PBR fotográficos, iluminación HDRI o sombras de contacto dinámicas, sigue el flujo de producción y validación. Demuestra qué contiene el archivo editable y qué resuelve el visor. Verifica procedencia, escala, contacto y coste antes de publicar una comparación.
 

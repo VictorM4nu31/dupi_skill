@@ -44,6 +44,12 @@ Prueba la búsqueda por nombre, disponibilidad y ubicación. Comprueba qué info
 
 ## R17 · Distingue las estructuras y las acciones de cada propuesta
 
+### Evita repetir la misma interfaz alrededor de objetos distintos
+
+1. Dibuja por separado los bloques de navegación, escena, título, estado y acciones. Oculta los modelos y compara lo que queda tanto en vertical como en horizontal. Si se repiten cabecera, fila de botones y pie, reconsidera la distribución antes de cambiar la paleta.
+2. Ubica la acción según su relación con el objeto. Una inspección puede reunir ficha y controles junto a la pieza. Una maniobra puede dejar libre el centro y situar el estado junto al mando. Una comparación de caras puede usar el propio borde de la escena para alternarlas. Elige por tarea y evita asignar una fórmula fija a un sector.
+3. En propuestas independientes diferencia al menos dos relaciones espaciales y la forma de operar o leer el resultado. Prueba la silueta de nuevo al pasar a móvil. Conserva nombres claros, orden de foco y acceso con una mano. Respeta los componentes obligatorios cuando se trate de una misma familia de marca.
+
 ## Diferenciación entre propuestas
 
 Compara diseños sólo cuando el encargo requiera distinguir propuestas o mantener una identidad. Compara las rutas de una misma marca por separado de los proyectos independientes. Revisa cada pareja en el mismo ancho de teléfono y de escritorio, con idéntica escala. Distingue la secuencia global de secciones de la distribución de piezas dentro de cada grupo. Si faltan elementos comparables, registra la limitación.
@@ -74,6 +80,8 @@ Compara las miniaturas sin nombres ni color a ambos tamaños. Si dos conservan l
 5. Registra qué decisión distingue cada interfaz y qué acción la justifica. Muestra las variantes en tamaños equivalentes con sus controles funcionales, conservando sus respectivas proporciones.
 
 ## R18 · Compara el resultado a dos tamaños
+
+Usa una matriz con una fila por tamaño y propuesta. Anota dónde empieza la mirada, qué se puede hacer sin desplazamiento, dónde aparece el resultado y qué elemento sigue repitiéndose. Corrige una repetición sólo si perjudica la diferenciación solicitada o la tarea. Repite las pruebas de interacción después de mover controles.
 
 ## Comparar proyectos
 

@@ -15,6 +15,15 @@ Si la cámara responde al desplazamiento, planifica el recorrido y sus estados. 
 
 ## R38 · Diferencia capítulos por encuadre, foco y entorno
 
+### Inmersión activada por una acción
+
+Aplica este recorrido también en un visor sin scroll. Define una pregunta que el movimiento resuelva y prepara tres estados observables. La vista general establece escala y entorno, la transición revela un mecanismo o relación espacial y el reposo permite inspeccionar el resultado. Si el movimiento de la pieza ya explica la tarea, evita un segundo giro que la oculte.
+
+- Distribuye referencias de profundidad en la escena. Elige un apoyo o primer término, la pieza de interés y un fondo relacionado con su uso. Comprueba paralaje y oclusión desplazando la cámara. Protege la silueta durante todo el recorrido. Usa una escena limpia si añadir utilería dificulta la lectura.
+- Calcula el objetivo, la distancia y el margen de cámara para cada relación de aspecto. Revisa apertura máxima, poses intermedias y regreso. Si el objeto se contrae, aprovecha el espacio para acercarte al mecanismo. Si se expande, anticipa el encuadre antes de que toque un borde.
+- Mantén el control manual. Mientras haya arrastre evita que la cámara automática luche contra el puntero. Conserva el ángulo elegido al terminar y permite restablecer la vista. Con movimiento reducido salta a una pose equivalente y conserva las acciones y el estado en texto.
+- Compara antes y después con la misma secuencia y duración. Comprueba el escenario en movimiento, el foco del control y la interrupción a mitad de recorrido. Distingue geometría, fondos gráficos, efectos simulados y métricas realmente medidas.
+
 Para una experiencia cinematográfica, consulta escenas 3D a pantalla completa, profundidad de campo y narrativa por capítulos. Distingue qué cambia en la historia, qué recibe el foco y cómo se pasa de un capítulo a otro. Comprueba también el acceso directo y la lectura sin efectos.
 
 Si piden mayor diversidad compositiva, materiales realistas o transiciones entre escenarios diferentes, aplica composición, superficies y cambios de lugar. Comprueba por separado la estructura de lectura, la respuesta de la superficie a la luz y la identidad espacial de cada entorno.

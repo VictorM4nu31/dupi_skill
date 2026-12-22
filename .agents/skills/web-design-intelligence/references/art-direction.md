@@ -71,7 +71,7 @@ Cuando falta una imagen que explique el trabajo, elige una relación observable 
 - Para un servicio que organiza información, sigue los mismos fragmentos desde el material disperso hasta el esquema final. El visitante debe reconocer qué recibe.
 - Para un portafolio editorial, representa narración, citas y notas en bandas rotuladas. En móvil conserva la relación entre capas aunque cambie su disposición.
 
-Identifica las representaciones del proceso. Evita que números de piezas, áreas o colores sugieran métricas inventadas. Si hay azar, fija una semilla para reproducir las pruebas. Mantén una explicación textual accesible. Descarta el gráfico si no ayuda a explicar la decisión o desplaza la acción principal.
+Identifica las representaciones del proceso. Evita que números de piezas, áreas o colores sugieran métricas inventadas. Si hay azar, aplica las [pruebas de variación reproducible](generative-design.md). Mantén una explicación textual accesible. Descarta el gráfico si no ayuda a explicar la decisión o desplaza la acción principal.
 
 Al cambiar la agrupación de una colección conserva los identificadores y comprueba que la nueva relación se reconoce incluso con movimiento reducido.
 

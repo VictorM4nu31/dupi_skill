@@ -36,7 +36,13 @@ Calcula el encuadre a partir de la caja del sujeto, las poses permitidas, el cam
 
 ## R48 · Control directo
 
-Admite puntero, tacto y teclado. Separa toque de arrastre, libera captura al cancelar y respeta el desplazamiento de la página. Ofrece una manera visible de recuperar la vista. Conserva foco, nombres y estados en HTML.
+### Superficie de interacción
+
+Diseña primero la estructura del visor. Separa la escena y los mandos HTML en contenedores hermanos. En una vista de altura limitada reserva filas automáticas para las barras y una fila `minmax(0,1fr)` para la escena. Usa `min-width:0; min-height:0; position:relative` en la escena. Si el lienzo usa `position:absolute; inset:0`, su bloque contenedor debe ser exclusivamente esa escena. Dimensiona el render desde ella. Un píxel transparente del lienzo también intercepta pulsaciones.
+
+Si el diseño requiere mandos superpuestos, sitúalos por encima del lienzo en el mismo contexto de apilamiento. Haz transparentes al puntero los adornos y el espacio vacío de la capa, con `pointer-events:auto` en los mandos. Conserva el arrastre en la superficie libre. Vincula el inicio y la captura del gesto al lienzo, libera la captura al terminar o cancelar y respeta el desplazamiento de la página.
+
+Conecta botones, teclado y arrastre al mismo estado de vista. Una orden debe actualizar el modelo y su indicador incluso en reposo o con movimiento reducido. Mantén en HTML el foco, los nombres, el estado y una forma visible de restablecer la vista.
 
 ## R49 · Animación
 
@@ -60,7 +66,7 @@ Prueba sin WebGL y ante pérdida de contexto. Mantén contenido y vistas de resp
 
 ## R54 · Prueba funcional
 
-Comprueba carga de mallas y dibujo real. Con la cámara fija, activa cada mecanismo y verifica la transformación de la pieza prevista. Con el mecanismo fijo, arrastra a una posición arbitraria y comprueba perspectiva, oclusión o paralaje. Dos capturas diferentes por sí solas no demuestran 3D.
+Comprueba carga de mallas y dibujo real. En cada orientación usa la [aceptación por estado](validation.md#aceptación-por-estado) con los mandos y el lienzo. Pulsa en coordenadas reales, sin forzar el clic. Desde reposo verifica que el giro cambia la vista, la orden inversa la recupera y el arrastre sigue funcionando. Si falla, identifica el elemento que recibe la entrada antes de cambiar el motor. Con la cámara fija, activa cada mecanismo y verifica la transformación de la pieza prevista. Con el mecanismo fijo, arrastra a una posición arbitraria y comprueba perspectiva, oclusión o paralaje. Dos capturas diferentes por sí solas no demuestran 3D.
 
 ## R55 · Prueba temporal
 

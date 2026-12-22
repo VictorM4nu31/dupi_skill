@@ -43,13 +43,15 @@ Combina sólo las filas que correspondan. Para una solicitud mixta empieza por l
 | Ordenar información y verificar columnas | [Composición y responsive](references/composition-responsive.md) | R21, R22 |
 | Resolver jerarquía, medida y saltos de línea | [Tipografía y retícula](references/typography.md) | R23, R24 |
 | Cambiar de formato, orientación o estado | [Adaptación responsive](references/responsive.md) | R25 |
-| Mantener controles visibles y operables sin desplazar | [Diseño para pantallas de teléfono](references/telefono.md) | R26–R28 |
-| Verificar contraste, teclado, foco y etiquetas | [Accesibilidad visual y operativa](references/accessibility.md) | R29, R30 |
+| Priorizar controles y comprobar su acceso en teléfono | [Diseño para pantallas de teléfono](references/telefono.md) | R26–R28 |
+| Verificar contraste, teclado, señales de interacción, estados y recuperación | [Accesibilidad visual y operativa](references/accessibility.md) | R29, R30 |
 | Revisar o implementar transiciones, cancelación y movimiento reducido | [Movimiento con propósito](references/motion.md) | R31 |
+| Generar patrones, paletas o composiciones mediante parámetros | [Diseño generativo](references/generative-design.md) | R13–R15 |
+| Simular variación orgánica, partículas o grupos de agentes | [Movimiento orgánico](references/organic-motion.md) | R31 |
 | Animar objetos con inercia, articulaciones o límites físicos | [Movimiento natural y mecánica](references/motion-realism.md) | R32, R33 |
 | Definir el papel del volumen y la evidencia 3D | [Diseño web minimalista inmersivo con Blender](references/immersive-3d.md) | R34, R35 |
 | Modelar, exportar GLB y comprobar recursos | [Producción en Blender](references/blender.md) | R36 |
-| Controlar cámara con scroll, capítulos o cambios de escena | [Cámara y narrativa](references/camera-and-scroll.md) | R37, R38 |
+| Controlar cámara con scroll, capítulos, cambios de escena o interacción directa | [Cámara y narrativa](references/camera-and-scroll.md) | R37, R38 |
 | Preparar superficies, iluminación HDRI y sombras de contacto | [Fotorrealismo y materiales PBR](references/photorealism.md) | R39, R40 |
 | Manipular mallas o animar una escena activa | [Interacción 3D en tiempo real](references/realtime-3d.md) | R41–R56 |
 | Optimizar carga, memoria o calidad en móvil | [Rendimiento 3D](references/performance.md) | R57, R58 |
@@ -63,11 +65,11 @@ Para una página autocontenida con contenido definido, usa el núcleo y las comp
 
 Si se pide sólo análisis, usa los criterios de implementación para evaluar lo existente y entrega el diagnóstico sin aplicar correcciones. Para crear desde cero combina R06 con R09–R10. En implementaciones comprueba [acciones y accesibilidad](references/accessibility.md) y distingue las simulaciones de las operaciones reales.
 
-En teléfono conserva todos los controles activos visibles sin desplazamiento. En 3D interactivo combina escena, tiempo real, movimiento y realismo. Añade rendimiento en móvil. Verifica las transformaciones de la geometría, el reposo y la alternativa sin WebGL. Para cada diseño distinto aplica [dirección independiente por experiencia](references/design-diversity.md#dirección-independiente-por-experiencia). Compara las composiciones en teléfono y escritorio. Para modelos fotorrealistas aplica también la [revisión de realismo](references/photorealism.md#revisión-de-realismo) incluso si sólo se entregan imágenes.
+Antes de escribir el HTML y CSS resuelve la vista estrecha y la horizontal corta según [R26](references/telefono.md). En catálogos y galerías calcula la [primera fila completa](references/composition-responsive.md#verifica-el-cambio-de-columnas). En 3D interactivo define primero [qué superficie recibe cada gesto](references/realtime-3d.md#superficie-de-interacción) y después integra escena y movimiento. Aplica las comprobaciones mecánicas a los elementos que simulan objetos físicos. Añade rendimiento en móvil. Verifica las transformaciones de la geometría, el reposo y la alternativa sin WebGL. Para cada diseño distinto aplica [dirección independiente por experiencia](references/design-diversity.md#dirección-independiente-por-experiencia). Compara las composiciones en teléfono y escritorio. Para modelos fotorrealistas aplica también la [revisión de realismo](references/photorealism.md#revisión-de-realismo) incluso si sólo se entregan imágenes.
 
 ## 4. Comprueba y entrega
 
-Elige de la [guía de validación](references/validation.md#comprobaciones-autónomas) las comprobaciones pertinentes. Incluye funciones independientes para revisar el límite de HTML, los recursos, los controles visibles y la geometría de una retícula. Registra qué se ejecutó, los defectos, la evidencia y lo que queda por comprobar. Mantén las pruebas y sus resultados fuera de la carpeta de la skill.
+Elige de la [guía de validación](references/validation.md#comprobaciones-autónomas) las comprobaciones pertinentes. En formularios, colecciones y acciones con recuperación ejecuta la [aceptación por estado](references/validation.md#aceptación-por-estado) cuando dispongas de navegador. Registra qué se ejecutó, los defectos, la evidencia y lo que queda por comprobar. Mantén las pruebas y sus resultados fuera de la carpeta de la skill.
 
 Respeta la unidad y el formato solicitados. Sin medición evita afirmar una cifra. Para texturas claras comprueba en gris a tamaño móvil que se distingan borde, densidad y huecos. Contrasta el fondo o perfila el motivo si se pierde. Revisa cierres de etiquetas y contraste de rótulos pequeños sobre imágenes o degradados. Si una retícula debe cambiar de columnas, verifica cuántas piezas comparten fila justo antes y después del cambio. En CSS Grid usa `grid-template-columns` para definir columnas. Una página sin desbordamiento aún puede tener una sola columna por error.
 

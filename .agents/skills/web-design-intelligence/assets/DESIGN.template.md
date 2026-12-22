@@ -51,7 +51,7 @@
 - Móvil 3D (señales de GPU y red, perfiles y recuperación, predicción, ahorro de datos, límite de residencia, liberación al retroceder, hardware real o simulado):
 - Dispositivo físico y referencia (modelo, navegador, pantalla, DPR, red, brillo, temperatura, alimentación, orden y repeticiones):
 - Responsividad en teléfono (anchos y orientaciones, texto más largo, altura disponible, áreas táctiles, desbordamiento, encuadre y pasos para abrir y cerrar fichas):
-- Visibilidad sin desplazar (controles previstos y visibles por estado, obstáculos, área útil, foco y giro):
+- Acceso en teléfono (acciones inmediatas, recorrido hasta las demás, obstáculos, área útil, foco y giro):
 - Movimiento natural (causa, unidades, pivote, inercia, velocidad, límites, contacto, pausa y movimiento reducido):
 - Variantes independientes (tarea, silueta, jerarquía, encuadre y gesto que distinguen cada diseño en teléfono y escritorio):
 - Verificación temporal (intervalo, distancia o ángulo esperado y medido, inversión y continuidad al cambiar de frecuencia):

@@ -1,6 +1,6 @@
 # Movimiento natural y mecánica
 
-En escenas animadas, prioriza movimiento natural. Usa velocidad, escala, inercia y límites coherentes con el sujeto. Mantén la cámara estable salvo que moverla aporte información. Verifica la secuencia completa y la variante con movimiento reducido.
+Aplica estas pruebas a las piezas que representan un mecanismo o fenómeno físico. Usa velocidad, escala, inercia y límites coherentes con el sujeto. Mantén la cámara estable salvo que moverla aporte información. Verifica la secuencia completa y la variante con movimiento reducido.
 
 ## R32 · Relaciona causa, apoyo y trayectoria
 
